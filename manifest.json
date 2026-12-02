@@ -1,7 +1,8 @@
 {
-  "name": "نقطة تركيز | Nuqtat Tarkiz",
-  "short_name": "نقطة تركيز",
-  "description": "منظم مهام وتركيز بسيط يعمل أوفلاين بالكامل مع ربط بتقويم الهاتف.",
+  "name": "نقطة تركيز | FocusSpot",
+  "short_name": "FocusSpot",
+  "description": "FocusSpot — Start Focusing Now. منظم مهام وتركيز بسيط يعمل أوفلاين بالكامل مع ربط بتقويم الهاتف.",
+  "id": "./focusspot-app",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -11,9 +12,9 @@
   "icons": [
     {
       "src": "./icon.png",
-      "sizes": "1024×1024",
+      "sizes": "192x192 512x512 1024x1024",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
