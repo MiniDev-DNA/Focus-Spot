@@ -5189,6 +5189,16 @@
           `DESCRIPTION:${escapeIcsText(summaryText)}`,
           'TRIGGER:-PT30M',
           'END:VALARM',
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcsText(summaryText)}`,
+          'TRIGGER:PT0S',
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'ACTION:AUDIO',
+          `DESCRIPTION:${escapeIcsText(summaryText)}`,
+          'TRIGGER:PT0S',
+          'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
         ];
