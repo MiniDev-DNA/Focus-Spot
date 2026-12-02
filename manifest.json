@@ -1,0 +1,19 @@
+{
+  "name": "نقطة تركيز | Nuqtat Tarkiz",
+  "short_name": "نقطة تركيز",
+  "description": "منظم مهام وتركيز بسيط يعمل أوفلاين بالكامل مع ربط بتقويم الهاتف.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b1320",
+  "background_color": "#0b1320",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024×1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
