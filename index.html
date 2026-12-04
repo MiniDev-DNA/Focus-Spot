@@ -1,4 +1,4 @@
-<!-- V2.4.4 -->
+<!-- V2.4.7 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -3217,6 +3217,53 @@
       box-shadow: 0 0 0 2px var(--danger-bg);
     }
 
+    .ctrl-btn-text {
+      min-height: 44px;
+      padding: 0 0.72rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      outline: none;
+    }
+
+    .ctrl-btn-text:focus,
+    .ctrl-btn-text:focus-visible {
+      outline: none;
+    }
+
+    @media (hover: hover) {
+      .ctrl-btn-text:hover {
+        background-color: var(--bg-elevated);
+        border-color: var(--accent);
+        color: var(--text-primary);
+      }
+    }
+
+    .calendar-sync-card-btn {
+      min-height: 44px;
+      padding: 0 0.72rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--badge-soft-bg);
+      border: 1px solid var(--badge-soft-border);
+      color: var(--badge-soft-text);
+      white-space: nowrap;
+      outline: none;
+    }
+
+    @media (hover: hover) {
+      .calendar-sync-card-btn:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+    }
+
     /* Template Card Specific Actions */
     .template-item-card {
       flex-direction: column;
@@ -3234,13 +3281,13 @@
 
     .tpl-use-btn {
       flex: 1;
-      min-width: 120px;
+      min-width: 130px;
       min-height: 44px;
-      padding: 0.35rem 0.85rem;
+      padding: 0.35rem 0.9rem;
       border-radius: 11px;
       background-color: var(--accent);
       color: var(--accent-text);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -3250,22 +3297,25 @@
       }
     }
 
-    .tpl-schedule-btn {
-      min-height: 44px;
-      padding: 0.35rem 0.78rem;
-      border-radius: 11px;
-      background-color: var(--bg-card);
+    .tpl-schedule-options {
+      margin-top: 0.45rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      background-color: var(--bg-input);
       border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      font-size: 0.82rem;
-      font-weight: 600;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
     }
 
-    @media (hover: hover) {
-      .tpl-schedule-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
+    .tpl-schedule-options.visible {
+      display: flex;
+    }
+
+    .tpl-time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.5rem;
     }
 
     .completed-toolbar {
@@ -3487,7 +3537,7 @@
         <!-- 6. Sidebar Footer: Developer Identity & Version Badge (Shortcuts to Dev Notes) -->
         <div class="drawer-footer" id="drawerFooter">
           <span class="drawer-dev-label" id="drawerDevLabel" role="button" tabindex="0" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.4</button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.7</button>
         </div>
       </div>
     </div>
@@ -3584,14 +3634,18 @@
         </button>
       </div>
       <div class="pwa-guide-body">
-        <p class="pwa-guide-intro" id="pwaGuideIntro">للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبع الخطوتين التاليتين:</p>
+        <p class="pwa-guide-intro" id="pwaGuideIntro" dir="auto">لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبع الخطوات التالية:</p>
         <div class="pwa-step-card">
           <span class="pwa-step-num" dir="ltr">1</span>
-          <span class="pwa-step-text" id="pwaGuideStep1">اضغط على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.</span>
+          <span class="pwa-step-text" id="pwaGuideStep1" dir="auto">افتح الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغط قائمة المتصفح ⋮ أو المشاركة ⬆️.</span>
         </div>
         <div class="pwa-step-card">
           <span class="pwa-step-num" dir="ltr">2</span>
-          <span class="pwa-step-text" id="pwaGuideStep2">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغط «إضافة».</span>
+          <span class="pwa-step-text" id="pwaGuideStep2" dir="auto">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لك خياران اختر «تثبيت» (Install) وليس «إنشاء اختصار».</span>
+        </div>
+        <div class="pwa-step-card">
+          <span class="pwa-step-num" dir="ltr">💡</span>
+          <span class="pwa-step-text" id="pwaGuideTip" dir="auto">لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكد من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعد التثبيت.</span>
         </div>
         <div class="form-actions">
           <button type="button" class="btn-primary" style="width: 100%;" id="pwaGuideOkBtn">حسناً، فهمت</button>
@@ -3859,6 +3913,31 @@
                 </label>
               </div>
 
+              <div class="form-row">
+                <span class="form-label" id="labelTemplateScheduleHeader">التوقيت والموعد</span>
+                <label class="toggle-box" for="templateHasScheduleInput">
+                  <span class="toggle-label-text" id="labelTemplateHasSchedule">🗓️ يتطلب تحديد موعد</span>
+                  <input type="checkbox" id="templateHasScheduleInput" class="sr-only">
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </label>
+                <div class="tpl-schedule-options" id="templateScheduleOptionsBox">
+                  <div class="deadline-mode-row" role="group">
+                    <button type="button" class="deadline-mode-btn active" id="tplModeSingleDateBtn">🔔 تذكير (يوم وساعة)</button>
+                    <button type="button" class="deadline-mode-btn" id="tplModeRangeDateBtn">⏳ فترة زمنية (بداية ونهاية)</button>
+                  </div>
+                  <div class="tpl-time-grid">
+                    <div id="templateDefaultTimeWrap">
+                      <label class="deadline-sub-label" for="templateDefaultTimeInput" id="templateDefaultTimeLabel">الساعة المقترحة (اختياري)</label>
+                      <input type="time" id="templateDefaultTimeInput" class="form-input" dir="ltr">
+                    </div>
+                    <div id="templateDefaultEndTimeWrap" style="display: none;">
+                      <label class="deadline-sub-label" for="templateDefaultEndTimeInput" id="templateDefaultEndTimeLabel">ساعة النهاية المقترحة (اختياري)</label>
+                      <input type="time" id="templateDefaultEndTimeInput" class="form-input" dir="ltr">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="form-subtasks-section" id="tplSubtasksSection">
                 <button type="button" class="form-subtasks-toggle-btn" id="toggleTplSubtasksBtn" aria-expanded="false">
                   <span id="tplSubtasksToggleLabel">+ إضافة خطوات فرعية (اختياري)</span>
@@ -3904,11 +3983,11 @@
       const DEVELOPER_NOTES_TEXT_EN = `• The "📅 Sync with Phone Calendar" toggle adapts to your device: it opens the Share Sheet on iPhone and downloads a clean (\u2066.ics\u2069) reminder prefixed with (FocusSpot -) on Android & PC—with dual alerts (30 min before and at event time). You can toggle it off temporarily when batch-adding tasks.
 • All tasks and templates stay 100% local on your device without accounts or servers. Export a JSON backup periodically for peace of mind.`;
 
-      const DEVELOPER_UPDATES_TEXT = `• تحديث الهوية الإنجليزية للتطبيق إلى FocusSpot وشعار Start Focusing Now مع تحسين صياغات الإنجليزية ووضوح زر البداية على الشاشة الرئيسية في الثيمات الأربعة.
-• تحسين سلاسة التبديل بين الثيمات ووضوح رسائل القوائم الفاضية مع استمرار التنبيه المزدوج لتقويم الهاتف (عند الموعد + قبلها بـ 30 دقيقة).`;
+      const DEVELOPER_UPDATES_TEXT = `• معالجة بقاء المسودة بعد إضافة المهمة على أجهزة أندرويد الأقدم (بفصل تركيز الكيبورد ومنع الارتداد اللحظي بعد الإضافة ومزامنة المسودات بين التبويبات).
+• تحسين توافق تثبيت التطبيق المستقل (PWA / WebAPK) بضغط الأيقونة وفصل خصائصها في manifest.json، وتطوير القوالب وزر «استخدم القالب» وزر «📅 للتقويم» المباشر.`;
 
-      const DEVELOPER_UPDATES_TEXT_EN = `• Refreshed the English brand identity to FocusSpot with the tagline "Start Focusing Now" and more natural English labels (like "Add a task").
-• Highlighted the home screen starting button across all four themes, smoothed theme transitions, and preserved dual calendar alerts (at start time + 30 min before).`;
+      const DEVELOPER_UPDATES_TEXT_EN = `• Fixed lingering task drafts after submission on older Android keyboards by blurring active inputs, adding a post-submit IME guard, and syncing drafts across tabs.
+• Improved standalone PWA / WebAPK install compatibility, upgraded scheduled templates behind "Use Template", and added direct "📅 Calendar" export on scheduled cards.`;
       /* ===================================================================== */
 
       /* =========================================
@@ -3938,7 +4017,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.4.4',
+          versionBadgeText: 'v2.4.7',
           menuAria: 'القائمة الرئيسية',
           menuThemesTitle: 'الثيمات',
           menuLangTitle: 'اللغة',
@@ -3966,9 +4045,10 @@
           shareAppBtn: 'مشاركة التطبيق',
           installAppBtn: '📲 تثبيت التطبيق على الشاشة الرئيسية',
           pwaGuideTitle: 'تثبيت التطبيق على الشاشة الرئيسية',
-          pwaGuideIntro: 'للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبع الخطوتين التاليتين:',
-          pwaGuideStep1: 'اضغط على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.',
-          pwaGuideStep2: 'اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغط «إضافة».',
+          pwaGuideIntro: 'لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبع الخطوات التالية:',
+          pwaGuideStep1: 'افتح الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغط قائمة المتصفح ⋮ أو المشاركة ⬆️.',
+          pwaGuideStep2: 'اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لك خياران اختر «تثبيت» (Install) وليس «إنشاء اختصار».',
+          pwaGuideTip: 'لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكد من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعد التثبيت.',
           pwaGuideOkBtn: 'حسناً، فهمت',
           pwaInstalledToast: 'تم تثبيت التطبيق على الشاشة الرئيسية بنجاح 🎉',
           shareLinkSuccessMsg: 'تمت مشاركة رابط التطبيق بنجاح.',
@@ -3985,6 +4065,7 @@
           importSuccessMsg: 'تمت استعادة بيانات المهام والقوالب بنجاح.',
           importInvalidMsg: 'ملف النسخة الاحتياطية غير صالح أو تالف.',
           restoredToQueueToast: 'تم استرجاع المهمة',
+          restoredExpiredDateClearedToast: 'تمت استعادة المهمة (تم مسح موعدها المنتهي لتحدد موعداً جديداً)',
           returnedToVaultToast: 'أُعيدت المهمة للقائمة في ترتيبها الأصلي ↩️',
           avatarChangedToast: 'تم تغيير الصورة',
           taskAddedToast: 'تمت إضافة المهمة',
@@ -4043,22 +4124,30 @@
           subtaskTotalPrefix: '• الإجمالي:',
           clearDraftBtn: 'مسح الحقول',
           saveAsTemplateBtn: 'حفظ كقالب',
+          saveAsTemplateShortBtn: '+ قالب',
           saveAsTemplateAria: 'حفظ المهمة كقالب جاهز',
+          calendarSyncCardBtn: '📅 للتقويم',
           tabTemplates: 'القوالب',
           labelTemplateTitle: 'اسم القالب *',
           placeholderTemplateTitle: 'اكتب عنوان القالب هنا...',
           labelTemplateNote: 'ملاحظة القالب (اختياري)',
           placeholderTemplateNote: 'تفاصيل ثابتة يتكرر استخدامها...',
+          templateScheduleHeader: 'التوقيت والموعد',
+          templateHasScheduleLabel: '🗓️ يتطلب تحديد موعد',
+          templateDefaultTimeLabel: 'الساعة المقترحة (اختياري)',
+          templateDefaultEndTimeLabel: 'ساعة النهاية المقترحة (اختياري)',
+          templateScheduleTag: '🗓️ بموعد',
+          templateScheduleTimeTag: (tStr) => `🗓️ بموعد (${tStr})`,
           saveTemplateBtn: 'حفظ القالب',
           updateTemplateBtn: 'تحديث القالب',
           templatesEmptyMsg: 'لا توجد قوالب محفوظة بعد. احفظ أي مهمة كقالب أو أنشئ قالباً بالأعلى.',
-          templateUseNowBtn: 'إضافة للمهام فوراً',
-          templateSetDateBtn: 'تحديد موعد وإضافة',
+          templateUseBtn: 'استخدم القالب',
           templateSavedToast: 'تم حفظ القالب بنجاح 📋',
+          templateSavedFromFormToast: 'تم حفظ القالب 📋 — اضغط «إضافة المهمة» لو تحب إضافتها لقائمتك الآن',
           templateUpdatedToast: 'تم تحديث القالب بنجاح',
           templateDeletedToast: 'تم حذف القالب',
-          templateUsedToast: 'تم إنشاء مهمة جديدة من القالب ✨',
-          templateReadyForDateToast: 'تم تعبئة القالب — حدد الموعد ثم أضف المهمة',
+          templateLoadedForTaskToast: 'تم تجهيز المهمة من القالب — راجعها واضغط «إضافة المهمة»',
+          templateReadyForDateToast: 'تم تجهيز القالب — حدد الموعد الجديد ثم اضغط «إضافة المهمة» 📅',
           templateNeedTitleToast: 'يرجى كتابة اسم المهمة أولاً لحفظها كقالب',
           draftClearedToast: 'تم مسح الحقول والمسودة',
           draftRestoredToast: 'تم استرجاع المسودة غير المحفوظة',
@@ -4144,18 +4233,21 @@
           pickerTitleReplace: 'اختاري المهمة البديلة من القائمة',
           tapToSelectTaskBtn: '+ اضغطي لاختيار المهمة',
           openVaultAction: 'افتحي قائمة المهمات',
-          pwaGuideIntro: 'للوصول السريع للتطبيق كبرنامج مستقل بدون شريط المتصفح، اتبعي الخطوتين التاليتين:',
-          pwaGuideStep1: 'اضغطي على زر المشاركة ⬆️ (أو قائمة المتصفح ⋮) في شريط المتصفح.',
-          pwaGuideStep2: 'اختاري «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغطي «إضافة».',
+          pwaGuideIntro: 'لتثبيت التطبيق كبرنامج مستقل بدون شريط المتصفح أو علامة كروم، اتبعي الخطوات التالية:',
+          pwaGuideStep1: 'افتحي الرابط في متصفح Chrome (على أندرويد) أو Safari (على آيفون) — وليس داخل متصفح واتساب — ثم اضغطي قائمة المتصفح ⋮ أو المشاركة ⬆️.',
+          pwaGuideStep2: 'اختاري «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، وإذا ظهر لكِ خياران اختاري «تثبيت» (Install) وليس «إنشاء اختصار».',
+          pwaGuideTip: 'لو علّق التثبيت طويلاً على أندرويد أو نزل بعلامة كروم: تأكدي من عدم وجود تحديثات معلّقة في Google Play Store والسماح له ولـ Chrome بالعمل في الخلفية ثم أعيدي التثبيت 🌸',
           confirmClearText: 'هل تريدين مسح سجل الإنجازات بالكامل؟',
           confirmDeleteQueueText: 'هل تريدين حذف هذه المهمة من قائمة الانتظار؟',
           confirmDeleteSingleText: 'هل تريدين حذف هذا الإنجاز من السجل؟',
           confirmDeleteTemplateText: 'هل تريدين حذف هذا القالب؟',
           templateSavedToast: 'تم حفظ القالب بنجاح يا جميلة 🎀',
+          templateSavedFromFormToast: 'تم حفظ القالب 🎀 — اضغطي «إضافة المهمة» لو حابة تضيفيها لقائمتك دلوقتي 🌸',
           templateUpdatedToast: 'تم تحديث القالب بنعومة 🌸',
-          templateUsedToast: 'تمت إضافة مهمتك الجديدة من القالب ✨🎀',
-          templateReadyForDateToast: 'تمت تعبئة القالب — حددي الموعد ثم أضيفي المهمة 🌸',
+          templateLoadedForTaskToast: 'تمت تعبئة مهمتك من القالب — راجعيها واضغطي «إضافة المهمة» 🌸',
+          templateReadyForDateToast: 'تمت تعبئة القالب — حددي الموعد الجديد ثم اضغطي «إضافة المهمة» 📅🎀',
           templateNeedTitleToast: 'اكتبي اسم المهمة أولاً لحفظها كقالب 🎀',
+          restoredExpiredDateClearedToast: 'تمت استعادة المهمة 🌸 (تم مسح موعدها المنتهي لتحددي موعداً جديداً)',
           draftClearedToast: 'تم مسح الحقول والمسودة بنعومة 🌸',
           taskAddedToast: 'تمت إضافة مهمتك بنجاح 🎀',
           taskUpdatedToast: 'تم حفظ تعديلاتك بنجاح 🌸',
@@ -4180,7 +4272,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.4.4',
+          versionBadgeText: 'v2.4.7',
           menuAria: 'Main Menu',
           menuThemesTitle: 'Themes',
           menuLangTitle: 'Language',
@@ -4208,9 +4300,10 @@
           shareAppBtn: 'Share App',
           installAppBtn: '📲 Install App to Home Screen',
           pwaGuideTitle: 'Install App to Home Screen',
-          pwaGuideIntro: 'To open FocusSpot as a standalone app without browser bars, follow these two steps:',
-          pwaGuideStep1: 'Tap the Share button ⬆️ (or browser menu ⋮) in your browser bar.',
-          pwaGuideStep2: 'Select "Add to Home Screen" and tap "Add".',
+          pwaGuideIntro: 'To install FocusSpot as a standalone app (without browser bars or the Chrome badge), follow these steps:',
+          pwaGuideStep1: 'Open the link in Chrome (Android) or Safari (iOS)—not inside WhatsApp/in-app browsers—then tap menu ⋮ or Share ⬆️.',
+          pwaGuideStep2: 'Select "Add to Home Screen", and when prompted choose "Install" (not "Create shortcut").',
+          pwaGuideTip: 'If Android install hangs or drops a Chrome-badged icon: check Google Play Store for stuck pending updates, allow background activity for Play Store & Chrome, then retry.',
           pwaGuideOkBtn: 'Got it',
           pwaInstalledToast: 'App installed to Home Screen 🎉',
           shareLinkSuccessMsg: 'App link shared successfully.',
@@ -4227,6 +4320,7 @@
           importSuccessMsg: 'Tasks & templates data restored successfully.',
           importInvalidMsg: 'Invalid or corrupted backup file.',
           restoredToQueueToast: 'Task restored',
+          restoredExpiredDateClearedToast: 'Task restored (past deadline cleared so you can set a new one)',
           returnedToVaultToast: 'Returned to List in original order ↩️',
           avatarChangedToast: 'Photo updated',
           taskAddedToast: 'Task added',
@@ -4285,22 +4379,30 @@
           subtaskTotalPrefix: '• Total:',
           clearDraftBtn: 'Clear Fields',
           saveAsTemplateBtn: 'Save as Template',
+          saveAsTemplateShortBtn: '+ Template',
           saveAsTemplateAria: 'Save task as a reusable template',
+          calendarSyncCardBtn: '📅 Calendar',
           tabTemplates: 'Templates',
           labelTemplateTitle: 'Template Name *',
           placeholderTemplateTitle: 'Write template title here...',
           labelTemplateNote: 'Template Note (Optional)',
           placeholderTemplateNote: 'Reusable details or checklist context...',
+          templateScheduleHeader: 'Schedule',
+          templateHasScheduleLabel: '🗓️ Requires date & time',
+          templateDefaultTimeLabel: 'Suggested time (optional)',
+          templateDefaultEndTimeLabel: 'Suggested end time (optional)',
+          templateScheduleTag: '🗓️ Scheduled',
+          templateScheduleTimeTag: (tStr) => `🗓️ Scheduled (${tStr})`,
           saveTemplateBtn: 'Save Template',
           updateTemplateBtn: 'Update Template',
           templatesEmptyMsg: 'Nothing here yet — save a task as a template or create one above.',
-          templateUseNowBtn: 'Add a task now',
-          templateSetDateBtn: 'Set Date & Add',
+          templateUseBtn: 'Use Template',
           templateSavedToast: 'Template saved 📋',
+          templateSavedFromFormToast: 'Template saved 📋 — tap "Add a task" to add it to your list',
           templateUpdatedToast: 'Template updated',
           templateDeletedToast: 'Template deleted',
-          templateUsedToast: 'Task created from template ✨',
-          templateReadyForDateToast: 'Template loaded — pick a schedule then add a task',
+          templateLoadedForTaskToast: 'Template loaded — review details and tap "Add a task"',
+          templateReadyForDateToast: 'Template loaded — set the new date & time, then tap "Add a task" 📅',
           templateNeedTitleToast: 'Enter a task title first to save as a template',
           draftClearedToast: 'Fields and draft cleared',
           draftRestoredToast: 'Unsaved draft restored automatically',
@@ -4467,17 +4569,49 @@
         };
       }
 
+      function sanitizeTimeHHMM(rawVal) {
+        const str = String(rawVal || '').trim();
+        const match = str.match(/^(\d{1,2}):(\d{2})$/);
+        if (!match) return '';
+        const h = Number(match[1]);
+        const m = Number(match[2]);
+        if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return '';
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function extractTimeHHMM(rawDatetimeOrTime) {
+        const str = String(rawDatetimeOrTime || '').trim();
+        if (!str) return '';
+        const direct = sanitizeTimeHHMM(str);
+        if (direct) return direct;
+        const dtMatch = str.match(/T(\d{2}):(\d{2})/);
+        if (dtMatch) {
+          return sanitizeTimeHHMM(`${dtMatch[1]}:${dtMatch[2]}`);
+        }
+        return '';
+      }
+
       function normalizeTemplatesList(list) {
         if (!Array.isArray(list)) return [];
         return list
           .filter(tpl => tpl && typeof tpl === 'object' && typeof tpl.title === 'string' && tpl.title.trim())
-          .map((tpl, idx) => ({
-            id: typeof tpl.id === 'string' && tpl.id ? tpl.id : `tpl_${idx}_${Date.now().toString(36)}`,
-            title: tpl.title.trim(),
-            note: typeof tpl.note === 'string' ? tpl.note : '',
-            manualMandatory: Boolean(tpl.manualMandatory),
-            subtasks: normalizeSubtasks(tpl.subtasks).map(s => ({ ...s, done: false }))
-          }));
+          .map((tpl, idx) => {
+            const hasSched = Boolean(tpl.hasSchedule);
+            const mode = tpl.deadlineMode === 'range' ? 'range' : 'single';
+            const defStart = sanitizeTimeHHMM(tpl.defaultStartTime);
+            const defEnd = mode === 'range' ? sanitizeTimeHHMM(tpl.defaultEndTime) : '';
+            return {
+              id: typeof tpl.id === 'string' && tpl.id ? tpl.id : `tpl_${idx}_${Date.now().toString(36)}`,
+              title: tpl.title.trim(),
+              note: typeof tpl.note === 'string' ? tpl.note : '',
+              manualMandatory: Boolean(tpl.manualMandatory),
+              hasSchedule: hasSched,
+              deadlineMode: hasSched ? mode : 'single',
+              defaultStartTime: hasSched ? defStart : '',
+              defaultEndTime: hasSched ? defEnd : '',
+              subtasks: normalizeSubtasks(tpl.subtasks).map(s => ({ ...s, done: false }))
+            };
+          });
       }
 
       function normalizeCompletedList(list) {
@@ -4700,6 +4834,7 @@
       let lastCelebrationIndex = -1;
       let themeSwitchTimer = null;
       let isShareTargetTemporaryDraft = false;
+      let suppressAutoDraftUntil = 0;
       let taskFormExpanded = false;
       let templateFormExpanded = false;
       let notifCheckTimer = null;
@@ -4709,7 +4844,8 @@
       let formSubtasksOpen = false;
       let draftSubtasks = [];
 
-      /* Template Form Sub-task Draft State */
+      /* Template Form Sub-task Draft & Schedule State */
+      let tplDeadlineMode = 'single';
       let tplSubtasksOpen = false;
       let draftTplSubtasks = [];
 
@@ -5086,6 +5222,31 @@
           isUrgent,
           isOverdue
         };
+      }
+
+      function formatTimeHHMMForBadge(hhmm) {
+        const clean = sanitizeTimeHHMM(hhmm);
+        if (!clean) return '';
+        const [hh, mm] = clean.split(':').map(Number);
+        const d = new Date(2026, 0, 1, hh, mm, 0);
+        const locale = state.lang === 'ar' ? 'ar-EG' : 'en-US';
+        return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function buildSuggestedDatetimeFromHHMM(hhmm, minReferenceMs = Date.now()) {
+        const clean = sanitizeTimeHHMM(hhmm);
+        if (!clean) return '';
+        const [hh, mm] = clean.split(':').map(Number);
+        const base = new Date(minReferenceMs);
+        const candidate = new Date(base.getFullYear(), base.getMonth(), base.getDate(), hh, mm, 0, 0);
+        if (candidate.getTime() <= minReferenceMs) {
+          candidate.setDate(candidate.getDate() + 1);
+        }
+        const pad2 = (n) => String(n).padStart(2, '0');
+        return (
+          `${candidate.getFullYear()}-${pad2(candidate.getMonth() + 1)}-${pad2(candidate.getDate())}`
+          + `T${pad2(candidate.getHours())}:${pad2(candidate.getMinutes())}`
+        );
       }
 
       function formatDateTime(isoString) {
@@ -6408,6 +6569,7 @@
         pwaGuideIntro: document.getElementById('pwaGuideIntro'),
         pwaGuideStep1: document.getElementById('pwaGuideStep1'),
         pwaGuideStep2: document.getElementById('pwaGuideStep2'),
+        pwaGuideTip: document.getElementById('pwaGuideTip'),
         pwaGuideOkBtn: document.getElementById('pwaGuideOkBtn'),
 
         calendarPromptBackdrop: document.getElementById('calendarPromptBackdrop'),
@@ -6561,6 +6723,18 @@
         labelTemplateMandatoryHeader: document.getElementById('labelTemplateMandatoryHeader'),
         labelTemplateMandatory: document.getElementById('labelTemplateMandatory'),
         templateMandatoryInput: document.getElementById('templateMandatoryInput'),
+        labelTemplateScheduleHeader: document.getElementById('labelTemplateScheduleHeader'),
+        labelTemplateHasSchedule: document.getElementById('labelTemplateHasSchedule'),
+        templateHasScheduleInput: document.getElementById('templateHasScheduleInput'),
+        templateScheduleOptionsBox: document.getElementById('templateScheduleOptionsBox'),
+        tplModeSingleDateBtn: document.getElementById('tplModeSingleDateBtn'),
+        tplModeRangeDateBtn: document.getElementById('tplModeRangeDateBtn'),
+        templateDefaultTimeWrap: document.getElementById('templateDefaultTimeWrap'),
+        templateDefaultTimeLabel: document.getElementById('templateDefaultTimeLabel'),
+        templateDefaultTimeInput: document.getElementById('templateDefaultTimeInput'),
+        templateDefaultEndTimeWrap: document.getElementById('templateDefaultEndTimeWrap'),
+        templateDefaultEndTimeLabel: document.getElementById('templateDefaultEndTimeLabel'),
+        templateDefaultEndTimeInput: document.getElementById('templateDefaultEndTimeInput'),
         tplSubtasksSection: document.getElementById('tplSubtasksSection'),
         toggleTplSubtasksBtn: document.getElementById('toggleTplSubtasksBtn'),
         tplSubtasksToggleLabel: document.getElementById('tplSubtasksToggleLabel'),
@@ -6768,9 +6942,10 @@
       }
 
       function saveCurrentFormDraft() {
-        if (isShareTargetTemporaryDraft) {
+        if (isShareTargetTemporaryDraft || Date.now() < suppressAutoDraftUntil) {
           return;
         }
+        draftStore = loadDraftStore();
         const ctxKey = getCurrentDraftContextKey();
         const payload = captureFormDraftPayload();
         draftStore.activeContext = ctxKey;
@@ -6783,6 +6958,7 @@
       }
 
       function clearDraftForContext(ctxKey) {
+        draftStore = loadDraftStore();
         if (ctxKey && draftStore.contexts[ctxKey]) {
           delete draftStore.contexts[ctxKey];
         }
@@ -6816,6 +6992,7 @@
         els.draftSubtaskPriceInput.value = '';
 
         els.cancelEditBtn.style.display = editingTaskId ? 'inline-flex' : 'none';
+        els.clearDraftBtn.style.display = editingTaskId ? 'none' : 'inline-flex';
         els.submitTaskBtn.textContent = editingTaskId ? t('saveTaskBtn') : t('addTaskBtn');
         syncDeadlineModeUi();
         renderFormSubtasksSection();
@@ -6847,6 +7024,9 @@
 
       function clearCurrentFieldsAndDraft() {
         isShareTargetTemporaryDraft = false;
+        suppressAutoDraftUntil = Date.now() + 260;
+        blurTaskFormActiveInput();
+        draftStore = loadDraftStore();
         const ctxKey = getCurrentDraftContextKey();
         const prevPayload = captureFormDraftPayload();
         const prevDraftSnapshot = draftStore.contexts[ctxKey] ? structuredClone(draftStore.contexts[ctxKey]) : null;
@@ -7142,10 +7322,22 @@
         els.draftTplSubtaskTitleInput.focus();
       }
 
+      function syncTemplateScheduleUi() {
+        if (!els.templateHasScheduleInput || !els.templateScheduleOptionsBox) return;
+        const hasSched = Boolean(els.templateHasScheduleInput.checked);
+        els.templateScheduleOptionsBox.classList.toggle('visible', hasSched);
+        const isRange = tplDeadlineMode === 'range';
+        if (els.tplModeSingleDateBtn) els.tplModeSingleDateBtn.classList.toggle('active', !isRange);
+        if (els.tplModeRangeDateBtn) els.tplModeRangeDateBtn.classList.toggle('active', isRange);
+        if (els.templateDefaultEndTimeWrap) {
+          els.templateDefaultEndTimeWrap.style.display = isRange ? 'block' : 'none';
+        }
+      }
+
       function syncTemplateFormCollapseUi() {
         if (!els.tplFormCollapseWrap || !els.toggleTplFormBarBtn) return;
         const isEditing = Boolean(els.editTemplateId && els.editTemplateId.value);
-        const isOpen = Boolean(templateFormExpanded || isEditing || state.templates.length === 0);
+        const isOpen = Boolean(templateFormExpanded || isEditing);
         els.tplFormCollapseWrap.classList.toggle('open', isOpen);
         els.toggleTplFormBarBtn.setAttribute('aria-expanded', String(isOpen));
         els.toggleTplFormBarText.textContent = isEditing
@@ -7159,6 +7351,10 @@
         els.templateTitleInput.value = '';
         els.templateNoteInput.value = '';
         els.templateMandatoryInput.checked = false;
+        if (els.templateHasScheduleInput) els.templateHasScheduleInput.checked = false;
+        tplDeadlineMode = 'single';
+        if (els.templateDefaultTimeInput) els.templateDefaultTimeInput.value = '';
+        if (els.templateDefaultEndTimeInput) els.templateDefaultEndTimeInput.value = '';
         els.draftTplSubtaskTitleInput.value = '';
         els.draftTplSubtaskPriceInput.value = '';
         tplSubtasksOpen = false;
@@ -7168,13 +7364,14 @@
         if (collapseAfter) {
           templateFormExpanded = false;
         }
+        syncTemplateScheduleUi();
         renderTplSubtasksSection();
         syncTemplateFormCollapseUi();
         syncAllSmartInputsDirection();
         autoResizeNoteTextarea();
       }
 
-      function saveTaskPayloadAsTemplate(taskPayload) {
+      function saveTaskPayloadAsTemplate(taskPayload, options = {}) {
         const cleanTitle = String(taskPayload.title || '').trim();
         if (!cleanTitle) {
           showCalmToast(t('templateNeedTitleToast'));
@@ -7184,22 +7381,40 @@
           .filter(s => s.title.trim().length > 0)
           .map(s => ({ ...s, id: generateSubId(), done: false }));
 
+        const hasDeadlineData = Boolean(
+          taskPayload.hasSchedule
+          || taskPayload.deadline
+          || taskPayload.deadlineStart
+          || taskPayload.deadlineEnd
+        );
+        const mode = taskPayload.deadlineMode === 'range' ? 'range' : 'single';
+        const defStart = hasDeadlineData
+          ? extractTimeHHMM(taskPayload.defaultStartTime || taskPayload.deadlineStart || taskPayload.deadline || '')
+          : '';
+        const defEnd = hasDeadlineData && mode === 'range'
+          ? extractTimeHHMM(taskPayload.defaultEndTime || taskPayload.deadlineEnd || '')
+          : '';
+
         const newTemplate = {
           id: generateTemplateId(),
           title: cleanTitle,
           note: String(taskPayload.note || '').trim(),
           manualMandatory: Boolean(taskPayload.manualMandatory),
+          hasSchedule: hasDeadlineData,
+          deadlineMode: hasDeadlineData ? mode : 'single',
+          defaultStartTime: defStart,
+          defaultEndTime: defEnd,
           subtasks: cleanSubs
         };
         state.templates.unshift(newTemplate);
         saveState();
         renderVaultLists();
-        showCalmToast(t('templateSavedToast'));
+        showCalmToast(options.fromTaskForm ? t('templateSavedFromFormToast') : t('templateSavedToast'));
       }
 
       function saveCurrentFormAsTemplate() {
         const payload = captureFormDraftPayload();
-        saveTaskPayloadAsTemplate(payload);
+        saveTaskPayloadAsTemplate(payload, { fromTaskForm: true });
       }
 
       function startEditingTemplate(tplId) {
@@ -7210,6 +7425,16 @@
         els.templateTitleInput.value = tpl.title;
         els.templateNoteInput.value = tpl.note || '';
         els.templateMandatoryInput.checked = Boolean(tpl.manualMandatory);
+        if (els.templateHasScheduleInput) {
+          els.templateHasScheduleInput.checked = Boolean(tpl.hasSchedule);
+        }
+        tplDeadlineMode = tpl.hasSchedule && tpl.deadlineMode === 'range' ? 'range' : 'single';
+        if (els.templateDefaultTimeInput) {
+          els.templateDefaultTimeInput.value = tpl.hasSchedule ? (tpl.defaultStartTime || '') : '';
+        }
+        if (els.templateDefaultEndTimeInput) {
+          els.templateDefaultEndTimeInput.value = tpl.hasSchedule && tplDeadlineMode === 'range' ? (tpl.defaultEndTime || '') : '';
+        }
         draftTplSubtasks = normalizeSubtasks(tpl.subtasks).map(s => ({ ...s, done: false }));
         tplSubtasksOpen = draftTplSubtasks.length > 0;
         els.draftTplSubtaskTitleInput.value = '';
@@ -7217,6 +7442,7 @@
         els.cancelTemplateEditBtn.style.display = 'inline-flex';
         els.submitTemplateBtn.textContent = t('updateTemplateBtn');
         templateFormExpanded = true;
+        syncTemplateScheduleUi();
         syncTemplateFormCollapseUi();
         renderTplSubtasksSection();
         syncAllSmartInputsDirection();
@@ -7225,58 +7451,7 @@
         els.templateTitleInput.focus();
       }
 
-      function createTaskFromTemplateNow(tplId) {
-        const tpl = state.templates.find(item => item.id === tplId);
-        if (!tpl) return;
-
-        const snapshotQueue = cloneQueueSnapshot();
-        const snapshotSlots = state.slots.slice();
-        const snapshotResting = state.restingSlots.slice();
-
-        sortQueueByVaultOrder();
-        const minOrder = state.queue.reduce((acc, item) => {
-          const val = typeof item.vaultOrder === 'number' && !isNaN(item.vaultOrder) ? item.vaultOrder : 0;
-          return Math.min(acc, val);
-        }, 0);
-        const nextOrder = state.queue.length === 0 ? 0 : (minOrder - 1);
-
-        const freshSubs = normalizeSubtasks(tpl.subtasks).map(s => ({
-          ...s,
-          id: generateSubId(),
-          done: false
-        }));
-
-        const newTask = normalizeTaskCommonFields({
-          id: generateId(),
-          title: tpl.title,
-          note: tpl.note || '',
-          deadline: '',
-          deadlineMode: 'single',
-          deadlineStart: '',
-          deadlineEnd: '',
-          manualMandatory: Boolean(tpl.manualMandatory),
-          subtasks: freshSubs,
-          vaultOrder: nextOrder,
-          originalOrder: nextOrder,
-          completionLog: []
-        });
-
-        state.queue.unshift(newTask);
-        saveState();
-        renderAll(true);
-        restartGlitchTimer();
-
-        showCalmToast(t('templateUsedToast'), () => {
-          state.queue = snapshotQueue;
-          state.slots = snapshotSlots;
-          state.restingSlots = snapshotResting;
-          syncFocusSlots();
-          renderAll(false);
-          showCalmToast(t('restoredToQueueToast'));
-        });
-      }
-
-      function loadTemplateIntoTaskFormForDate(tplId) {
+      function useTemplateInTaskForm(tplId) {
         const tpl = state.templates.find(item => item.id === tplId);
         if (!tpl) return;
 
@@ -7288,23 +7463,46 @@
           done: false
         }));
 
+        const hasSched = Boolean(tpl.hasSchedule);
+        const nextMode = hasSched && tpl.deadlineMode === 'range' ? 'range' : 'single';
+        let suggestedStart = '';
+        let suggestedEnd = '';
+        if (hasSched && tpl.defaultStartTime) {
+          suggestedStart = buildSuggestedDatetimeFromHHMM(tpl.defaultStartTime, Date.now());
+          if (nextMode === 'range' && tpl.defaultEndTime && suggestedStart) {
+            const startMs = new Date(suggestedStart).getTime();
+            suggestedEnd = buildSuggestedDatetimeFromHHMM(tpl.defaultEndTime, isNaN(startMs) ? Date.now() : startMs);
+          }
+        }
+
         const payload = {
           title: tpl.title,
           note: tpl.note || '',
-          deadlineMode: 'single',
-          deadline: '',
-          deadlineStart: '',
-          deadlineEnd: '',
+          deadlineMode: nextMode,
+          deadline: suggestedStart,
+          deadlineStart: suggestedStart,
+          deadlineEnd: nextMode === 'range' ? suggestedEnd : '',
           manualMandatory: Boolean(tpl.manualMandatory),
           subtasks: freshSubs
         };
+
         taskFormExpanded = true;
         applyDraftPayloadToForm(payload, '');
+        if (els.autoCalendarToggle) {
+          els.autoCalendarToggle.checked = true;
+        }
         syncTaskFormCollapseUi();
         saveCurrentFormDraft();
         if (els.vaultBody) els.vaultBody.scrollTop = 0;
-        els.taskDeadlineInput.focus();
-        showCalmToast(t('templateReadyForDateToast'));
+
+        if (hasSched) {
+          const targetDateInput = nextMode === 'range' ? els.taskDeadlineStartInput : els.taskDeadlineInput;
+          if (targetDateInput) targetDateInput.focus();
+          showCalmToast(t('templateReadyForDateToast'));
+        } else {
+          els.taskTitleInput.focus();
+          showCalmToast(t('templateLoadedForTaskToast'));
+        }
       }
 
       function deleteTemplateItem(tplId) {
@@ -7361,13 +7559,32 @@
             content.appendChild(subWidget);
           }
 
-          if (tpl.manualMandatory) {
+          if (tpl.manualMandatory || tpl.hasSchedule) {
             const meta = document.createElement('div');
             meta.className = 'item-meta';
-            const mTag = document.createElement('span');
-            mTag.className = 'mini-tag mandatory-tag';
-            mTag.textContent = t('mandatoryManualBadge');
-            meta.appendChild(mTag);
+
+            if (tpl.manualMandatory) {
+              const mTag = document.createElement('span');
+              mTag.className = 'mini-tag mandatory-tag';
+              mTag.textContent = t('mandatoryManualBadge');
+              meta.appendChild(mTag);
+            }
+
+            if (tpl.hasSchedule) {
+              const sTag = document.createElement('span');
+              sTag.className = 'mini-tag scheduled-tag';
+              const startFormatted = formatTimeHHMMForBadge(tpl.defaultStartTime);
+              const endFormatted = tpl.deadlineMode === 'range' ? formatTimeHHMMForBadge(tpl.defaultEndTime) : '';
+              if (startFormatted && endFormatted) {
+                sTag.textContent = I18N[state.lang].templateScheduleTimeTag(`${startFormatted} - ${endFormatted}`);
+              } else if (startFormatted) {
+                sTag.textContent = I18N[state.lang].templateScheduleTimeTag(startFormatted);
+              } else {
+                sTag.textContent = t('templateScheduleTag');
+              }
+              meta.appendChild(sTag);
+            }
+
             content.appendChild(meta);
           }
 
@@ -7394,28 +7611,17 @@
           const actionsRow = document.createElement('div');
           actionsRow.className = 'template-actions-row';
 
-          const useNowBtn = document.createElement('button');
-          useNowBtn.type = 'button';
-          useNowBtn.className = 'tpl-use-btn';
-          useNowBtn.textContent = t('templateUseNowBtn');
-          useNowBtn.addEventListener('click', (e) => {
+          const useBtn = document.createElement('button');
+          useBtn.type = 'button';
+          useBtn.className = 'tpl-use-btn';
+          useBtn.textContent = t('templateUseBtn');
+          useBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             clearAllPendingDeleteConfirms(true);
-            createTaskFromTemplateNow(tpl.id);
+            useTemplateInTaskForm(tpl.id);
           });
 
-          const setDateBtn = document.createElement('button');
-          setDateBtn.type = 'button';
-          setDateBtn.className = 'tpl-schedule-btn';
-          setDateBtn.textContent = t('templateSetDateBtn');
-          setDateBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            clearAllPendingDeleteConfirms(true);
-            loadTemplateIntoTaskFormForDate(tpl.id);
-          });
-
-          actionsRow.appendChild(useNowBtn);
-          actionsRow.appendChild(setDateBtn);
+          actionsRow.appendChild(useBtn);
 
           const endControls = document.createElement('div');
           endControls.className = 'item-controls-end';
@@ -7620,6 +7826,7 @@
         els.pwaGuideIntro.textContent = t('pwaGuideIntro');
         els.pwaGuideStep1.textContent = t('pwaGuideStep1');
         els.pwaGuideStep2.textContent = t('pwaGuideStep2');
+        if (els.pwaGuideTip) els.pwaGuideTip.textContent = t('pwaGuideTip');
         els.pwaGuideOkBtn.textContent = t('pwaGuideOkBtn');
         syncOverlayInlineState(els.pwaGuideBackdrop, true);
         pushLayerHistory('pwaGuide');
@@ -8578,7 +8785,7 @@
           state.slots[2] || null
         ];
         const payload = {
-          version: '2.4.4',
+          version: '2.4.7',
           scope: 'tasks-only',
           exportedAt: new Date().toISOString(),
           slotCount: state.slotCount,
@@ -9136,7 +9343,7 @@
       function syncTaskFormCollapseUi() {
         if (!els.taskFormCollapseWrap || !els.toggleTaskFormBarBtn) return;
         const isEditing = Boolean(els.editTaskId && els.editTaskId.value);
-        const isOpen = Boolean(taskFormExpanded || isEditing || state.queue.length === 0 || isShareTargetTemporaryDraft);
+        const isOpen = Boolean(taskFormExpanded || isEditing || isShareTargetTemporaryDraft);
         els.taskFormCollapseWrap.classList.toggle('open', isOpen);
         els.toggleTaskFormBarBtn.setAttribute('aria-expanded', String(isOpen));
         els.toggleTaskFormBarText.textContent = isEditing
@@ -9178,11 +9385,18 @@
         els.templateNoteInput.placeholder = t('placeholderTemplateNote');
         els.labelTemplateMandatoryHeader.textContent = t('labelPriority');
         els.labelTemplateMandatory.textContent = t('labelTaskMandatory');
+        if (els.labelTemplateScheduleHeader) els.labelTemplateScheduleHeader.textContent = t('templateScheduleHeader');
+        if (els.labelTemplateHasSchedule) els.labelTemplateHasSchedule.textContent = t('templateHasScheduleLabel');
+        if (els.tplModeSingleDateBtn) els.tplModeSingleDateBtn.textContent = t('dateModeSingle');
+        if (els.tplModeRangeDateBtn) els.tplModeRangeDateBtn.textContent = t('dateModeRange');
+        if (els.templateDefaultTimeLabel) els.templateDefaultTimeLabel.textContent = t('templateDefaultTimeLabel');
+        if (els.templateDefaultEndTimeLabel) els.templateDefaultEndTimeLabel.textContent = t('templateDefaultEndTimeLabel');
         els.cancelTemplateEditBtn.textContent = t('cancelEditBtn');
         els.submitTemplateBtn.textContent = els.editTemplateId.value ? t('updateTemplateBtn') : t('saveTemplateBtn');
 
         syncTaskFormCollapseUi();
         syncTemplateFormCollapseUi();
+        syncTemplateScheduleUi();
         syncDeadlineModeUi();
         renderFormSubtasksSection();
         renderTplSubtasksSection();
@@ -9452,15 +9666,28 @@
               startControls.appendChild(downBtn);
             }
 
+            if (resolveTaskCalendarWindow(task)) {
+              const calSyncBtn = document.createElement('button');
+              calSyncBtn.type = 'button';
+              calSyncBtn.className = 'calendar-sync-card-btn';
+              calSyncBtn.textContent = t('calendarSyncCardBtn');
+              calSyncBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearAllPendingDeleteConfirms(true);
+                handleAdaptiveCalendarSync(task);
+              });
+              startControls.appendChild(calSyncBtn);
+            }
+
             const endControls = document.createElement('div');
             endControls.className = 'item-controls-end';
 
             const tplBtn = document.createElement('button');
             tplBtn.type = 'button';
-            tplBtn.className = 'ctrl-btn';
+            tplBtn.className = 'ctrl-btn-text';
             tplBtn.setAttribute('aria-label', t('saveAsTemplateAria'));
             tplBtn.title = t('saveAsTemplateBtn');
-            tplBtn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`;
+            tplBtn.textContent = t('saveAsTemplateShortBtn');
             tplBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               clearAllPendingDeleteConfirms(true);
@@ -9675,7 +9902,12 @@
             restoreBtn.textContent = t('restoreBtn');
             restoreBtn.addEventListener('click', () => {
               clearAllPendingDeleteConfirms(true);
-              restoreCompletedTask(item.id);
+              const res = restoreCompletedTask(item.id);
+              if (res && res.expiredCleared) {
+                showCalmToast(t('restoredExpiredDateClearedToast'));
+              } else {
+                showCalmToast(t('restoredToQueueToast'));
+              }
             });
             startControls.appendChild(restoreBtn);
 
@@ -9684,10 +9916,10 @@
 
             const tplBtn = document.createElement('button');
             tplBtn.type = 'button';
-            tplBtn.className = 'ctrl-btn';
+            tplBtn.className = 'ctrl-btn-text';
             tplBtn.setAttribute('aria-label', t('saveAsTemplateAria'));
             tplBtn.title = t('saveAsTemplateBtn');
-            tplBtn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>`;
+            tplBtn.textContent = t('saveAsTemplateShortBtn');
             tplBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               clearAllPendingDeleteConfirms(true);
@@ -9730,7 +9962,21 @@
       /* =========================================
          9. TASK CRUD & VAULT MODAL ACTIONS
          ========================================= */
+      function blurTaskFormActiveInput() {
+        try {
+          if (
+            document.activeElement
+            && els.taskForm
+            && els.taskForm.contains(document.activeElement)
+            && typeof document.activeElement.blur === 'function'
+          ) {
+            document.activeElement.blur();
+          }
+        } catch (_) {}
+      }
+
       function resetTaskFormFieldsOnly(collapseAfter = false) {
+        blurTaskFormActiveInput();
         els.editTaskId.value = '';
         els.taskTitleInput.value = '';
         els.taskNoteInput.value = '';
@@ -9745,6 +9991,7 @@
         formSubtasksOpen = false;
         draftSubtasks = [];
         els.cancelEditBtn.style.display = 'none';
+        els.clearDraftBtn.style.display = 'inline-flex';
         els.submitTaskBtn.textContent = t('addTaskBtn');
         if (collapseAfter) {
           taskFormExpanded = false;
@@ -9791,6 +10038,9 @@
           applyDraftPayloadToForm(payload, taskId);
         }
 
+        if (els.autoCalendarToggle) {
+          els.autoCalendarToggle.checked = false;
+        }
         taskFormExpanded = true;
         syncTaskFormCollapseUi();
         if (els.vaultBody) els.vaultBody.scrollTop = 0;
@@ -9832,7 +10082,7 @@
 
       function restoreCompletedTask(taskId) {
         const idx = state.completed.findIndex(item => item.id === taskId);
-        if (idx === -1) return;
+        if (idx === -1) return { restored: false, expiredCleared: false };
 
         const [compItem] = state.completed.splice(idx, 1);
         const existingLog = Array.isArray(compItem.completionLog)
@@ -9850,14 +10100,34 @@
             ? compItem.originalOrder
             : maxOrder + 1);
 
+        let nextDeadline = compItem.deadline || '';
+        let nextDeadlineMode = compItem.deadlineMode || 'single';
+        let nextDeadlineStart = compItem.deadlineStart || compItem.deadline || '';
+        let nextDeadlineEnd = compItem.deadlineEnd || '';
+        let expiredCleared = false;
+
+        const win = resolveTaskCalendarWindow(compItem);
+        if (win) {
+          const checkMs = compItem.deadlineMode === 'range' && compItem.deadlineEnd
+            ? win.endDate.getTime()
+            : win.startDate.getTime();
+          if (checkMs < Date.now()) {
+            nextDeadline = '';
+            nextDeadlineMode = 'single';
+            nextDeadlineStart = '';
+            nextDeadlineEnd = '';
+            expiredCleared = true;
+          }
+        }
+
         const restoredTask = normalizeTaskCommonFields({
           id: compItem.id || generateId(),
           title: compItem.title,
           note: compItem.note || '',
-          deadline: compItem.deadline || '',
-          deadlineMode: compItem.deadlineMode || 'single',
-          deadlineStart: compItem.deadlineStart || compItem.deadline || '',
-          deadlineEnd: compItem.deadlineEnd || '',
+          deadline: nextDeadline,
+          deadlineMode: nextDeadlineMode,
+          deadlineStart: nextDeadlineStart,
+          deadlineEnd: nextDeadlineEnd,
           manualMandatory: Boolean(compItem.manualMandatory),
           subtasks: normalizeSubtasks(compItem.subtasks),
           vaultOrder: restoredOrder,
@@ -9873,6 +10143,7 @@
         saveState();
         renderAll(false);
         restartGlitchTimer();
+        return { restored: true, expiredCleared };
       }
 
       function switchVaultTab(tabName) {
@@ -9911,6 +10182,7 @@
         openReorderSlot = null;
         activeQueueFilter = 'all';
         clearAllPendingDeleteConfirms(false);
+        draftStore = loadDraftStore();
         switchVaultTab(initialTab);
         let restored = false;
         if (!options.skipDraftRestore) {
@@ -9932,7 +10204,9 @@
       }
 
       function closeVaultModal(fromPopstate = false) {
-        saveCurrentFormDraft();
+        if (els.vaultBackdrop && els.vaultBackdrop.classList.contains('open')) {
+          saveCurrentFormDraft();
+        }
         isShareTargetTemporaryDraft = false;
         destroyQueueSortable();
         clearAllPendingDeleteConfirms(true);
@@ -10416,6 +10690,9 @@
         if (!inp) return;
         inp.addEventListener('change', () => {
           syncDatetimeFieldStates();
+          if (els.editTaskId.value && els.autoCalendarToggle && inp.value) {
+            els.autoCalendarToggle.checked = true;
+          }
           saveCurrentFormDraft();
         });
         inp.addEventListener('input', () => {
@@ -10566,6 +10843,9 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
           restartGlitchTimer();
           checkDueTaskNotifications();
           showCalmToast(t('taskUpdatedToast'));
+          if (shouldAutoCalendar && existing && resolveTaskCalendarWindow(existing)) {
+            handleAdaptiveCalendarSync(existing);
+          }
           return;
         }
 
@@ -10597,9 +10877,17 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
 
         state.queue.unshift(newTask);
         isShareTargetTemporaryDraft = false;
+        suppressAutoDraftUntil = Date.now() + 300;
         clearDraftForContext('new');
         saveState();
         resetTaskFormFieldsOnly(true);
+        setTimeout(() => {
+          if (!taskFormExpanded && !els.editTaskId.value && !draftStore.contexts['new']) {
+            if (els.taskTitleInput.value || els.taskNoteInput.value) {
+              resetTaskFormFieldsOnly(true);
+            }
+          }
+        }, 80);
         renderAll(true);
         restartGlitchTimer();
         checkDueTaskNotifications();
@@ -10615,6 +10903,17 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
 
         if (shouldAutoCalendar && resolveTaskCalendarWindow(newTask)) {
           handleAdaptiveCalendarSync(newTask);
+        }
+      });
+
+      window.addEventListener('storage', (evt) => {
+        if (!evt) return;
+        if (evt.key === DRAFTS_STORAGE_KEY) {
+          draftStore = loadDraftStore();
+        } else if (evt.key === STORAGE_KEY) {
+          state = loadState();
+          syncFocusSlots();
+          renderAll(false);
         }
       });
 
@@ -10654,6 +10953,28 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
         resetTemplateForm(true);
       });
 
+      if (els.templateHasScheduleInput) {
+        els.templateHasScheduleInput.addEventListener('change', () => {
+          syncTemplateScheduleUi();
+        });
+      }
+
+      if (els.tplModeSingleDateBtn) {
+        els.tplModeSingleDateBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          tplDeadlineMode = 'single';
+          syncTemplateScheduleUi();
+        });
+      }
+
+      if (els.tplModeRangeDateBtn) {
+        els.tplModeRangeDateBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          tplDeadlineMode = 'range';
+          syncTemplateScheduleUi();
+        });
+      }
+
       els.templateForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const title = els.templateTitleInput.value.trim();
@@ -10661,6 +10982,14 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
 
         const note = els.templateNoteInput.value.trim();
         const manualMandatory = Boolean(els.templateMandatoryInput.checked);
+        const hasSchedule = Boolean(els.templateHasScheduleInput && els.templateHasScheduleInput.checked);
+        const nextMode = hasSchedule && tplDeadlineMode === 'range' ? 'range' : 'single';
+        const defStart = hasSchedule && els.templateDefaultTimeInput
+          ? sanitizeTimeHHMM(els.templateDefaultTimeInput.value)
+          : '';
+        const defEnd = hasSchedule && nextMode === 'range' && els.templateDefaultEndTimeInput
+          ? sanitizeTimeHHMM(els.templateDefaultEndTimeInput.value)
+          : '';
 
         const pendingTitle = els.draftTplSubtaskTitleInput.value.trim();
         const combinedSubs = draftTplSubtasks.slice();
@@ -10684,6 +11013,10 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
             existing.title = title;
             existing.note = note;
             existing.manualMandatory = manualMandatory;
+            existing.hasSchedule = hasSchedule;
+            existing.deadlineMode = nextMode;
+            existing.defaultStartTime = defStart;
+            existing.defaultEndTime = defEnd;
             existing.subtasks = cleanedSubs;
           }
           saveState();
@@ -10698,6 +11031,10 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
           title,
           note,
           manualMandatory,
+          hasSchedule,
+          deadlineMode: nextMode,
+          defaultStartTime: defStart,
+          defaultEndTime: defEnd,
           subtasks: cleanedSubs
         });
         saveState();
