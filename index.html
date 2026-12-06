@@ -1,4 +1,4 @@
-<!-- V2.4.7 -->
+<!-- V2.5.0 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -580,9 +580,9 @@
     }
 
     .slot-pill-btn {
-      min-width: 34px;
+      min-width: 38px;
       min-height: 36px;
-      padding: 0 0.5rem;
+      padding: 0 0.52rem;
       border-radius: 9px;
       font-size: 0.88rem;
       font-weight: 700;
@@ -1068,6 +1068,25 @@
       min-width: 0;
     }
 
+    .drawer-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 0.42rem;
+      border-radius: 999px;
+      background-color: var(--badge-soft-bg);
+      border: 1px solid var(--badge-soft-border);
+      color: var(--badge-soft-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+
     .drawer-action-btn.dev-notes-btn.has-unread-pulse {
       border-color: var(--accent);
       background-color: var(--badge-soft-bg);
@@ -1170,9 +1189,10 @@
         gap: 0.35rem;
       }
       .slot-pill-btn {
-        min-width: 30px;
-        padding: 0 0.4rem;
-        font-size: 0.84rem;
+        min-width: 35px;
+        min-height: 36px;
+        padding: 0 0.45rem;
+        font-size: 0.85rem;
       }
       .vault-btn {
         padding: 0 0.72rem;
@@ -1414,10 +1434,10 @@
     }
 
     .show-more-btn {
-      min-height: 30px;
+      min-height: 38px;
       min-width: auto;
-      padding: 0.14rem 0.5rem;
-      border-radius: 8px;
+      padding: 0.25rem 0.68rem;
+      border-radius: 9px;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
@@ -1629,10 +1649,10 @@
     }
 
     .subtask-mini-input {
-      flex: 1;
-      min-width: 120px;
-      min-height: 38px;
-      padding: 0.35rem 0.6rem;
+      flex: 1 1 100%;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0.38rem 0.65rem;
       border-radius: 9px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-input);
@@ -1646,9 +1666,11 @@
     }
 
     .subtask-price-input {
-      width: 96px;
-      min-height: 38px;
-      padding: 0.35rem 0.55rem;
+      flex: 1 1 108px;
+      min-width: 108px;
+      max-width: 145px;
+      min-height: 40px;
+      padding: 0.38rem 0.6rem;
       border-radius: 9px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-input);
@@ -1747,18 +1769,18 @@
     }
 
     .deadline-mode-btn {
-      min-height: 36px;
+      min-height: 40px;
       min-width: 0;
-      padding: 0.25rem 0.42rem;
+      padding: 0.28rem 0.45rem;
       border-radius: 9px;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background-color: var(--bg-input);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      line-height: 1.25;
+      text-align: center;
     }
 
     .deadline-mode-btn.active {
@@ -2155,9 +2177,9 @@
     }
 
     .quick-filter-btn {
-      min-height: 36px;
+      min-height: 40px;
       min-width: 0;
-      padding: 0.25rem 0.45rem;
+      padding: 0.28rem 0.45rem;
       border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 700;
@@ -2602,6 +2624,84 @@
       unicode-bidi: isolate;
     }
 
+    /* Trash Modal & Backup Import Choice Modal */
+    .trash-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding: 0.62rem 0.82rem;
+      border-radius: 13px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .trash-retention-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      unicode-bidi: plaintext;
+    }
+
+    .trash-source-tag {
+      background-color: var(--badge-soft-bg);
+      border: 1px solid var(--badge-soft-border);
+      color: var(--badge-soft-text);
+    }
+
+    .trash-age-tag {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .import-summary-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.78rem 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .import-summary-row {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      unicode-bidi: plaintext;
+    }
+
+    .import-choice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .import-choice-actions > button {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .btn-danger-outline {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border-radius: 11px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border-soft);
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @media (hover: hover) {
+      .btn-danger-outline:hover {
+        border-color: var(--danger);
+      }
+    }
+
     /* Vault Tabs (Pending Tasks | Templates | Achievements) - Mobile No-Clip Fix */
     .vault-tabs {
       display: flex;
@@ -2611,6 +2711,8 @@
       background-color: var(--bg-primary);
       flex-shrink: 0;
       width: 100%;
+      position: relative;
+      z-index: 2;
     }
 
     .tab-btn {
@@ -2942,7 +3044,7 @@
       position: relative;
       border-radius: 14px;
       max-width: 100%;
-      overflow-x: hidden;
+      padding: 2px 1px 4px;
       flex-shrink: 0;
     }
 
@@ -2958,7 +3060,6 @@
       user-select: none;
       position: relative;
       max-width: 100%;
-      overflow-x: hidden;
       flex-shrink: 0;
       height: auto;
       transition: background-color 0.16s ease, border-color 0.16s ease;
@@ -2971,7 +3072,11 @@
     }
 
     .list-item.is-active-slot {
-      border-inline-start: 4px solid var(--accent);
+      box-shadow: inset 4px 0 0 0 var(--accent);
+    }
+
+    [dir="rtl"] .list-item.is-active-slot {
+      box-shadow: inset -4px 0 0 0 var(--accent);
     }
 
     .list-item-main {
@@ -3138,15 +3243,36 @@
       gap: 0.4rem;
     }
 
+    .item-secondary-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.55rem;
+      width: 100%;
+    }
+
+    .item-secondary-actions-row > button {
+      width: 100%;
+      min-width: 0;
+      justify-content: center;
+    }
+
     .item-controls-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.45rem;
       border-top: 1px solid var(--border-color);
       padding-top: 0.52rem;
       width: 100%;
       flex-wrap: wrap;
+    }
+
+    .item-secondary-actions-row + .item-controls-bar {
+      border-top: none;
+      padding-top: 0.05rem;
+      flex-wrap: nowrap;
     }
 
     .item-controls-start,
@@ -3154,7 +3280,7 @@
       display: flex;
       align-items: center;
       gap: 0.32rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .item-controls-end {
@@ -3370,7 +3496,7 @@
       }
 
       .vault-body {
-        padding: 0.85rem 0.78rem 1.15rem;
+        padding: 0.92rem 0.9rem 1.2rem;
       }
 
       .form-grid {
@@ -3379,7 +3505,7 @@
 
       .quick-filter-bar {
         gap: 0.25rem;
-        padding: 0.25rem;
+        padding: 0.28rem;
       }
 
       .quick-filter-btn {
@@ -3388,7 +3514,7 @@
       }
 
       .list-item {
-        padding: 0.78rem 0.78rem;
+        padding: 0.82rem 0.84rem;
       }
 
       .crop-capsule-btn {
@@ -3402,9 +3528,10 @@
       }
 
       .tab-btn {
+        flex: 1 1 auto;
         font-size: clamp(0.68rem, 3.05vw, 0.8rem);
-        padding: 0.5rem 0.2rem;
-        gap: 0.2rem;
+        padding: 0.5rem 0.36rem;
+        gap: 0.22rem;
       }
 
       .tab-count {
@@ -3511,6 +3638,14 @@
             </span>
           </button>
 
+          <button type="button" class="drawer-action-btn dev-notes-btn" id="trashMenuBtn">
+            <span class="dev-notes-btn-main">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              <span id="trashMenuBtnText">سجل المحذوفات</span>
+            </span>
+            <span class="drawer-count-pill" id="trashMenuCountBadge" dir="ltr" style="display: none;">0</span>
+          </button>
+
           <button type="button" class="drawer-action-btn" id="shareAppBtn">
             <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
             <span id="shareAppBtnText">مشاركة التطبيق</span>
@@ -3537,7 +3672,7 @@
         <!-- 6. Sidebar Footer: Developer Identity & Version Badge (Shortcuts to Dev Notes) -->
         <div class="drawer-footer" id="drawerFooter">
           <span class="drawer-dev-label" id="drawerDevLabel" role="button" tabindex="0" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.4.7</button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="ltr">v2.5.0</button>
         </div>
       </div>
     </div>
@@ -3743,6 +3878,47 @@
             <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             <span id="saveBackupFileText">حفظ النسخة الاحتياطية</span>
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRASH / DELETED HISTORY MODAL -->
+  <div class="modal-backdrop" id="trashModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
+    <div class="vault-modal" id="trashModalCard">
+      <div class="vault-header">
+        <h2 class="vault-title">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+          <span id="trashModalTitle">سجل المحذوفات</span>
+          <span class="tab-count" id="trashModalCountBadge" dir="ltr">0</span>
+        </h2>
+        <button type="button" class="btn-close" id="closeTrashModalBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="vault-body" id="trashModalBody">
+        <div class="trash-toolbar" id="trashToolbar"></div>
+        <div class="task-list" id="trashList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKUP IMPORT CHOICE MODAL (MERGE VS REPLACE) -->
+  <div class="modal-backdrop sub-modal-backdrop" id="importChoiceBackdrop" role="dialog" aria-modal="true" aria-labelledby="importChoiceTitle">
+    <div class="compact-modal" id="importChoiceCard">
+      <div class="vault-header">
+        <h3 class="vault-title" id="importChoiceTitle">استعادة النسخة الاحتياطية</h3>
+        <button type="button" class="btn-close" id="closeImportChoiceBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pwa-guide-body">
+        <p class="pwa-guide-intro" id="importChoiceDesc" dir="auto"></p>
+        <div class="import-summary-card" id="importSummaryCard"></div>
+        <div class="import-choice-actions">
+          <button type="button" class="btn-primary" id="importMergeBtn">➕ دمج مع الموجود</button>
+          <button type="button" class="btn-danger-outline" id="importReplaceBtn">♻️ استبدال الكل</button>
+          <button type="button" class="btn-secondary" id="importCancelBtn">إلغاء</button>
         </div>
       </div>
     </div>
@@ -3983,11 +4159,11 @@
       const DEVELOPER_NOTES_TEXT_EN = `• The "📅 Sync with Phone Calendar" toggle adapts to your device: it opens the Share Sheet on iPhone and downloads a clean (\u2066.ics\u2069) reminder prefixed with (FocusSpot -) on Android & PC—with dual alerts (30 min before and at event time). You can toggle it off temporarily when batch-adding tasks.
 • All tasks and templates stay 100% local on your device without accounts or servers. Export a JSON backup periodically for peace of mind.`;
 
-      const DEVELOPER_UPDATES_TEXT = `• معالجة بقاء المسودة بعد إضافة المهمة على أجهزة أندرويد الأقدم (بفصل تركيز الكيبورد ومنع الارتداد اللحظي بعد الإضافة ومزامنة المسودات بين التبويبات).
-• تحسين توافق تثبيت التطبيق المستقل (PWA / WebAPK) بضغط الأيقونة وفصل خصائصها في manifest.json، وتطوير القوالب وزر «استخدم القالب» وزر «📅 للتقويم» المباشر.`;
+      const DEVELOPER_UPDATES_TEXT = `• إضافة «سجل المحذوفات 🗑️» في القائمة الجانبية للاحتفاظ بالمهام المنتظرة والإنجازات والقوالب المحذوفة تلقائياً لمدة 30 يوماً مع إمكانية الاستعادة الكاملة بكل تفاصيلها ومواعيدها دون مسح.
+• إضافة نافذة اختيار ذكية عند استعادة النسخة الاحتياطية (دمج مع الموجود أو استبدال الكل) لحماية بياناتك الحالية، وإصلاح منبه الرعشة الحر ليكون الحد الأدنى 1، وإعادة ضبط الطي التلقائي عند الخروج والدخول لقائمة المهمات وتحسين التخطيط في اللغتين العربية والإنجليزية.`;
 
-      const DEVELOPER_UPDATES_TEXT_EN = `• Fixed lingering task drafts after submission on older Android keyboards by blurring active inputs, adding a post-submit IME guard, and syncing drafts across tabs.
-• Improved standalone PWA / WebAPK install compatibility, upgraded scheduled templates behind "Use Template", and added direct "📅 Calendar" export on scheduled cards.`;
+      const DEVELOPER_UPDATES_TEXT_EN = `• Added Deleted History (Trash 🗑️) in the sidebar with 30-day automatic retention and 100% full-fidelity restore (keeping all notes, sub-tasks & deadlines intact).
+• Added a Merge vs. Replace prompt when importing JSON backups, clamped Visual Glitch custom timing to minimum 1, added clean default collapse reset on reopening Task List, updated notification icons to PNG, and refined button/card layouts across Arabic & English.`;
       /* ===================================================================== */
 
       /* =========================================
@@ -4017,7 +4193,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.4.7',
+          versionBadgeText: 'v2.5.0',
           menuAria: 'القائمة الرئيسية',
           menuThemesTitle: 'الثيمات',
           menuLangTitle: 'اللغة',
@@ -4078,8 +4254,8 @@
           filterScheduled: 'مجدولة',
           filterMandatory: 'إلزامية',
           filterRegular: 'عادية',
-          dateModeSingle: '🔔 تذكير (يوم وساعة)',
-          dateModeRange: '⏳ فترة زمنية (بداية ونهاية)',
+          dateModeSingle: '🔔 تذكير محدد',
+          dateModeRange: '⏳ فترة زمنية',
           datetimePlaceholder: '📅 اختر اليوم والساعة...',
           autoCalendarLabel: '📅 مزامنة مع تقويم الهاتف',
           notifActivateBarText: '🔔 اضغط لتفعيل تنبيهات مواعيدك',
@@ -4115,8 +4291,8 @@
           subtasksToggleOpen: '+ إضافة خطوات فرعية (اختياري)',
           subtasksToggleClose: 'إخفاء الخطوات الفرعية',
           subtaskTitlePlaceholder: 'خطوة فرعية...',
-          subtaskPricePlaceholder: 'السعر (اختياري)',
-          subtaskQuickAddPlaceholder: 'إضافة خطوة سريعة...',
+          subtaskPricePlaceholder: 'السعر',
+          subtaskQuickAddPlaceholder: 'أضف خطوة فرعية...',
           subtaskAddBtnLabel: 'إضافة',
           subtaskEditBtnLabel: 'تعديل',
           subtaskSaveBtnLabel: 'حفظ',
@@ -4180,6 +4356,8 @@
           completedSubEmpty: 'أنهيت جميع المهام في قائمة المهمات. مساحة هادئة بالكامل.',
           emptyVaultTitle: 'لا توجد مهام نشطة حالياً',
           emptyVaultSub: 'افتح قائمة المهمات لإضافة مهمة واحدة واضحة لتبدأ بها.',
+          emptySlotWithQueueTitle: 'خانة تركيز جاهزة 🎯',
+          emptySlotWithQueueSub: 'اضغط بالأسفل لاختيار المهمة التالية من قائمة الانتظار عندما تكون مستعداً.',
           softCompletedMsg: 'خلصتي مهامك الحالية بنجاح يا قمر 🏆🎀 افتحي قائمة المهمات لو حابة تبدأي جولة جديدة ✨',
           softCompletedSubWithQueue: 'خدي نفس هادي ودافي، واختاري المهمة الجاية وقت ما تكوني جاهزة 🌸',
           softCompletedSubEmpty: 'ما شاء الله عليكي! خلصتي كل المهام اللي في القائمة، استمتعي بوقتك الرايق 🌷💖',
@@ -4222,9 +4400,42 @@
           confirmDeleteSingleText: 'هل تريد حذف هذا الإنجاز من السجل؟',
           confirmYes: 'تأكيد الحذف',
           undoBtn: 'تراجع',
-          closeAria: 'إغلاق'
+          closeAria: 'إغلاق',
+          glitchMinClampedToast: 'أقل مدة لمنبه الرعشة هي 1 — لإيقافه اختر «إيقاف»',
+          trashBtnText: 'سجل المحذوفات',
+          trashModalTitle: 'سجل المحذوفات',
+          trashRetentionNote: 'يُحفظ كل عنصر تلقائياً لمدة 30 يوماً قبل حذفه نهائياً.',
+          trashEmptyMsg: 'سجل المحذوفات فارغ حالياً.',
+          trashEmptyBtn: 'تفريغ السجل',
+          trashConfirmEmptyText: 'هل تريد تفريغ سجل المحذوفات نهائياً؟',
+          trashConfirmDeleteItemText: 'هل تريد حذف هذا العنصر نهائياً؟',
+          trashRestoreBtn: 'استعادة ↩️',
+          trashSourceQueue: 'من: المهام المنتظرة',
+          trashSourceCompleted: 'من: الإنجازات',
+          trashSourceTemplate: 'من: القوالب',
+          trashDeletedAtPrefix: 'حُذف:',
+          trashDaysLeft: (d) => d <= 1 ? 'متبقي أقل من يوم' : `متبقي ${d} يوم`,
+          movedToTrashToast: 'تم النقل إلى سجل المحذوفات 🗑️',
+          historyClearedToTrashToast: 'تم نقل سجل الإنجازات إلى المحذوفات 🗑️',
+          restoredFromTrashToast: 'تمت الاستعادة بنجاح ↩️',
+          trashEmptiedToast: 'تم تفريغ سجل المحذوفات',
+          importChoiceTitle: 'استعادة النسخة الاحتياطية',
+          importChoiceDesc: 'اختر كيف تريد تطبيق ملف النسخة الاحتياطية على بياناتك الحالية:',
+          importSummaryQueued: (n) => `📋 مهام منتظرة: ${n}`,
+          importSummaryCompleted: (n) => `🏆 إنجازات: ${n}`,
+          importSummaryTemplates: (n) => `📑 قوالب: ${n}`,
+          importSummaryTrash: (n) => `🗑️ في سجل المحذوفات: ${n}`,
+          importMergeBtn: '➕ دمج مع الموجود',
+          importReplaceBtn: '♻️ استبدال الكل',
+          importCancelBtn: 'إلغاء',
+          importMergedToast: 'تم دمج النسخة الاحتياطية مع بياناتك الحالية بنجاح.'
         },
         arSoft: {
+          emptySlotWithQueueTitle: 'خانة تركيز جاهزة 🌸',
+          emptySlotWithQueueSub: 'اضغطي بالأسفل لاختيار مهمتك الجاية وقت ما تكوني مستعدة 🎀✨',
+          trashConfirmEmptyText: 'هل تريدين تفريغ سجل المحذوفات نهائياً؟',
+          trashConfirmDeleteItemText: 'هل تريدين حذف هذا العنصر نهائياً؟',
+          importChoiceDesc: 'اختاري كيف تحبي تطبّقي ملف النسخة الاحتياطية على بياناتك الحالية:',
           placeholderTaskTitle: 'اكتبي مهمتك هنا...',
           placeholderTemplateTitle: 'اكتبي عنوان القالب هنا...',
           queueEmptyMsg: 'قائمة المهمات فارغة حالياً. أضيفي أول مهمة بالأعلى 🌸',
@@ -4272,7 +4483,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.4.7',
+          versionBadgeText: 'v2.5.0',
           menuAria: 'Main Menu',
           menuThemesTitle: 'Themes',
           menuLangTitle: 'Language',
@@ -4333,8 +4544,8 @@
           filterScheduled: 'Scheduled',
           filterMandatory: 'Mandatory',
           filterRegular: 'Regular',
-          dateModeSingle: '🔔 Reminder (Date & Time)',
-          dateModeRange: '⏳ Deadline (Time Range)',
+          dateModeSingle: '🔔 Date & Time',
+          dateModeRange: '⏳ Time Range',
           datetimePlaceholder: '📅 Pick date & time...',
           autoCalendarLabel: '📅 Sync with Phone Calendar',
           notifActivateBarText: '🔔 Tap to enable schedule notifications',
@@ -4370,8 +4581,8 @@
           subtasksToggleOpen: '+ Add Sub-tasks (Optional)',
           subtasksToggleClose: 'Hide Sub-tasks',
           subtaskTitlePlaceholder: 'Sub-task...',
-          subtaskPricePlaceholder: 'Price (opt.)',
-          subtaskQuickAddPlaceholder: 'Quick add sub-task...',
+          subtaskPricePlaceholder: 'Price',
+          subtaskQuickAddPlaceholder: 'Add sub-task...',
           subtaskAddBtnLabel: 'Add',
           subtaskEditBtnLabel: 'Edit',
           subtaskSaveBtnLabel: 'Save',
@@ -4435,6 +4646,8 @@
           completedSubEmpty: 'You cleared everything in Task List. Enjoy the calm.',
           emptyVaultTitle: 'No active tasks right now',
           emptyVaultSub: 'Open Task List to add one clear task to start with.',
+          emptySlotWithQueueTitle: 'Focus slot ready 🎯',
+          emptySlotWithQueueSub: 'Tap below to choose your next task from your pending list whenever you are ready.',
           softCompletedMsg: 'Current tasks completed, gorgeous 🏆🎀 Open Task List whenever you are ready for a new round ✨',
           softCompletedSubWithQueue: 'Take a sweet, gentle breath and select your next task whenever you feel ready 🌸',
           softCompletedSubEmpty: 'You cleared every single task in Task List! Enjoy your peaceful moment 🌷💖',
@@ -4477,7 +4690,35 @@
           confirmDeleteSingleText: 'Delete this achievement from history?',
           confirmYes: 'Confirm Delete',
           undoBtn: 'Undo',
-          closeAria: 'Close'
+          closeAria: 'Close',
+          glitchMinClampedToast: 'Minimum visual glitch alert is 1 — choose Off to disable',
+          trashBtnText: 'Deleted History',
+          trashModalTitle: 'Deleted History',
+          trashRetentionNote: 'Items are kept automatically for 30 days before permanent removal.',
+          trashEmptyMsg: 'Deleted history is empty right now.',
+          trashEmptyBtn: 'Empty Trash',
+          trashConfirmEmptyText: 'Permanently delete everything in Trash?',
+          trashConfirmDeleteItemText: 'Permanently delete this item?',
+          trashRestoreBtn: 'Restore ↩️',
+          trashSourceQueue: 'From: Pending Tasks',
+          trashSourceCompleted: 'From: Achievements',
+          trashSourceTemplate: 'From: Templates',
+          trashDeletedAtPrefix: 'Deleted:',
+          trashDaysLeft: (d) => d <= 1 ? 'Expires in <1 day' : `${d} days left`,
+          movedToTrashToast: 'Moved to Deleted History 🗑️',
+          historyClearedToTrashToast: 'Achievements moved to Deleted History 🗑️',
+          restoredFromTrashToast: 'Restored successfully ↩️',
+          trashEmptiedToast: 'Deleted history emptied',
+          importChoiceTitle: 'Restore Backup',
+          importChoiceDesc: 'Choose how you would like to apply this backup file to your current data:',
+          importSummaryQueued: (n) => `📋 Pending Tasks: ${n}`,
+          importSummaryCompleted: (n) => `🏆 Achievements: ${n}`,
+          importSummaryTemplates: (n) => `📑 Templates: ${n}`,
+          importSummaryTrash: (n) => `🗑️ In Trash: ${n}`,
+          importMergeBtn: '➕ Merge with Existing',
+          importReplaceBtn: '♻️ Replace All',
+          importCancelBtn: 'Cancel',
+          importMergedToast: 'Backup merged with your current data successfully.'
         }
       };
 
@@ -4510,6 +4751,7 @@
       const DRAFTS_STORAGE_KEY = 'focus_vault_app_v2_1_drafts';
       const DEV_NOTES_READ_KEY = 'nuqtat_tarkiz_dev_notes_read_v1';
       const NOTIFIED_TASKS_KEY = 'nuqtat_tarkiz_notified_v1';
+      const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
       const defaultState = {
         theme: 'navy',
@@ -4526,7 +4768,8 @@
         restingSlots: [false, false, false],
         queue: [],
         completed: [],
-        templates: []
+        templates: [],
+        trash: []
       };
 
       function normalizeSubtasks(rawList) {
@@ -4644,6 +4887,45 @@
             completionLog: Array.isArray(item.completionLog) ? item.completionLog : []
           };
         });
+      }
+
+      function normalizeTrashEntry(rawEntry, idx = 0) {
+        if (!rawEntry || typeof rawEntry !== 'object' || !rawEntry.item || typeof rawEntry.item !== 'object') {
+          return null;
+        }
+        const type = ['queue', 'completed', 'template'].includes(rawEntry.itemType) ? rawEntry.itemType : 'queue';
+        const parsedDelMs = Number(rawEntry.deletedAt);
+        const deletedAt = !isNaN(parsedDelMs) && parsedDelMs > 0 ? parsedDelMs : Date.now();
+        let normalizedItem = null;
+        if (type === 'template') {
+          normalizedItem = normalizeTemplatesList([rawEntry.item])[0] || null;
+        } else if (type === 'completed') {
+          normalizedItem = normalizeCompletedList([rawEntry.item])[0] || null;
+        } else {
+          normalizedItem = normalizeQueueList([rawEntry.item])[0] || null;
+        }
+        if (!normalizedItem || !String(normalizedItem.title || '').trim()) return null;
+        return {
+          trashId: typeof rawEntry.trashId === 'string' && rawEntry.trashId
+            ? rawEntry.trashId
+            : `tr_${idx}_${deletedAt.toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          itemType: type,
+          deletedAt,
+          item: normalizedItem
+        };
+      }
+
+      function pruneExpiredTrashList(list, nowMs = Date.now()) {
+        if (!Array.isArray(list)) return [];
+        return list.filter(entry => entry && typeof entry.deletedAt === 'number' && (nowMs - entry.deletedAt) < TRASH_RETENTION_MS);
+      }
+
+      function normalizeTrashList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const normalized = rawList
+          .map((entry, idx) => normalizeTrashEntry(entry, idx))
+          .filter(Boolean);
+        return pruneExpiredTrashList(normalized);
       }
 
       function sortQueueByVaultOrder() {
@@ -4771,7 +5053,8 @@
           restingSlots: restoredResting,
           queue: normalizeQueueList(parsed.queue),
           completed: normalizeCompletedList(parsed.completed),
-          templates: normalizeTemplatesList(parsed.templates)
+          templates: normalizeTemplatesList(parsed.templates),
+          trash: normalizeTrashList(parsed.trash)
         };
       }
 
@@ -4813,10 +5096,13 @@
       let activeQueueFilter = 'all';
       let activePickerFilter = 'all';
       let confirmClearHistory = false;
+      let confirmEmptyTrash = false;
       let confirmRemoveAvatar = false;
       let pendingDeleteQueueId = null;
       let pendingDeleteCompletedId = null;
       let pendingDeleteTemplateId = null;
+      let pendingDeleteTrashId = null;
+      let pendingImportRawData = null;
       let expandedHistoryIds = new Set();
       let expandedTextKeys = new Set();
       let expandedSubtaskTaskIds = new Set();
@@ -4968,6 +5254,7 @@
       function saveState() {
         try {
           sortQueueByVaultOrder();
+          state.trash = pruneExpiredTrashList(state.trash);
           const threeSlots = [
             state.slots[0] || null,
             state.slots[1] || null,
@@ -5667,8 +5954,8 @@
 
           const swOptions = {
             body,
-            icon: './icon.svg',
-            badge: './icon.svg',
+            icon: './icon.png',
+            badge: './icon.png',
             tag: `nuqtat-task-${task.id}`,
             renotify: true,
             requireInteraction: true,
@@ -5689,7 +5976,7 @@
               } catch (_) {
                 await reg.showNotification(title, {
                   body,
-                  icon: './icon.svg',
+                  icon: './icon.png',
                   tag: `nuqtat-task-${task.id}`,
                   requireInteraction: true,
                   data: { taskId: task.id }
@@ -5701,7 +5988,7 @@
 
           new window.Notification(title, {
             body,
-            icon: './icon.svg',
+            icon: './icon.png',
             tag: `nuqtat-task-${task.id}`,
             requireInteraction: true
           });
@@ -6530,6 +6817,26 @@
 
         devNotesMenuBtn: document.getElementById('devNotesMenuBtn'),
         devNotesMenuBtnText: document.getElementById('devNotesMenuBtnText'),
+        trashMenuBtn: document.getElementById('trashMenuBtn'),
+        trashMenuBtnText: document.getElementById('trashMenuBtnText'),
+        trashMenuCountBadge: document.getElementById('trashMenuCountBadge'),
+        trashModalBackdrop: document.getElementById('trashModalBackdrop'),
+        trashModalCard: document.getElementById('trashModalCard'),
+        trashModalTitle: document.getElementById('trashModalTitle'),
+        trashModalCountBadge: document.getElementById('trashModalCountBadge'),
+        closeTrashModalBtn: document.getElementById('closeTrashModalBtn'),
+        trashModalBody: document.getElementById('trashModalBody'),
+        trashToolbar: document.getElementById('trashToolbar'),
+        trashList: document.getElementById('trashList'),
+        importChoiceBackdrop: document.getElementById('importChoiceBackdrop'),
+        importChoiceCard: document.getElementById('importChoiceCard'),
+        importChoiceTitle: document.getElementById('importChoiceTitle'),
+        closeImportChoiceBtn: document.getElementById('closeImportChoiceBtn'),
+        importChoiceDesc: document.getElementById('importChoiceDesc'),
+        importSummaryCard: document.getElementById('importSummaryCard'),
+        importMergeBtn: document.getElementById('importMergeBtn'),
+        importReplaceBtn: document.getElementById('importReplaceBtn'),
+        importCancelBtn: document.getElementById('importCancelBtn'),
         devNotesBackdrop: document.getElementById('devNotesBackdrop'),
         devNotesCard: document.getElementById('devNotesCard'),
         devNotesTitle: document.getElementById('devNotesTitle'),
@@ -6794,8 +7101,12 @@
           closePwaGuideModal(true);
         } else if (layerName === 'calendarPrompt') {
           closeCalendarPromptModal(true);
+        } else if (layerName === 'importChoice') {
+          closeImportChoiceModal(true);
         } else if (layerName === 'export') {
           closeExportBackupModal(true);
+        } else if (layerName === 'trash') {
+          closeTrashModal(true);
         } else if (layerName === 'taskPicker') {
           closeTaskPickerModal(true);
         } else if (layerName === 'vault') {
@@ -6828,6 +7139,8 @@
           els.calendarPromptBackdrop,
           els.cropModalBackdrop,
           els.exportModalBackdrop,
+          els.importChoiceBackdrop,
+          els.trashModalBackdrop,
           els.taskPickerBackdrop,
           els.vaultBackdrop
         ];
@@ -7098,9 +7411,13 @@
       }
 
       function renderFormSubtasksSection() {
+        const closedBase = t('subtasksToggleOpen');
+        const closedLabel = !formSubtasksOpen && draftSubtasks.length > 0
+          ? `${closedBase} (${draftSubtasks.length})`
+          : closedBase;
         els.formSubtasksToggleLabel.textContent = formSubtasksOpen
           ? t('subtasksToggleClose')
-          : t('subtasksToggleOpen');
+          : closedLabel;
         els.formSubtasksChevron.textContent = formSubtasksOpen ? '▴' : '▾';
         els.toggleFormSubtasksBtn.setAttribute('aria-expanded', String(formSubtasksOpen));
         els.formSubtasksEditor.style.display = formSubtasksOpen ? 'flex' : 'none';
@@ -7184,7 +7501,9 @@
         pendingDeleteQueueId = null;
         pendingDeleteCompletedId = null;
         pendingDeleteTemplateId = null;
+        pendingDeleteTrashId = null;
         confirmClearHistory = false;
+        confirmEmptyTrash = false;
         if (shouldBlur && document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('ctrl-btn')) {
           document.activeElement.blur();
         }
@@ -7195,6 +7514,7 @@
         if (tabType === 'queue') isAlreadyOpen = pendingDeleteQueueId === itemId;
         else if (tabType === 'completed') isAlreadyOpen = pendingDeleteCompletedId === itemId;
         else if (tabType === 'templates') isAlreadyOpen = pendingDeleteTemplateId === itemId;
+        else if (tabType === 'trash') isAlreadyOpen = pendingDeleteTrashId === itemId;
 
         clearAllPendingDeleteConfirms(false);
 
@@ -7204,8 +7524,13 @@
           if (tabType === 'queue') pendingDeleteQueueId = itemId;
           else if (tabType === 'completed') pendingDeleteCompletedId = itemId;
           else if (tabType === 'templates') pendingDeleteTemplateId = itemId;
+          else if (tabType === 'trash') pendingDeleteTrashId = itemId;
         }
-        renderVaultLists();
+        if (tabType === 'trash') {
+          renderTrashModal();
+        } else {
+          renderVaultLists();
+        }
       }
 
       function createUnifiedDeleteConfirmBar(questionText, onConfirm, onCancel) {
@@ -7506,18 +7831,26 @@
       }
 
       function deleteTemplateItem(tplId) {
+        const idx = state.templates.findIndex(item => item.id === tplId);
+        if (idx === -1) return;
         const prevTemplates = structuredClone(state.templates);
-        state.templates = state.templates.filter(item => item.id !== tplId);
+        const removedItem = structuredClone(state.templates[idx]);
+        state.templates.splice(idx, 1);
+        const addedTrashIds = pushItemsToTrash('template', [removedItem]);
         if (els.editTemplateId.value === tplId) {
           resetTemplateForm(true);
         }
         clearAllPendingDeleteConfirms(true);
         saveState();
         renderVaultLists();
+        updateTrashBadgeCounts();
         showCalmToast(t('templateDeletedToast'), () => {
+          removeTrashEntriesByIds(addedTrashIds);
           state.templates = prevTemplates;
           saveState();
           renderVaultLists();
+          updateTrashBadgeCounts();
+          showCalmToast(t('restoredFromTrashToast'));
         });
       }
 
@@ -8630,7 +8963,7 @@
           btn.classList.toggle('active', btn.dataset.slots === '1');
         });
 
-        ['#drawerBackdrop', '#drawerMenu', '#devNotesBackdrop', '#taskPickerBackdrop', '#vaultBackdrop', '#pwaGuideBackdrop', '#calendarPromptBackdrop', '#cropModalBackdrop', '#exportModalBackdrop'].forEach(sel => {
+        ['#drawerBackdrop', '#drawerMenu', '#devNotesBackdrop', '#taskPickerBackdrop', '#vaultBackdrop', '#pwaGuideBackdrop', '#calendarPromptBackdrop', '#cropModalBackdrop', '#exportModalBackdrop', '#trashModalBackdrop', '#importChoiceBackdrop'].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) {
             el.classList.remove('open');
@@ -8779,13 +9112,14 @@
 
       function buildTasksBackupJson() {
         sortQueueByVaultOrder();
+        state.trash = pruneExpiredTrashList(state.trash);
         const threeSlots = [
           state.slots[0] || null,
           state.slots[1] || null,
           state.slots[2] || null
         ];
         const payload = {
-          version: '2.4.7',
+          version: '2.5.0',
           scope: 'tasks-only',
           exportedAt: new Date().toISOString(),
           slotCount: state.slotCount,
@@ -8794,7 +9128,8 @@
           restingSlots: state.restingSlots.slice(0, 3),
           queue: structuredClone(state.queue),
           completed: structuredClone(state.completed),
-          templates: structuredClone(state.templates)
+          templates: structuredClone(state.templates),
+          trash: structuredClone(state.trash)
         };
         return JSON.stringify(payload, null, 2);
       }
@@ -8858,6 +9193,164 @@
         triggerDirectJsonDownload(fileBaseName, jsonStr);
       }
 
+      function openImportChoiceModal(rawData) {
+        pendingImportRawData = rawData;
+        const qList = normalizeQueueList(rawData.queue);
+        const cList = normalizeCompletedList(rawData.completed);
+        const tplList = normalizeTemplatesList(rawData.templates);
+        const trList = normalizeTrashList(rawData.trash);
+
+        els.importChoiceTitle.textContent = t('importChoiceTitle');
+        els.importChoiceDesc.textContent = t('importChoiceDesc');
+        els.closeImportChoiceBtn.setAttribute('aria-label', t('closeAria'));
+        els.importMergeBtn.textContent = t('importMergeBtn');
+        els.importReplaceBtn.textContent = t('importReplaceBtn');
+        els.importCancelBtn.textContent = t('importCancelBtn');
+
+        els.importSummaryCard.innerHTML = '';
+        const summaryLines = [
+          I18N[state.lang].importSummaryQueued(qList.length),
+          I18N[state.lang].importSummaryCompleted(cList.length),
+          I18N[state.lang].importSummaryTemplates(tplList.length)
+        ];
+        if (trList.length > 0) {
+          summaryLines.push(I18N[state.lang].importSummaryTrash(trList.length));
+        }
+        summaryLines.forEach(text => {
+          const row = document.createElement('div');
+          row.className = 'import-summary-row';
+          row.textContent = text;
+          els.importSummaryCard.appendChild(row);
+        });
+
+        syncOverlayInlineState(els.importChoiceBackdrop, true);
+        pushLayerHistory('importChoice');
+      }
+
+      function closeImportChoiceModal(fromPopstate = false) {
+        pendingImportRawData = null;
+        syncOverlayInlineState(els.importChoiceBackdrop, false);
+        if (document.activeElement && els.importChoiceBackdrop && els.importChoiceBackdrop.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (!fromPopstate) {
+          popLayerHistorySilent('importChoice');
+        }
+      }
+
+      function applyPendingBackupImport(mode) {
+        const rawData = pendingImportRawData;
+        if (!rawData) {
+          closeImportChoiceModal(false);
+          return;
+        }
+
+        if (mode === 'merge') {
+          const importedQueue = normalizeQueueList(rawData.queue);
+          const importedCompleted = normalizeCompletedList(rawData.completed);
+          const importedTemplates = normalizeTemplatesList(rawData.templates);
+          const importedTrash = normalizeTrashList(rawData.trash);
+
+          const existingQueueIds = new Set(state.queue.map(item => item.id));
+          sortQueueByVaultOrder();
+          let maxOrder = state.queue.reduce((acc, item) => {
+            const val = typeof item.vaultOrder === 'number' && !isNaN(item.vaultOrder) ? item.vaultOrder : -1;
+            return Math.max(acc, val);
+          }, -1);
+
+          importedQueue.forEach(item => {
+            if (existingQueueIds.has(item.id)) return;
+            existingQueueIds.add(item.id);
+            maxOrder += 1;
+            state.queue.push({
+              ...item,
+              vaultOrder: maxOrder,
+              originalOrder: maxOrder
+            });
+          });
+          sortQueueByVaultOrder();
+
+          const existingCompletedMap = new Map(state.completed.map(item => [item.id, item]));
+          importedCompleted.forEach(item => {
+            if (existingCompletedMap.has(item.id)) {
+              const target = existingCompletedMap.get(item.id);
+              const mergedLog = Array.from(new Set(
+                (Array.isArray(target.completionLog) ? target.completionLog : []).concat(
+                  Array.isArray(item.completionLog) ? item.completionLog : []
+                )
+              )).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+              target.completionLog = mergedLog;
+              if (mergedLog.length > 0) {
+                target.completedAt = mergedLog[mergedLog.length - 1];
+              }
+            } else {
+              existingCompletedMap.set(item.id, item);
+              state.completed.push(item);
+            }
+          });
+
+          const existingTplIds = new Set(state.templates.map(item => item.id));
+          importedTemplates.forEach(item => {
+            if (!existingTplIds.has(item.id)) {
+              existingTplIds.add(item.id);
+              state.templates.push(item);
+            }
+          });
+
+          const existingTrashIds = new Set(state.trash.map(entry => entry.trashId));
+          importedTrash.forEach(entry => {
+            if (!existingTrashIds.has(entry.trashId)) {
+              existingTrashIds.add(entry.trashId);
+              state.trash.push(entry);
+            }
+          });
+          state.trash = pruneExpiredTrashList(state.trash);
+
+          closeImportChoiceModal(false);
+          syncFocusSlots();
+          saveState();
+          renderAll(true);
+          restartGlitchTimer();
+          showBackupNotice(t('importMergedToast'), false);
+          showCalmToast(t('importMergedToast'));
+          return;
+        }
+
+        state.queue = normalizeQueueList(rawData.queue);
+        sortQueueByVaultOrder();
+        state.completed = normalizeCompletedList(rawData.completed);
+        if (Array.isArray(rawData.templates)) {
+          state.templates = normalizeTemplatesList(rawData.templates);
+        } else {
+          state.templates = [];
+        }
+        state.trash = Array.isArray(rawData.trash) ? normalizeTrashList(rawData.trash) : [];
+
+        if ([1, 2, 3].includes(Number(rawData.slotCount))) {
+          state.slotCount = Number(rawData.slotCount);
+        }
+        const importedSlots = extractThreeSlots(rawData);
+        state.slots = importedSlots.slice();
+        state.activeAssignments = importedSlots.slice();
+        if (Array.isArray(rawData.restingSlots)) {
+          state.restingSlots = [
+            Boolean(rawData.restingSlots[0]),
+            Boolean(rawData.restingSlots[1]),
+            Boolean(rawData.restingSlots[2])
+          ];
+        } else {
+          state.restingSlots = [false, false, false];
+        }
+
+        closeImportChoiceModal(false);
+        syncFocusSlots();
+        saveState();
+        renderAll(true);
+        restartGlitchTimer();
+        showBackupNotice(t('importSuccessMsg'), false);
+        showCalmToast(t('importSuccessMsg'));
+      }
+
       function importBackupFromFile(file) {
         if (!file) return;
         const reader = new FileReader();
@@ -8869,38 +9362,12 @@
               ? parsed.data
               : parsed;
 
-            if (!rawData || typeof rawData !== 'object' || (!Array.isArray(rawData.queue) && !Array.isArray(rawData.completed) && !Array.isArray(rawData.slots) && !Array.isArray(rawData.activeAssignments) && !Array.isArray(rawData.templates))) {
+            if (!rawData || typeof rawData !== 'object' || (!Array.isArray(rawData.queue) && !Array.isArray(rawData.completed) && !Array.isArray(rawData.slots) && !Array.isArray(rawData.activeAssignments) && !Array.isArray(rawData.templates) && !Array.isArray(rawData.trash))) {
               showBackupNotice(t('importInvalidMsg'), true);
               return;
             }
 
-            state.queue = normalizeQueueList(rawData.queue);
-            sortQueueByVaultOrder();
-            state.completed = normalizeCompletedList(rawData.completed);
-            if (Array.isArray(rawData.templates)) {
-              state.templates = normalizeTemplatesList(rawData.templates);
-            }
-            if ([1, 2, 3].includes(Number(rawData.slotCount))) {
-              state.slotCount = Number(rawData.slotCount);
-            }
-            const importedSlots = extractThreeSlots(rawData);
-            state.slots = importedSlots.slice();
-            state.activeAssignments = importedSlots.slice();
-            if (Array.isArray(rawData.restingSlots)) {
-              state.restingSlots = [
-                Boolean(rawData.restingSlots[0]),
-                Boolean(rawData.restingSlots[1]),
-                Boolean(rawData.restingSlots[2])
-              ];
-            } else {
-              state.restingSlots = [false, false, false];
-            }
-
-            syncFocusSlots();
-            saveState();
-            renderAll(true);
-            restartGlitchTimer();
-            showBackupNotice(t('importSuccessMsg'), false);
+            openImportChoiceModal(rawData);
           } catch (_) {
             showBackupNotice(t('importInvalidMsg'), true);
           }
@@ -8942,6 +9409,8 @@
         els.customGlitchUnit.value = state.customGlitchUnit;
 
         els.devNotesMenuBtnText.textContent = t('devNotesBtnText');
+        if (els.trashMenuBtnText) els.trashMenuBtnText.textContent = t('trashBtnText');
+        if (els.trashModalTitle) els.trashModalTitle.textContent = t('trashModalTitle');
         els.shareAppBtnText.textContent = t('shareAppBtn');
         els.installAppBtnText.textContent = t('installAppBtn');
         els.exportBackupText.textContent = t('exportBackupText');
@@ -8956,6 +9425,7 @@
           els.softWelcomeSkipBtn.textContent = t('softWelcomeSkip');
         }
 
+        updateTrashBadgeCounts();
         renderProfileSection();
         renderThemeOptions();
         renderGlitchPresets();
@@ -9307,8 +9777,8 @@
               msg.textContent = isSoft ? t('softCompletedMsg') : t('completedMsg');
               sub.textContent = isSoft ? t('softCompletedSubWithQueue') : t('completedSubWithQueue');
             } else {
-              msg.textContent = isSoft ? t('softEmptyVaultTitle') : t('emptyVaultTitle');
-              sub.textContent = isSoft ? t('softEmptyVaultSub') : t('emptyVaultSub');
+              msg.textContent = t('emptySlotWithQueueTitle');
+              sub.textContent = t('emptySlotWithQueueSub');
             }
 
             restCard.appendChild(msg);
@@ -9666,22 +10136,7 @@
               startControls.appendChild(downBtn);
             }
 
-            if (resolveTaskCalendarWindow(task)) {
-              const calSyncBtn = document.createElement('button');
-              calSyncBtn.type = 'button';
-              calSyncBtn.className = 'calendar-sync-card-btn';
-              calSyncBtn.textContent = t('calendarSyncCardBtn');
-              calSyncBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                clearAllPendingDeleteConfirms(true);
-                handleAdaptiveCalendarSync(task);
-              });
-              startControls.appendChild(calSyncBtn);
-            }
-
-            const endControls = document.createElement('div');
-            endControls.className = 'item-controls-end';
-
+            const hasCalSync = Boolean(resolveTaskCalendarWindow(task));
             const tplBtn = document.createElement('button');
             tplBtn.type = 'button';
             tplBtn.className = 'ctrl-btn-text';
@@ -9693,6 +10148,28 @@
               clearAllPendingDeleteConfirms(true);
               saveTaskPayloadAsTemplate(task);
             });
+
+            if (hasCalSync) {
+              const secondaryActionsRow = document.createElement('div');
+              secondaryActionsRow.className = 'item-secondary-actions-row';
+
+              const calSyncBtn = document.createElement('button');
+              calSyncBtn.type = 'button';
+              calSyncBtn.className = 'calendar-sync-card-btn';
+              calSyncBtn.textContent = t('calendarSyncCardBtn');
+              calSyncBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearAllPendingDeleteConfirms(true);
+                handleAdaptiveCalendarSync(task);
+              });
+
+              secondaryActionsRow.appendChild(calSyncBtn);
+              secondaryActionsRow.appendChild(tplBtn);
+              item.appendChild(secondaryActionsRow);
+            }
+
+            const endControls = document.createElement('div');
+            endControls.className = 'item-controls-end';
 
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
@@ -9714,7 +10191,9 @@
               togglePendingDeleteConfirm('queue', task.id, delBtn);
             });
 
-            endControls.appendChild(tplBtn);
+            if (!hasCalSync) {
+              endControls.appendChild(tplBtn);
+            }
             endControls.appendChild(editBtn);
             endControls.appendChild(delBtn);
 
@@ -9746,11 +10225,20 @@
             yesBtn.className = 'btn-clear-history';
             yesBtn.textContent = t('confirmYes');
             yesBtn.addEventListener('click', () => {
+              const prevCompleted = structuredClone(state.completed);
+              const addedTrashIds = pushItemsToTrash('completed', prevCompleted);
               state.completed = [];
               clearAllPendingDeleteConfirms(true);
               expandedHistoryIds.clear();
               saveState();
               renderAll(false);
+              showCalmToast(t('historyClearedToTrashToast'), () => {
+                removeTrashEntriesByIds(addedTrashIds);
+                state.completed = prevCompleted;
+                saveState();
+                renderAll(false);
+                showCalmToast(t('restoredFromTrashToast'));
+              });
             });
 
             const noBtn = document.createElement('button');
@@ -9947,6 +10435,7 @@
         }
 
         renderTemplatesList();
+        updateTrashBadgeCounts();
       }
 
       function renderAll(animateCards = false) {
@@ -9956,6 +10445,9 @@
         renderVaultTexts();
         if (els.taskPickerBackdrop && els.taskPickerBackdrop.classList.contains('open')) {
           renderTaskPickerList();
+        }
+        if (els.trashModalBackdrop && els.trashModalBackdrop.classList.contains('open')) {
+          renderTrashModal();
         }
       }
 
@@ -10047,11 +10539,297 @@
         els.taskTitleInput.focus();
       }
 
+      function pushItemsToTrash(itemType, itemsArray) {
+        if (!Array.isArray(itemsArray) || itemsArray.length === 0) return [];
+        state.trash = pruneExpiredTrashList(state.trash);
+        const nowMs = Date.now();
+        const addedIds = [];
+        const newEntries = itemsArray.map((item, idx) => {
+          const trashId = `tr_${nowMs.toString(36)}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+          addedIds.push(trashId);
+          return {
+            trashId,
+            itemType,
+            deletedAt: nowMs,
+            item: structuredClone(item)
+          };
+        });
+        state.trash = newEntries.concat(state.trash);
+        return addedIds;
+      }
+
+      function removeTrashEntriesByIds(trashIds) {
+        if (!Array.isArray(trashIds) || trashIds.length === 0) return;
+        const removeSet = new Set(trashIds);
+        state.trash = state.trash.filter(entry => !removeSet.has(entry.trashId));
+      }
+
+      function updateTrashBadgeCounts() {
+        state.trash = pruneExpiredTrashList(state.trash);
+        const count = Array.isArray(state.trash) ? state.trash.length : 0;
+        if (els.trashMenuCountBadge) {
+          els.trashMenuCountBadge.textContent = String(count);
+          els.trashMenuCountBadge.style.display = count > 0 ? 'inline-flex' : 'none';
+        }
+        if (els.trashModalCountBadge) {
+          els.trashModalCountBadge.textContent = String(count);
+        }
+      }
+
+      function getTrashSourceLabel(itemType) {
+        if (itemType === 'completed') return t('trashSourceCompleted');
+        if (itemType === 'template') return t('trashSourceTemplate');
+        return t('trashSourceQueue');
+      }
+
+      function restoreFromTrash(trashId) {
+        const idx = state.trash.findIndex(entry => entry.trashId === trashId);
+        if (idx === -1) return;
+        const [entry] = state.trash.splice(idx, 1);
+
+        if (entry.itemType === 'template') {
+          const tplCopy = normalizeTemplatesList([entry.item])[0];
+          if (tplCopy) {
+            if (state.templates.some(x => x.id === tplCopy.id)) {
+              tplCopy.id = generateTemplateId();
+            }
+            state.templates.unshift(tplCopy);
+          }
+        } else if (entry.itemType === 'completed') {
+          const compCopy = normalizeCompletedList([entry.item])[0];
+          if (compCopy) {
+            if (state.completed.some(x => x.id === compCopy.id)) {
+              compCopy.id = generateId();
+            }
+            state.completed.unshift(compCopy);
+          }
+        } else {
+          const queueCopy = normalizeQueueList([entry.item])[0];
+          if (queueCopy) {
+            if (state.queue.some(x => x.id === queueCopy.id)) {
+              queueCopy.id = generateId();
+            }
+            state.queue.push(queueCopy);
+            sortQueueByVaultOrder();
+          }
+        }
+
+        clearAllPendingDeleteConfirms(true);
+        syncFocusSlots();
+        saveState();
+        renderAll(false);
+        restartGlitchTimer();
+        renderTrashModal();
+        showCalmToast(t('restoredFromTrashToast'));
+      }
+
+      function permanentlyDeleteTrashItem(trashId) {
+        const idx = state.trash.findIndex(entry => entry.trashId === trashId);
+        if (idx === -1) return;
+        state.trash.splice(idx, 1);
+        clearAllPendingDeleteConfirms(true);
+        saveState();
+        updateTrashBadgeCounts();
+        renderTrashModal();
+      }
+
+      function emptyAllTrash() {
+        state.trash = [];
+        clearAllPendingDeleteConfirms(true);
+        saveState();
+        updateTrashBadgeCounts();
+        renderTrashModal();
+        showCalmToast(t('trashEmptiedToast'));
+      }
+
+      function renderTrashModal() {
+        state.trash = pruneExpiredTrashList(state.trash);
+        updateTrashBadgeCounts();
+        if (els.trashModalTitle) els.trashModalTitle.textContent = t('trashModalTitle');
+        if (els.closeTrashModalBtn) els.closeTrashModalBtn.setAttribute('aria-label', t('closeAria'));
+
+        els.trashToolbar.innerHTML = '';
+        const noteSpan = document.createElement('span');
+        noteSpan.className = 'trash-retention-note';
+        noteSpan.textContent = t('trashRetentionNote');
+        els.trashToolbar.appendChild(noteSpan);
+
+        if (state.trash.length > 0) {
+          if (confirmEmptyTrash) {
+            const bar = createUnifiedDeleteConfirmBar(
+              t('trashConfirmEmptyText'),
+              () => emptyAllTrash(),
+              () => {
+                confirmEmptyTrash = false;
+                renderTrashModal();
+              }
+            );
+            els.trashToolbar.appendChild(bar);
+          } else {
+            const emptyBtn = document.createElement('button');
+            emptyBtn.type = 'button';
+            emptyBtn.className = 'btn-clear-history';
+            emptyBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg><span>${t('trashEmptyBtn')}</span>`;
+            emptyBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              clearAllPendingDeleteConfirms(false);
+              confirmEmptyTrash = true;
+              renderTrashModal();
+            });
+            els.trashToolbar.appendChild(emptyBtn);
+          }
+        }
+
+        els.trashList.innerHTML = '';
+        if (state.trash.length === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'empty-list-msg';
+          emptyEl.textContent = t('trashEmptyMsg');
+          els.trashList.appendChild(emptyEl);
+          return;
+        }
+
+        const nowMs = Date.now();
+        state.trash.forEach(entry => {
+          const dataItem = entry.item;
+          const isConfirmingDel = pendingDeleteTrashId === entry.trashId;
+          const daysLeft = Math.max(1, Math.ceil((entry.deletedAt + TRASH_RETENTION_MS - nowMs) / (24 * 60 * 60 * 1000)));
+
+          const row = document.createElement('div');
+          row.className = 'list-item';
+
+          const mainZone = document.createElement('div');
+          mainZone.className = 'list-item-main';
+
+          const content = document.createElement('div');
+          content.className = 'item-content';
+
+          content.appendChild(
+            createExpandableTextBlock(`trash_title_${entry.trashId}`, dataItem.title, 'div', 'item-title', true)
+          );
+
+          if (dataItem.note && dataItem.note.trim()) {
+            content.appendChild(
+              createExpandableTextBlock(`trash_note_${entry.trashId}`, dataItem.note, 'div', 'item-note', true)
+            );
+          }
+
+          const subWidget = renderSubtasksWidget(dataItem, true, true);
+          if (subWidget) {
+            content.appendChild(subWidget);
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'item-meta';
+
+          const sourceTag = document.createElement('span');
+          sourceTag.className = 'mini-tag trash-source-tag';
+          sourceTag.textContent = getTrashSourceLabel(entry.itemType);
+          meta.appendChild(sourceTag);
+
+          const ageTag = document.createElement('span');
+          ageTag.className = 'mini-tag trash-age-tag';
+          ageTag.textContent = `${t('trashDeletedAtPrefix')} ${formatDateTime(new Date(entry.deletedAt).toISOString())} • ${I18N[state.lang].trashDaysLeft(daysLeft)}`;
+          meta.appendChild(ageTag);
+
+          if (entry.itemType !== 'template') {
+            const schedText = formatTaskScheduleLabel(dataItem);
+            if (schedText) {
+              const st = getTaskStatus(dataItem);
+              const dTag = document.createElement('span');
+              dTag.className = 'mini-tag ' + (st.isOverdue ? 'overdue-tag' : (st.isUrgent ? 'urgent-tag' : 'scheduled-tag'));
+              dTag.textContent = getScheduleBadgeDisplayText(dataItem, st, schedText);
+              meta.appendChild(dTag);
+            }
+          }
+
+          content.appendChild(meta);
+          mainZone.appendChild(content);
+          row.appendChild(mainZone);
+
+          if (isConfirmingDel) {
+            row.appendChild(
+              createUnifiedDeleteConfirmBar(
+                t('trashConfirmDeleteItemText'),
+                () => permanentlyDeleteTrashItem(entry.trashId),
+                () => {
+                  clearAllPendingDeleteConfirms(true);
+                  renderTrashModal();
+                }
+              )
+            );
+          }
+
+          const controlsBar = document.createElement('div');
+          controlsBar.className = 'item-controls-bar';
+
+          const startControls = document.createElement('div');
+          startControls.className = 'item-controls-start';
+
+          const restoreBtn = document.createElement('button');
+          restoreBtn.type = 'button';
+          restoreBtn.className = 'btn-secondary';
+          restoreBtn.style.minHeight = '44px';
+          restoreBtn.style.padding = '0 0.85rem';
+          restoreBtn.style.fontSize = '0.84rem';
+          restoreBtn.textContent = t('trashRestoreBtn');
+          restoreBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            restoreFromTrash(entry.trashId);
+          });
+          startControls.appendChild(restoreBtn);
+
+          const endControls = document.createElement('div');
+          endControls.className = 'item-controls-end';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'ctrl-btn danger' + (isConfirmingDel ? ' is-confirming' : '');
+          delBtn.setAttribute('aria-label', t('deleteAria'));
+          delBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>`;
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePendingDeleteConfirm('trash', entry.trashId, delBtn);
+          });
+          endControls.appendChild(delBtn);
+
+          controlsBar.appendChild(startControls);
+          controlsBar.appendChild(endControls);
+          row.appendChild(controlsBar);
+          els.trashList.appendChild(row);
+        });
+      }
+
+      function openTrashModal() {
+        closeDrawerMenu(false);
+        clearAllPendingDeleteConfirms(false);
+        renderTrashModal();
+        if (els.trashModalBody) els.trashModalBody.scrollTop = 0;
+        syncOverlayInlineState(els.trashModalBackdrop, true);
+        pushLayerHistory('trash');
+      }
+
+      function closeTrashModal(fromPopstate = false) {
+        clearAllPendingDeleteConfirms(true);
+        syncOverlayInlineState(els.trashModalBackdrop, false);
+        if (document.activeElement && els.trashModalBackdrop && els.trashModalBackdrop.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (!fromPopstate) {
+          popLayerHistorySilent('trash');
+        }
+      }
+
       function deleteQueueTask(taskId) {
         const idx = state.queue.findIndex(item => item.id === taskId);
         if (idx === -1) return;
 
-        state.queue.splice(idx, 1);
+        const snapshotQueue = cloneQueueSnapshot();
+        const snapshotSlots = state.slots.slice();
+        const snapshotResting = state.restingSlots.slice();
+        const [removedTask] = state.queue.splice(idx, 1);
+        const addedTrashIds = pushItemsToTrash('queue', [removedTask]);
+
         for (let i = 0; i < 3; i++) {
           if (state.slots[i] === taskId) {
             state.slots[i] = null;
@@ -10068,16 +10846,38 @@
         saveState();
         renderAll(false);
         restartGlitchTimer();
+
+        showCalmToast(t('movedToTrashToast'), () => {
+          removeTrashEntriesByIds(addedTrashIds);
+          state.queue = snapshotQueue;
+          state.slots = snapshotSlots;
+          state.restingSlots = snapshotResting;
+          syncFocusSlots();
+          saveState();
+          renderAll(false);
+          restartGlitchTimer();
+          showCalmToast(t('restoredFromTrashToast'));
+        });
       }
 
       function deleteCompletedHistoryItem(taskId) {
         const idx = state.completed.findIndex(item => item.id === taskId);
         if (idx === -1) return;
-        state.completed.splice(idx, 1);
+        const prevCompleted = structuredClone(state.completed);
+        const [removedItem] = state.completed.splice(idx, 1);
+        const addedTrashIds = pushItemsToTrash('completed', [removedItem]);
         expandedHistoryIds.delete(taskId);
         clearAllPendingDeleteConfirms(true);
         saveState();
         renderVaultLists();
+
+        showCalmToast(t('movedToTrashToast'), () => {
+          removeTrashEntriesByIds(addedTrashIds);
+          state.completed = prevCompleted;
+          saveState();
+          renderVaultLists();
+          showCalmToast(t('restoredFromTrashToast'));
+        });
       }
 
       function restoreCompletedTask(taskId) {
@@ -10177,11 +10977,21 @@
         }
       }
 
+      function resetVaultSecondaryExpandedStates() {
+        expandedSubtaskTaskIds.clear();
+        expandedTextKeys.clear();
+        expandedHistoryIds.clear();
+        inlineEditingSubtaskKey = null;
+        formSubtasksOpen = false;
+        tplSubtasksOpen = false;
+      }
+
       function openVaultModal(initialTab = 'queue', options = {}) {
         closeDrawerMenu(false);
         openReorderSlot = null;
         activeQueueFilter = 'all';
         clearAllPendingDeleteConfirms(false);
+        resetVaultSecondaryExpandedStates();
         draftStore = loadDraftStore();
         switchVaultTab(initialTab);
         let restored = false;
@@ -10189,6 +10999,8 @@
           isShareTargetTemporaryDraft = false;
           restored = restoreIsolatedFormDraftOnOpen();
         }
+        formSubtasksOpen = false;
+        tplSubtasksOpen = false;
         taskFormExpanded = state.queue.length === 0
           || Boolean(els.editTaskId.value)
           || Boolean(draftStore.contexts['new'])
@@ -10210,6 +11022,7 @@
         isShareTargetTemporaryDraft = false;
         destroyQueueSortable();
         clearAllPendingDeleteConfirms(true);
+        resetVaultSecondaryExpandedStates();
         syncOverlayInlineState(els.vaultBackdrop, false);
         renderAll(false);
         if (!fromPopstate) {
@@ -10513,10 +11326,12 @@
       els.applyCustomGlitchBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         const rawNum = Number(els.customGlitchValue.value);
-        const val = Math.max(1, Math.min(9999, isNaN(rawNum) ? 30 : Math.floor(rawNum)));
+        const wasTooLow = isNaN(rawNum) || Math.floor(rawNum) < 1;
+        const val = Math.max(1, Math.min(9999, isNaN(rawNum) ? 1 : Math.floor(rawNum)));
         const unit = els.customGlitchUnit.value === 'minutes' ? 'minutes' : 'seconds';
         const sec = unit === 'minutes' ? val * 60 : val;
 
+        els.customGlitchValue.value = String(val);
         state.customGlitchValue = val;
         state.customGlitchUnit = unit;
         state.glitchMode = 'custom';
@@ -10526,6 +11341,9 @@
         saveState();
         renderGlitchPresets();
         restartGlitchTimer();
+        if (wasTooLow) {
+          showCalmToast(t('glitchMinClampedToast'));
+        }
       });
 
       els.shareAppBtn.addEventListener('click', (e) => {
@@ -10648,6 +11466,72 @@
           importBackupFromFile(file);
         }
       });
+
+      if (els.trashMenuBtn) {
+        els.trashMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openTrashModal();
+        });
+      }
+
+      if (els.closeTrashModalBtn) {
+        els.closeTrashModalBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeTrashModal(false);
+        });
+      }
+
+      if (els.trashModalCard) {
+        els.trashModalCard.addEventListener('click', (e) => e.stopPropagation());
+      }
+
+      if (els.trashModalBackdrop) {
+        els.trashModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.trashModalBackdrop) {
+            closeTrashModal(false);
+          }
+        });
+      }
+
+      if (els.closeImportChoiceBtn) {
+        els.closeImportChoiceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeImportChoiceModal(false);
+        });
+      }
+
+      if (els.importCancelBtn) {
+        els.importCancelBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeImportChoiceModal(false);
+        });
+      }
+
+      if (els.importMergeBtn) {
+        els.importMergeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyPendingBackupImport('merge');
+        });
+      }
+
+      if (els.importReplaceBtn) {
+        els.importReplaceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyPendingBackupImport('replace');
+        });
+      }
+
+      if (els.importChoiceCard) {
+        els.importChoiceCard.addEventListener('click', (e) => e.stopPropagation());
+      }
+
+      if (els.importChoiceBackdrop) {
+        els.importChoiceBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.importChoiceBackdrop) {
+            closeImportChoiceModal(false);
+          }
+        });
+      }
 
       els.slotSelector.querySelectorAll('.slot-pill-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -11069,6 +11953,14 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
             closeExportBackupModal(false);
             return;
           }
+          if (els.importChoiceBackdrop && els.importChoiceBackdrop.classList.contains('open')) {
+            closeImportChoiceModal(false);
+            return;
+          }
+          if (els.trashModalBackdrop && els.trashModalBackdrop.classList.contains('open')) {
+            closeTrashModal(false);
+            return;
+          }
           if (els.taskPickerBackdrop.classList.contains('open')) {
             closeTaskPickerModal(false);
             return;
@@ -11117,6 +12009,7 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
       sortQueueByVaultOrder();
       state.completed = normalizeCompletedList(state.completed);
       state.templates = normalizeTemplatesList(state.templates);
+      state.trash = normalizeTrashList(state.trash);
       syncFocusSlots();
       renderAll(true);
       updateInstallAppButtonVisibility();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focusspot-v2.4.7';
+const CACHE_NAME = 'focusspot-v2.5.0';
 const CORE_ASSETS = [
   './',
   './index.html',
