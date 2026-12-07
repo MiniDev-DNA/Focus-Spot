@@ -1,4 +1,4 @@
-<!-- V2.6.2 -->
+<!-- V2.6.4 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -3852,7 +3852,7 @@
         <!-- 6. Sidebar Footer: Developer Signature & Version Update Trigger -->
         <div class="drawer-footer" id="drawerFooter">
           <span class="drawer-dev-label is-static" id="drawerDevLabel" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="auto"><span dir="ltr">v2.6.2</span></button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="auto"><span dir="ltr">v2.6.4</span></button>
         </div>
       </div>
     </div>
@@ -4384,7 +4384,7 @@
       /* =========================================
          1. CENTRAL THEMES REGISTRY, TRANSLATIONS & CONFIG
          ========================================= */
-      const APP_VERSION = '2.6.2';
+      const APP_VERSION = '2.6.4';
       const DEV_PORTFOLIO_URL = '';
 
       const THEMES = {
@@ -4411,7 +4411,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.6.2',
+          versionBadgeText: 'v2.6.4',
           versionUpdateAvailableTag: 'تحديث متاح',
           updateAvailableBanner: (ver, size) => size ? `يتوفر تحديث جديد (v${ver} • ~${size})` : `يتوفر تحديث جديد (v${ver})`,
           updateModalTitle: 'تحديث التطبيق',
@@ -4472,7 +4472,7 @@
           importBackupText: 'استعادة',
           exportSuccessMsg: 'تم حفظ نسخة المهام والقوالب الاحتياطية بنجاح.',
           exportShareSuccessMsg: 'تمت مشاركة ملف النسخة الاحتياطية بنجاح.',
-          exportShareFallbackMsg: 'المشاركة المباشرة غير مدعومة هنا — تم تنزيل ملف النسخة الاحتياطية (.json).',
+          exportShareFallbackMsg: 'المشاركة المباشرة غير مدعومة في هذا المتصفح — اضغط «حفظ النسخة الاحتياطية» لحفظ الملف.',
           importSuccessMsg: 'تمت استعادة بيانات المهام والقوالب بنجاح.',
           importInvalidMsg: 'ملف النسخة الاحتياطية غير صالح أو تالف.',
           restoredToQueueToast: 'تم استرجاع المهمة',
@@ -4718,7 +4718,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.6.2',
+          versionBadgeText: 'v2.6.4',
           versionUpdateAvailableTag: 'Update',
           updateAvailableBanner: (ver, size) => size ? `New update available (v${ver} • ~${size})` : `New update available (v${ver})`,
           updateModalTitle: 'App Update',
@@ -4779,7 +4779,7 @@
           importBackupText: 'Import',
           exportSuccessMsg: 'Tasks & templates backup saved successfully.',
           exportShareSuccessMsg: 'Backup file shared successfully.',
-          exportShareFallbackMsg: 'Direct file sharing is unavailable here — downloaded the .json backup file instead.',
+          exportShareFallbackMsg: 'Direct file sharing is unavailable in this browser — tap "Save Backup" to save the file.',
           importSuccessMsg: 'Tasks & templates data restored successfully.',
           importInvalidMsg: 'Invalid or corrupted backup file.',
           restoredToQueueToast: 'Task restored',
@@ -5046,6 +5046,24 @@
           });
       }
 
+      function generateIcsUid() {
+        try {
+          if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+            return crypto.randomUUID();
+          }
+          if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+          }
+        } catch (_) {}
+        const rnd = () => Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, '0');
+        return `${rnd()}-${rnd().slice(0, 4)}-4${rnd().slice(1, 4)}-${(8 + Math.floor(Math.random() * 4)).toString(16)}${rnd().slice(1, 4)}-${rnd()}${rnd().slice(0, 4)}`;
+      }
+
       function normalizeTaskCommonFields(item) {
         const deadlineMode = item.deadlineMode === 'range' ? 'range' : 'single';
         const startVal = typeof item.deadlineStart === 'string' && item.deadlineStart
@@ -5053,6 +5071,15 @@
           : (typeof item.deadline === 'string' ? item.deadline : '');
         const endVal = typeof item.deadlineEnd === 'string' ? item.deadlineEnd : '';
         const primaryDeadline = startVal || (typeof item.deadline === 'string' ? item.deadline : '');
+        const rawIcsUid = typeof item.icsUid === 'string' ? item.icsUid.trim() : '';
+        const cleanIcsUid = rawIcsUid || generateIcsUid();
+        const parsedIcsSeq = Number(item.icsSeq);
+        const cleanIcsSeq = Number.isInteger(parsedIcsSeq) && parsedIcsSeq >= 0
+          ? parsedIcsSeq
+          : (Number.isFinite(parsedIcsSeq) && parsedIcsSeq >= 0 ? Math.floor(parsedIcsSeq) : 0);
+        const cleanIcsExported = typeof item.icsExported === 'boolean'
+          ? item.icsExported
+          : cleanIcsSeq > 0;
 
         return {
           ...item,
@@ -5060,7 +5087,10 @@
           deadline: primaryDeadline,
           deadlineStart: startVal,
           deadlineEnd: deadlineMode === 'range' ? endVal : '',
-          subtasks: normalizeSubtasks(item.subtasks)
+          subtasks: normalizeSubtasks(item.subtasks),
+          icsUid: cleanIcsUid,
+          icsSeq: cleanIcsSeq,
+          icsExported: cleanIcsExported
         };
       }
 
@@ -5310,13 +5340,36 @@
         };
       }
 
+      let pendingIcsMigrationSave = false;
+
+      function isTaskMissingIcsMeta(item) {
+        if (!item || typeof item !== 'object') return false;
+        const hasUid = typeof item.icsUid === 'string' && item.icsUid.trim().length > 0;
+        const hasValidSeq = typeof item.icsSeq === 'number' && Number.isInteger(item.icsSeq) && item.icsSeq >= 0;
+        return !hasUid || !hasValidSeq;
+      }
+
+      function hasAnyTaskMissingIcsMeta(parsed) {
+        if (!parsed || typeof parsed !== 'object') return false;
+        if (Array.isArray(parsed.queue) && parsed.queue.some(isTaskMissingIcsMeta)) return true;
+        if (Array.isArray(parsed.completed) && parsed.completed.some(isTaskMissingIcsMeta)) return true;
+        if (Array.isArray(parsed.trash) && parsed.trash.some(entry => entry && entry.itemType !== 'template' && isTaskMissingIcsMeta(entry.item))) {
+          return true;
+        }
+        return false;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY)
             || localStorage.getItem('focus_vault_app_v2')
             || localStorage.getItem('anti_overwhelm_focus_v1');
           if (!raw) return structuredClone(defaultState);
-          return normalizeParsedState(JSON.parse(raw));
+          const parsed = JSON.parse(raw);
+          if (hasAnyTaskMissingIcsMeta(parsed)) {
+            pendingIcsMigrationSave = true;
+          }
+          return normalizeParsedState(parsed);
         } catch (err) {
           return structuredClone(defaultState);
         }
@@ -5890,13 +5943,65 @@
         return descParts.join('\n\n');
       }
 
+      function bumpTaskIcsSeqIfExported(task) {
+        if (!task || typeof task !== 'object') return false;
+        if (typeof task.icsUid !== 'string' || !task.icsUid.trim()) {
+          task.icsUid = generateIcsUid();
+        }
+        const currSeq = typeof task.icsSeq === 'number' && Number.isInteger(task.icsSeq) && task.icsSeq >= 0
+          ? task.icsSeq
+          : 0;
+        if (task.icsExported) {
+          task.icsSeq = currSeq + 1;
+          return true;
+        }
+        task.icsSeq = currSeq;
+        return false;
+      }
+
+      function markTaskIcsExported(taskData) {
+        if (!taskData || typeof taskData !== 'object') return;
+        if (typeof taskData.icsUid !== 'string' || !taskData.icsUid.trim()) {
+          taskData.icsUid = generateIcsUid();
+        }
+        if (typeof taskData.icsSeq !== 'number' || !Number.isInteger(taskData.icsSeq) || taskData.icsSeq < 0) {
+          taskData.icsSeq = 0;
+        }
+        taskData.icsExported = true;
+        const targetId = taskData.id;
+        if (targetId) {
+          const qTask = state.queue.find(item => item.id === targetId);
+          if (qTask && qTask !== taskData) {
+            qTask.icsUid = taskData.icsUid;
+            qTask.icsSeq = taskData.icsSeq;
+            qTask.icsExported = true;
+          }
+          const cTask = state.completed.find(item => item.id === targetId);
+          if (cTask && cTask !== taskData) {
+            cTask.icsUid = taskData.icsUid;
+            cTask.icsSeq = taskData.icsSeq;
+            cTask.icsExported = true;
+          }
+        }
+        saveState();
+      }
+
       function buildTaskIcsContent(taskData) {
         const win = resolveTaskCalendarWindow(taskData);
         if (!win) return '';
         const nowDate = new Date();
         const summaryText = String(taskData.title || '').trim() || t('calendarDefaultTitle');
         const descriptionText = buildTaskCalendarDescription(taskData);
-        const uid = `focusspot-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@focusspot.local`;
+        const rawUid = (taskData && typeof taskData.icsUid === 'string' && taskData.icsUid.trim())
+          ? taskData.icsUid.trim()
+          : generateIcsUid();
+        if (taskData && typeof taskData === 'object' && (!taskData.icsUid || typeof taskData.icsUid !== 'string' || !taskData.icsUid.trim())) {
+          taskData.icsUid = rawUid;
+        }
+        const seqNum = (taskData && typeof taskData.icsSeq === 'number' && Number.isInteger(taskData.icsSeq) && taskData.icsSeq >= 0)
+          ? taskData.icsSeq
+          : 0;
+        const uid = `${rawUid}@focusspot`;
 
         const lines = [
           'BEGIN:VCALENDAR',
@@ -5906,6 +6011,7 @@
           'METHOD:PUBLISH',
           'BEGIN:VEVENT',
           `UID:${uid}`,
+          `SEQUENCE:${seqNum}`,
           `DTSTAMP:${formatIcsUtcTimestamp(nowDate)}`,
           `DTSTART:${formatIcsUtcTimestamp(win.startDate)}`,
           `DTEND:${formatIcsUtcTimestamp(win.endDate)}`,
@@ -5973,6 +6079,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
+          markTaskIcsExported(taskData);
           if (showToast) {
             showCalmToast(t('calendarDownloadedToast'));
           }
@@ -6084,6 +6191,7 @@
                     files: [icsFile],
                     title: summaryText
                   });
+                  markTaskIcsExported(taskData);
                   return true;
                 } catch (shareErr) {
                   if (shareErr && shareErr.name === 'AbortError') {
@@ -6105,6 +6213,7 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            markTaskIcsExported(taskData);
             return true;
           }
 
@@ -6359,6 +6468,7 @@
           saveNotifiedTasksMap(notifiedMap);
         }
 
+        bumpTaskIcsSeqIfExported(task);
         saveState();
         renderAll(false);
         showCalmToast(t('notifSnoozedToast'));
@@ -6530,12 +6640,16 @@
                 const parsedP = parseSubtaskPrice(priceEdit.value);
                 const nextPrice = parsedP !== null ? formatPriceNumber(parsedP) : '';
                 inlineEditingSubtaskKey = null;
-                updateTaskInStore(task.id, (curr) => ({
-                  ...curr,
-                  subtasks: normalizeSubtasks(curr.subtasks).map(s =>
-                    s.id === sub.id ? { ...s, title: nextTitle, price: nextPrice } : s
-                  )
-                }));
+                updateTaskInStore(task.id, (curr) => {
+                  const updated = {
+                    ...curr,
+                    subtasks: normalizeSubtasks(curr.subtasks).map(s =>
+                      s.id === sub.id ? { ...s, title: nextTitle, price: nextPrice } : s
+                    )
+                  };
+                  bumpTaskIcsSeqIfExported(updated);
+                  return updated;
+                });
                 renderAll(false);
               });
 
@@ -6566,12 +6680,16 @@
                 cb.className = 'subtask-checkbox';
                 cb.checked = sub.done;
                 cb.addEventListener('change', () => {
-                  updateTaskInStore(task.id, (curr) => ({
-                    ...curr,
-                    subtasks: normalizeSubtasks(curr.subtasks).map(s =>
-                      s.id === sub.id ? { ...s, done: cb.checked } : s
-                    )
-                  }));
+                  updateTaskInStore(task.id, (curr) => {
+                    const updated = {
+                      ...curr,
+                      subtasks: normalizeSubtasks(curr.subtasks).map(s =>
+                        s.id === sub.id ? { ...s, done: cb.checked } : s
+                      )
+                    };
+                    bumpTaskIcsSeqIfExported(updated);
+                    return updated;
+                  });
                   renderAll(false);
                 });
                 lbl.appendChild(cb);
@@ -6643,10 +6761,14 @@
                 price: parsedP !== null ? formatPriceNumber(parsedP) : '',
                 done: false
               };
-              updateTaskInStore(task.id, (curr) => ({
-                ...curr,
-                subtasks: normalizeSubtasks(curr.subtasks).concat([newSub])
-              }));
+              updateTaskInStore(task.id, (curr) => {
+                const updated = {
+                  ...curr,
+                  subtasks: normalizeSubtasks(curr.subtasks).concat([newSub])
+                };
+                bumpTaskIcsSeqIfExported(updated);
+                return updated;
+              });
               renderAll(false);
             };
 
@@ -9512,30 +9634,39 @@
 
       async function shareBackupJsonFile(fileBaseName) {
         const jsonStr = buildTasksBackupJson();
-        const fileName = `${fileBaseName}.json`;
+        const jsonFileName = `${fileBaseName}.json`;
+        const txtFileName = `${fileBaseName}.txt`;
 
-        try {
-          const jsonFile = new File([jsonStr], fileName, { type: 'application/json;charset=utf-8' });
-          const canShareFiles = typeof navigator.share === 'function' && (
-            typeof navigator.canShare !== 'function' || navigator.canShare({ files: [jsonFile] })
-          );
-          if (canShareFiles) {
-            await navigator.share({
-              files: [jsonFile],
-              title: fileName
-            });
-            showBackupNotice(t('exportShareSuccessMsg'), false);
-            showCalmToast(t('exportShareSuccessMsg'));
-            return 'saved';
-          }
-        } catch (err) {
-          if (err && err.name === 'AbortError') {
-            return 'cancelled';
+        if (typeof navigator.share === 'function') {
+          const shareCandidates = [
+            new File([jsonStr], jsonFileName, { type: 'application/json' }),
+            new File([jsonStr], txtFileName, { type: 'text/plain' })
+          ];
+
+          for (const candidateFile of shareCandidates) {
+            const canShareCandidate = typeof navigator.canShare !== 'function'
+              || navigator.canShare({ files: [candidateFile] });
+            if (!canShareCandidate) continue;
+
+            try {
+              await navigator.share({
+                files: [candidateFile],
+                title: candidateFile.name
+              });
+              showBackupNotice(t('exportShareSuccessMsg'), false);
+              showCalmToast(t('exportShareSuccessMsg'));
+              return 'saved';
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                return 'cancelled';
+              }
+            }
           }
         }
 
-        triggerDirectJsonDownload(fileBaseName, jsonStr, t('exportShareFallbackMsg'));
-        return 'saved';
+        showBackupNotice(t('exportShareFallbackMsg'), true);
+        showCalmToast(t('exportShareFallbackMsg'));
+        return 'unsupported';
       }
 
       function openImportChoiceModal(rawData) {
@@ -11394,7 +11525,10 @@
           subtasks: normalizeSubtasks(compItem.subtasks),
           vaultOrder: restoredOrder,
           originalOrder: restoredOrder,
-          completionLog: existingLog
+          completionLog: existingLog,
+          icsUid: compItem.icsUid,
+          icsSeq: compItem.icsSeq,
+          icsExported: Boolean(compItem.icsExported)
         });
 
         state.queue.push(restoredTask);
@@ -12193,6 +12327,7 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
               existing.vaultOrder = state.queue.indexOf(existing);
               existing.originalOrder = existing.vaultOrder;
             }
+            bumpTaskIcsSeqIfExported(existing);
           }
           clearDraftForContext(editingId);
           saveState();
@@ -12857,6 +12992,10 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
       state.completed = normalizeCompletedList(state.completed);
       state.templates = normalizeTemplatesList(state.templates);
       state.trash = normalizeTrashList(state.trash);
+      if (pendingIcsMigrationSave) {
+        pendingIcsMigrationSave = false;
+        saveState();
+      }
       syncFocusSlots();
       renderAll(true);
       updateInstallAppButtonVisibility();
