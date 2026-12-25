@@ -1,4 +1,4 @@
-<!-- V2.6.4 -->
+<!-- V2.6.10 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="navy">
 <head>
@@ -1248,7 +1248,99 @@
 
     .drawer-dev-label.is-link {
       cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0.25rem 0.15rem;
+      min-height: 32px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      border-radius: 8px;
+      transition: color 0.15s ease;
     }
+
+    /* === [MODULE: DEV_LINKS_CSS START] === */
+    .dev-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+    }
+
+    .dev-link-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.9rem;
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      text-align: start;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .dev-link-btn:active {
+      transform: scale(0.985);
+    }
+
+    .dev-link-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .dev-link-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+    }
+
+    .dev-link-icon-badge svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .dev-link-icon-badge img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .dev-link-btn-arrow {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    @media (hover: hover) {
+      .dev-link-btn:hover {
+        border-color: var(--accent);
+        background-color: var(--badge-soft-bg);
+      }
+    }
+    /* === [MODULE: DEV_LINKS_CSS END] === */
 
     .drawer-emoji-iso {
       direction: ltr;
@@ -2094,9 +2186,10 @@
        ========================================= */
     .calm-toast {
       position: fixed;
-      top: calc(0.85rem + env(safe-area-inset-top));
+      top: auto;
+      bottom: calc(1.05rem + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(-18px);
+      transform: translateX(-50%) translateY(18px);
       background-color: var(--bg-card);
       color: var(--text-primary);
       border: 1.5px solid var(--accent);
@@ -2110,6 +2203,7 @@
       pointer-events: none;
       transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       max-width: calc(100vw - 1.5rem);
+      width: max-content;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2122,6 +2216,10 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
       pointer-events: auto;
+    }
+
+    body:has(#cropModalBackdrop.open) .calm-toast {
+      bottom: calc(5.75rem + env(safe-area-inset-bottom));
     }
 
     .calm-toast-msg {
@@ -2554,11 +2652,10 @@
     }
 
     .wa-crop-stage canvas#cropFallbackCanvas {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 12px;
       display: none;
+      border-radius: 10px;
       touch-action: none;
+      flex-shrink: 0;
     }
 
     /* Circular preview ring & soft mask inside the 1:1 crop box */
@@ -3278,8 +3375,9 @@
       box-shadow: var(--shadow-chosen);
     }
 
+    /* === [MODULE: QUEUE_DRAG_CSS START] === */
     .drag-handle {
-      min-width: 38px;
+      min-width: 40px;
       min-height: 44px;
       display: flex;
       align-items: center;
@@ -3287,6 +3385,9 @@
       color: var(--text-muted);
       cursor: grab;
       touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
       border-radius: 10px;
       font-size: 1.18rem;
       font-weight: 700;
@@ -3294,11 +3395,40 @@
       margin-top: -0.15rem;
     }
 
-    .drag-handle:active {
+    .drag-handle:active,
+    .drag-handle.is-drag-active,
+    .sortable-chosen-calm .drag-handle {
       cursor: grabbing;
       color: var(--accent);
       background-color: var(--bg-elevated);
     }
+
+    .drag-floating-clone {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      margin: 0;
+      box-sizing: border-box;
+      background-color: var(--bg-elevated) !important;
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow-chosen);
+      border-radius: 16px;
+      opacity: 1;
+      transition: none !important;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .drag-placeholder-calm {
+      border: 1.5px dashed var(--accent);
+      border-radius: 14px;
+      background-color: var(--badge-soft-bg);
+      box-sizing: border-box;
+      opacity: 0.85;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+    /* === [MODULE: QUEUE_DRAG_CSS END] === */
 
     .item-content {
       flex: 1;
@@ -3718,6 +3848,94 @@
         padding: 0.06rem 0.32rem;
       }
     }
+
+    /* === [MODULE: ALARM_TONE_SETTINGS_CSS START] === */
+    .alarm-tone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.65rem 0.78rem;
+      border-radius: 14px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      min-width: 0;
+    }
+
+    .alarm-tone-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .alarm-tone-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .alarm-tone-title-text {
+      display: block;
+      min-width: 0;
+      flex: 1 1 auto;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alarm-tone-change-btn {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 0.4rem 0.78rem;
+      border-radius: 11px;
+      background-color: var(--badge-soft-bg);
+      border: 1px solid var(--badge-soft-border);
+      color: var(--badge-soft-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    @media (hover: hover) {
+      .alarm-tone-change-btn:hover {
+        border-color: var(--accent);
+        background-color: var(--bg-card);
+      }
+    }
+
+    .alarm-tone-change-btn:active {
+      transform: scale(0.97);
+    }
+
+    .alarm-tone-notice-text {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--warning-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .alarm-tone-notice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .alarm-tone-notice-actions > button {
+      width: 100%;
+      min-height: 44px;
+    }
+    /* === [MODULE: ALARM_TONE_SETTINGS_CSS END] === */
   </style>
 </head>
 <body>
@@ -3798,6 +4016,20 @@
 
         <div class="drawer-divider"></div>
 
+        <!-- === [MODULE: ALARM_TONE_SETTINGS_HTML START] === -->
+        <div class="drawer-section" id="alarmToneSettingSection" style="display: none;">
+          <div class="drawer-section-title" id="alarmToneSectionTitle">صوت المنبه</div>
+          <div class="alarm-tone-row">
+            <div class="alarm-tone-info">
+              <span class="alarm-tone-icon" aria-hidden="true">🔔</span>
+              <span class="alarm-tone-title-text" id="alarmToneTitleText" dir="auto">نغمة النظام الافتراضية</span>
+            </div>
+            <button type="button" class="alarm-tone-change-btn" id="alarmToneChangeBtn" data-act="open-alarm-tone-notice">تغيير النغمة</button>
+          </div>
+        </div>
+        <div class="drawer-divider" id="alarmToneSettingDivider" style="display: none;"></div>
+        <!-- === [MODULE: ALARM_TONE_SETTINGS_HTML END] === -->
+
         <!-- 4. Language -->
         <div class="drawer-section">
           <div class="drawer-section-title" id="menuLangTitle">اللغة</div>
@@ -3851,8 +4083,8 @@
 
         <!-- 6. Sidebar Footer: Developer Signature & Version Update Trigger -->
         <div class="drawer-footer" id="drawerFooter">
-          <span class="drawer-dev-label is-static" id="drawerDevLabel" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></span>
-          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="auto"><span dir="ltr">v2.6.4</span></button>
+          <button type="button" class="drawer-dev-label is-link" id="drawerDevLabel" dir="auto">تطوير MiniDev <span class="drawer-emoji-iso">🧑🏻‍💻</span></button>
+          <button type="button" class="drawer-version-badge" id="drawerVersionBadge" dir="auto"><span dir="ltr">v2.6.10</span></button>
         </div>
       </div>
     </div>
@@ -4069,10 +4301,6 @@
             <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             <span id="saveBackupFileText">حفظ النسخة الاحتياطية</span>
           </button>
-          <button type="button" class="btn-soft-action" id="shareBackupFileBtn">
-            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-            <span id="shareBackupFileText">مشاركة ملف النسخة</span>
-          </button>
         </div>
       </div>
     </div>
@@ -4138,6 +4366,43 @@
       </div>
     </div>
   </div>
+
+  <!-- === [MODULE: DEV_LINKS_MODAL START] === -->
+  <div class="modal-backdrop sub-modal-backdrop" id="devLinksBackdrop" role="dialog" aria-modal="true" aria-labelledby="devLinksModalTitle">
+    <div class="compact-modal" id="devLinksCard">
+      <div class="vault-header">
+        <h3 class="vault-title" id="devLinksModalTitle">روابط المطور</h3>
+        <button type="button" class="btn-close" id="closeDevLinksBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pwa-guide-body">
+        <p class="pwa-guide-intro" id="devLinksIntro" dir="auto"></p>
+        <div class="dev-links-stack" id="devLinksStack"></div>
+      </div>
+    </div>
+  </div>
+  <!-- === [MODULE: DEV_LINKS_MODAL END] === -->
+
+  <!-- === [MODULE: ALARM_TONE_SETTINGS_MODAL START] === -->
+  <div class="modal-backdrop sub-modal-backdrop" id="alarmToneNoticeBackdrop" role="dialog" aria-modal="true" aria-labelledby="alarmToneNoticeTitle">
+    <div class="compact-modal" id="alarmToneNoticeCard">
+      <div class="vault-header">
+        <h3 class="vault-title" id="alarmToneNoticeTitle">تنبيه قبل اختيار النغمة</h3>
+        <button type="button" class="btn-close" id="closeAlarmToneNoticeBtn" data-act="close-alarm-tone-notice" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pwa-guide-body">
+        <p class="alarm-tone-notice-text" id="alarmToneNoticeBody" dir="auto">تنبيه قبل الاختيار: يُرجى اختيار نغمة تنبيه هادئة وتجنّب وضع أي شيء يحتوي على موسيقى.</p>
+        <div class="alarm-tone-notice-actions">
+          <button type="button" class="btn-primary" id="alarmToneContinueBtn" data-act="confirm-alarm-tone-pick">متابعة لاختيار النغمة</button>
+          <button type="button" class="btn-secondary" id="alarmToneCancelBtn" data-act="close-alarm-tone-notice">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- === [MODULE: ALARM_TONE_SETTINGS_MODAL END] === -->
 
   <!-- TASK HUB MODAL -->
   <div class="modal-backdrop" id="vaultBackdrop" role="dialog" aria-modal="true" aria-labelledby="vaultHeaderTitle">
@@ -4374,18 +4639,30 @@
       const DEVELOPER_NOTES_TEXT_EN = `• The "📅 Sync with Phone Calendar" toggle adapts to your device: it opens the Share Sheet on iPhone and downloads a clean (\u2066.ics\u2069) reminder prefixed with (FocusSpot -) on Android & PC—with dual alerts (30 min before and at event time). You can toggle it off temporarily when batch-adding tasks.
 • All tasks and templates stay 100% local on your device without accounts or servers. Export a JSON backup periodically for peace of mind.`;
 
-      const DEVELOPER_UPDATES_TEXT = `• إصلاح شامل للتمرير (Scroll) وسلاسة اللمس داخل شاشة تثبيت التطبيق وكل النوافذ الفرعية والمصغرة على الشاشات القصيرة والموبايل.
-• إضافة نافذة التحديث المصغرة فوق القائمة الجانبية، مع رسالة إرشادية وعلامة هادئة على زر القائمة عند تأجيل التحديث، ومشاركة ملف النسخة الاحتياطية JSON.`;
+      const DEVELOPER_UPDATES_TEXT = `• ترقية قصّاص صورة البروفايل الأوفلاين لدعم دقة الشاشات عالية الكثافة (DPR) وكادر عرض أوسع وقص مباشر من الأبعاد الأصلية مع حماية خلفيات PNG الشفافة وبديل متوافق لـ roundRect.
+• تحسين موضع إشعار Toast لأسفل الشاشة على مقاس 360×640 لمنع تداخله مع أشرطة العنوان، وتفريغ قوائم العرض في نسخة المشاركة المحلية لمنع تسرب أي بيانات.
+• إضافة إعداد وعقد ربط «صوت المنبه» في الدرج الجانبي (يظهر في APK والمعاينة ويُخفى في الويب الحي) مع نافذة تنبيه مسبقة مرتبطة بزر الرجوع (537 KB).`;
 
-      const DEVELOPER_UPDATES_TEXT_EN = `• Comprehensive scroll and touch-scrolling fix across the Home Screen Install guide and all compact & drawer sub-modals on short mobile screens.
-• Includes the in-drawer Update Sub-Modal, guiding postponement toast & menu indicator, and JSON backup file sharing.`;
+      const DEVELOPER_UPDATES_TEXT_EN = `• Upgraded the offline avatar cropper with DPR scaling, a wider WhatsApp-style canvas stage, direct cropping from natural dimensions, transparent PNG background fill, and a roundRect fallback.
+• Repositioned Toast alerts to a safe bottom slot on 360×640 screens and purged rendered task DOM inside local HTML share snapshots to prevent data leakage.
+• Added the "Alarm Tone" setting row, pre-selection notice modal (wired to back navigation), and AndroidBridge contract (visible in APK/Preview, hidden on live PWA) (537 KB).`;
       /* ===================================================================== */
 
       /* =========================================
          1. CENTRAL THEMES REGISTRY, TRANSLATIONS & CONFIG
          ========================================= */
-      const APP_VERSION = '2.6.4';
+      const APP_VERSION = '2.6.10';
       const DEV_PORTFOLIO_URL = '';
+
+      // === [MODULE: DEV_LINKS_CONFIG START] ===
+      const DEV_LINKS = [
+        'https://drive.google.com/drive/folders/1d7vPZHa69NlGW60A7BvaxiHVy6Rp6nhI',
+        'https://www.instagram.com/no0_0life'
+      ];
+      const REMOTE_VERSION_URL = ''; // رابط ملف version.json الأونلاين على GitHub لفحص التحديثات داخل APK
+      const REMOTE_DEV_LINKS_CACHE_KEY = 'focusspot_remote_dev_links_v1';
+      let remoteDevLinks = null; // null = no remote override cached/loaded; Array (incl. []) = explicit remote override
+      // === [MODULE: DEV_LINKS_CONFIG END] ===
 
       const THEMES = {
         navy: { id: 'navy', themeColor: '#0b1320', bodyBg: '#0b1320' },
@@ -4411,7 +4688,7 @@
           rotateLeftCropAria: 'تدوير يسار 90 درجة',
           saveCropBtn: '✓ تم',
           devByPrefix: 'تطوير MiniDev',
-          versionBadgeText: 'v2.6.4',
+          versionBadgeText: 'v2.6.10',
           versionUpdateAvailableTag: 'تحديث متاح',
           updateAvailableBanner: (ver, size) => size ? `يتوفر تحديث جديد (v${ver} • ~${size})` : `يتوفر تحديث جديد (v${ver})`,
           updateModalTitle: 'تحديث التطبيق',
@@ -4426,6 +4703,17 @@
           updateCheckFailedToast: 'تعذر التحقق من التحديثات حالياً',
           updateApplyFailedToast: 'تعذر إكمال التحديث، تم الاحتفاظ بنسختك الحالية',
           updateLocalFileToast: 'التطبيق يعمل من ملف محلي بدون سيرفر تحديثات',
+          updateApkDeveloperToast: 'يتوفر إصدار جديد من التطبيق — تواصل مع المطور للحصول عليه',
+          updateApkNoRemoteToast: 'رابط فحص التحديثات غير مهيّأ حالياً',
+          storageFullToast: 'تعذر حفظ التعديل الأخير لامتلاء مساحة التخزين — صغّر صورة البروفايل أو صدّر نسخة احتياطية JSON',
+          apkShareText: 'جرّب تطبيق نقطة تركيز | FocusSpot لتنظيم مهامك وتركيزك أوفلاين بالكامل',
+          devLinksTitle: 'روابط المطور',
+          devLinksIntro: 'اختر الرابط الذي تريد فتحه:',
+          devLinkWebLabel: 'نسخة الويب (للآيفون والكمبيوتر)',
+          devLinkDriveLabel: 'مجلد تطبيقات MiniDev Apps على Drive',
+          devLinkInstaLabel: 'حساب إنستجرام للتواصل',
+          devLinkSiteLabel: 'الموقع الرسمي للمطور',
+          devLinksEmptyToast: 'سيتم إضافة روابط المطور قريباً',
           menuAria: 'القائمة الرئيسية',
           menuThemesTitle: 'الثيمات',
           menuLangTitle: 'اللغة',
@@ -4468,11 +4756,8 @@
           exportModalTitle: 'تصدير نسخة احتياطية',
           exportFilenameLabel: 'اسم ملف النسخة الاحتياطية',
           saveBackupFileText: 'حفظ النسخة الاحتياطية',
-          shareBackupFileText: 'مشاركة ملف النسخة',
           importBackupText: 'استعادة',
           exportSuccessMsg: 'تم حفظ نسخة المهام والقوالب الاحتياطية بنجاح.',
-          exportShareSuccessMsg: 'تمت مشاركة ملف النسخة الاحتياطية بنجاح.',
-          exportShareFallbackMsg: 'المشاركة المباشرة غير مدعومة في هذا المتصفح — اضغط «حفظ النسخة الاحتياطية» لحفظ الملف.',
           importSuccessMsg: 'تمت استعادة بيانات المهام والقوالب بنجاح.',
           importInvalidMsg: 'ملف النسخة الاحتياطية غير صالح أو تالف.',
           restoredToQueueToast: 'تم استرجاع المهمة',
@@ -4663,7 +4948,17 @@
           importMergeBtn: '➕ دمج مع الموجود',
           importReplaceBtn: '♻️ استبدال الكل',
           importCancelBtn: 'إلغاء',
-          importMergedToast: 'تم دمج النسخة الاحتياطية مع بياناتك الحالية بنجاح.'
+          importMergedToast: 'تم دمج النسخة الاحتياطية مع بياناتك الحالية بنجاح.',
+          alarmToneSectionTitle: 'صوت المنبه',
+          alarmToneDefaultTitle: 'نغمة النظام الافتراضية',
+          alarmTonePreviewSampleTitle: 'نغمة تنبيه صباحية هادئة - بدون موسيقى (معاينة)',
+          alarmToneChangeBtn: 'تغيير النغمة',
+          alarmToneNoticeTitle: 'تنبيه قبل اختيار النغمة',
+          alarmToneNoticeBody: 'تنبيه قبل الاختيار: يُرجى اختيار نغمة تنبيه هادئة وتجنّب وضع أي شيء يحتوي على موسيقى.',
+          alarmToneContinueBtn: 'متابعة لاختيار النغمة',
+          alarmToneCancelBtn: 'إلغاء',
+          alarmTonePreviewToast: 'معاينة: ستفتح قائمة نغمات الهاتف في نسخة الأندرويد',
+          alarmToneUpdatedToast: 'تم تحديث صوت المنبه'
         },
         arSoft: {
           emptySlotWithQueueTitle: 'خانة تركيز جاهزة 🌸',
@@ -4700,7 +4995,28 @@
           taskFormToggleOpen: '+ إضافة مهمة جديدة 🌸',
           tplFormToggleOpen: '+ إضافة قالب جديد 🎀',
           calendarPromptDesc: 'حُفظت مهمتك في قائمتك بنجاح! تحبي تنزلي ملف التذكير (\u2066.ics\u2069) لإضافته في تقويم جهازك؟ 🎀',
-          calendarDownloadedToast: 'تم تنزيل ملف التقويم بكل نعومة — اضغطي «فتح» لإضافته 📅🎀'
+          calendarDownloadedToast: 'تم تنزيل ملف التقويم بكل نعومة — اضغطي «فتح» لإضافته 📅🎀',
+          storageFullToast: 'تعذر حفظ آخر تعديل لامتلاء مساحة التخزين — صغّري صورة البروفايل أو صدّري نسخة احتياطية JSON 🌸',
+          updateApkDeveloperToast: 'يتوفر إصدار جديد من التطبيق — تواصلي مع المطور للحصول عليه 🎀',
+          updateApkNoRemoteToast: 'رابط فحص التحديثات غير مهيّأ حالياً 🌸',
+          apkShareText: 'جرّبي تطبيق نقطة تركيز | FocusSpot لتنظيم مهامك وتركيزك أوفلاين بكل هدوء 🎀',
+          devLinksTitle: 'روابط المطور',
+          devLinksIntro: 'اختاري الرابط اللي تحبي تفتحيه:',
+          devLinkWebLabel: 'نسخة الويب (للآيفون والكمبيوتر)',
+          devLinkDriveLabel: 'مجلد تطبيقات MiniDev Apps على Drive',
+          devLinkInstaLabel: 'حساب إنستجرام للتواصل',
+          devLinkSiteLabel: 'الموقع الرسمي للمطور',
+          devLinksEmptyToast: 'سيتم إضافة روابط المطور قريباً',
+          alarmToneSectionTitle: 'صوت المنبه',
+          alarmToneDefaultTitle: 'نغمة النظام الافتراضية',
+          alarmTonePreviewSampleTitle: 'نغمة تنبيه صباحية هادئة - بدون موسيقى (معاينة)',
+          alarmToneChangeBtn: 'تغيير النغمة',
+          alarmToneNoticeTitle: 'تنبيه قبل اختيار النغمة',
+          alarmToneNoticeBody: 'تنبيه قبل الاختيار: يُرجى اختيار نغمة تنبيه هادئة وتجنّب وضع أي شيء يحتوي على موسيقى.',
+          alarmToneContinueBtn: 'متابعة لاختيار النغمة',
+          alarmToneCancelBtn: 'إلغاء',
+          alarmTonePreviewToast: 'معاينة: ستفتح قائمة نغمات الهاتف في نسخة الأندرويد',
+          alarmToneUpdatedToast: 'تم تحديث صوت المنبه'
         },
         en: {
           appTitle: 'FocusSpot | Start Focusing Now',
@@ -4718,7 +5034,7 @@
           rotateLeftCropAria: 'Rotate left 90 degrees',
           saveCropBtn: '✓ Done',
           devByPrefix: 'Developed by MiniDev',
-          versionBadgeText: 'v2.6.4',
+          versionBadgeText: 'v2.6.10',
           versionUpdateAvailableTag: 'Update',
           updateAvailableBanner: (ver, size) => size ? `New update available (v${ver} • ~${size})` : `New update available (v${ver})`,
           updateModalTitle: 'App Update',
@@ -4733,6 +5049,17 @@
           updateCheckFailedToast: "Couldn't check for updates right now",
           updateApplyFailedToast: 'Update could not complete; keeping current version',
           updateLocalFileToast: 'Running from a local file without an update server',
+          updateApkDeveloperToast: 'A new update is available — contact the developer to get the latest version',
+          updateApkNoRemoteToast: 'Remote update link is not configured yet',
+          storageFullToast: 'Could not save the latest change (storage full) — shrink your profile photo or export a JSON backup',
+          apkShareText: 'Try FocusSpot — a calm offline-first task & focus manager',
+          devLinksTitle: 'Developer Links',
+          devLinksIntro: 'Choose a link to open:',
+          devLinkWebLabel: 'Web Version (iPhone & PC)',
+          devLinkDriveLabel: 'MiniDev Apps on Google Drive',
+          devLinkInstaLabel: 'Instagram Contact',
+          devLinkSiteLabel: 'Developer Website',
+          devLinksEmptyToast: 'Developer links will be added soon',
           menuAria: 'Main Menu',
           menuThemesTitle: 'Themes',
           menuLangTitle: 'Language',
@@ -4775,11 +5102,8 @@
           exportModalTitle: 'Export Backup',
           exportFilenameLabel: 'Backup file name',
           saveBackupFileText: 'Save Backup',
-          shareBackupFileText: 'Share Backup File',
           importBackupText: 'Import',
           exportSuccessMsg: 'Tasks & templates backup saved successfully.',
-          exportShareSuccessMsg: 'Backup file shared successfully.',
-          exportShareFallbackMsg: 'Direct file sharing is unavailable in this browser — tap "Save Backup" to save the file.',
           importSuccessMsg: 'Tasks & templates data restored successfully.',
           importInvalidMsg: 'Invalid or corrupted backup file.',
           restoredToQueueToast: 'Task restored',
@@ -4970,7 +5294,17 @@
           importMergeBtn: '➕ Merge with Existing',
           importReplaceBtn: '♻️ Replace All',
           importCancelBtn: 'Cancel',
-          importMergedToast: 'Backup merged with your current data successfully.'
+          importMergedToast: 'Backup merged with your current data successfully.',
+          alarmToneSectionTitle: 'Alarm Tone',
+          alarmToneDefaultTitle: 'Default System Alarm',
+          alarmTonePreviewSampleTitle: 'Calm Morning Alert Tone - No Music (Preview)',
+          alarmToneChangeBtn: 'Change Tone',
+          alarmToneNoticeTitle: 'Before Choosing a Tone',
+          alarmToneNoticeBody: 'Notice before choosing: Please select a calm alert tone and avoid setting anything containing music.',
+          alarmToneContinueBtn: 'Continue',
+          alarmToneCancelBtn: 'Cancel',
+          alarmTonePreviewToast: 'Preview: Phone ringtone picker will open in the Android APK',
+          alarmToneUpdatedToast: 'Alarm tone updated'
         }
       };
 
@@ -5455,6 +5789,9 @@
       let fallbackRotation = 0;
       let fallbackBox = { x: 0, y: 0, size: 180 };
       let fallbackBounds = { left: 0, top: 0, width: 240, height: 240 };
+      let fallbackCanvasCssW = 0;
+      let fallbackCanvasCssH = 0;
+      let fallbackCanvasDpr = 1;
       let fallbackAction = null;
       let fallbackPointerStart = { x: 0, y: 0, box: null };
       let cropSyncRaf = null;
@@ -5556,6 +5893,8 @@
         });
       }
 
+      let lastStorageQuotaToastAt = 0;
+
       function saveState() {
         try {
           sortQueueByVaultOrder();
@@ -5570,6 +5909,13 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
           // Graceful fallback if storage quota is reached
+          const nowTs = Date.now();
+          if (nowTs - lastStorageQuotaToastAt >= 10000) {
+            lastStorageQuotaToastAt = nowTs;
+            if (typeof showCalmToast === 'function' && els && els.calmToastMsg) {
+              showCalmToast(t('storageFullToast'));
+            }
+          }
         }
         updateAppBadge();
         broadcastStateSync();
@@ -5676,9 +6022,79 @@
         return false;
       }
 
+      // === [MODULE: ANDROID_BRIDGE START] ===
+      function isAndroidApkBridge() {
+        try {
+          return Boolean(
+            typeof window !== 'undefined'
+            && window.AndroidBridge
+            && typeof window.AndroidBridge.isApk === 'function'
+            && window.AndroidBridge.isApk() === true
+          );
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function cancelAndroidBridgeAlarm(taskId) {
+        try {
+          if (!isAndroidApkBridge() || !taskId) return false;
+          if (typeof window.AndroidBridge.cancelAlarm === 'function') {
+            window.AndroidBridge.cancelAlarm(String(taskId));
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function scheduleAndroidBridgeAlarm(taskData, winOverride = null) {
+        try {
+          if (!isAndroidApkBridge() || !taskData || !taskData.id) return false;
+          if (typeof window.AndroidBridge.scheduleAlarm !== 'function') return false;
+          const win = winOverride || (typeof resolveTaskCalendarWindow === 'function' ? resolveTaskCalendarWindow(taskData) : null);
+          if (!win || !win.startDate) return false;
+          cancelAndroidBridgeAlarm(taskData.id);
+          const title = String(taskData.title || '').trim() || t('calendarDefaultTitle');
+          const body = (typeof buildTaskCalendarDescription === 'function' ? buildTaskCalendarDescription(taskData) : '') || t('notifTaskDueTitle');
+          const triggerAtMs = Math.floor(Math.max(win.startDate.getTime(), Date.now() + 5000));
+          window.AndroidBridge.scheduleAlarm(String(taskData.id), String(title), String(body), Number(triggerAtMs));
+          return true;
+        } catch (_) {}
+        return false;
+      }
+
+      function shareAndroidBridgeApk(shareText, fallbackUrl = '') {
+        try {
+          if (!isAndroidApkBridge()) return false;
+          if (typeof window.AndroidBridge.shareApk === 'function') {
+            window.AndroidBridge.shareApk(String(shareText || ''), String(fallbackUrl || ''));
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function openExternalAppUrl(url) {
+        const cleanUrl = typeof url === 'string' ? url.trim() : '';
+        if (!cleanUrl) return false;
+        try {
+          if (isAndroidApkBridge() && typeof window.AndroidBridge.openExternalUrl === 'function') {
+            window.AndroidBridge.openExternalUrl(cleanUrl);
+            return true;
+          }
+        } catch (_) {}
+        try {
+          window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+      // === [MODULE: ANDROID_BRIDGE END] ===
+
       function updateInstallAppButtonVisibility() {
         if (!els.installAppBtn) return;
-        if (isAppRunningStandalone()) {
+        if (isAppRunningStandalone() || isAndroidApkBridge()) {
           els.installAppBtn.style.display = 'none';
         } else {
           els.installAppBtn.style.display = 'flex';
@@ -6120,6 +6536,9 @@
 
       function tryScheduleNativeApkAlarm(taskData, win) {
         try {
+          if (scheduleAndroidBridgeAlarm(taskData, win)) {
+            return true;
+          }
           const cap = window.Capacitor;
           const isNative = Boolean(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
           if (!isNative) return false;
@@ -6429,6 +6848,7 @@
           completionLog: existingLog
         };
         state.completed.unshift(completedEntry);
+        cancelAndroidBridgeAlarm(task.id);
         syncFocusSlots();
         saveState();
         renderAll(true);
@@ -6440,6 +6860,7 @@
           state.queue = snapshotQueue;
           state.slots = snapshotSlots;
           state.restingSlots = snapshotResting;
+          scheduleAndroidBridgeAlarm(task);
           syncFocusSlots();
           saveState();
           renderAll(false);
@@ -6469,6 +6890,10 @@
         }
 
         bumpTaskIcsSeqIfExported(task);
+        if (isAndroidApkBridge()) {
+          cancelAndroidBridgeAlarm(task.id);
+          scheduleAndroidBridgeAlarm(task);
+        }
         saveState();
         renderAll(false);
         showCalmToast(t('notifSnoozedToast'));
@@ -7029,6 +7454,7 @@
           completionLog: existingLog
         };
         state.completed.unshift(completedEntry);
+        cancelAndroidBridgeAlarm(task.id);
 
         state.slots[slotIndex] = null;
         state.restingSlots[slotIndex] = true;
@@ -7046,6 +7472,7 @@
           state.queue = snapshotQueue;
           state.slots = prevSlots.slice();
           state.restingSlots = prevResting.slice();
+          scheduleAndroidBridgeAlarm(task);
           syncFocusSlots();
           renderAll(false);
           showCalmToast(t('restoredToQueueToast'));
@@ -7203,6 +7630,26 @@
         appUpdateModalNowBtn: document.getElementById('appUpdateModalNowBtn'),
         appUpdateModalLaterBtn: document.getElementById('appUpdateModalLaterBtn'),
 
+        devLinksBackdrop: document.getElementById('devLinksBackdrop'),
+        devLinksCard: document.getElementById('devLinksCard'),
+        devLinksModalTitle: document.getElementById('devLinksModalTitle'),
+        closeDevLinksBtn: document.getElementById('closeDevLinksBtn'),
+        devLinksIntro: document.getElementById('devLinksIntro'),
+        devLinksStack: document.getElementById('devLinksStack'),
+
+        alarmToneSettingSection: document.getElementById('alarmToneSettingSection'),
+        alarmToneSettingDivider: document.getElementById('alarmToneSettingDivider'),
+        alarmToneSectionTitle: document.getElementById('alarmToneSectionTitle'),
+        alarmToneTitleText: document.getElementById('alarmToneTitleText'),
+        alarmToneChangeBtn: document.getElementById('alarmToneChangeBtn'),
+        alarmToneNoticeBackdrop: document.getElementById('alarmToneNoticeBackdrop'),
+        alarmToneNoticeCard: document.getElementById('alarmToneNoticeCard'),
+        alarmToneNoticeTitle: document.getElementById('alarmToneNoticeTitle'),
+        closeAlarmToneNoticeBtn: document.getElementById('closeAlarmToneNoticeBtn'),
+        alarmToneNoticeBody: document.getElementById('alarmToneNoticeBody'),
+        alarmToneContinueBtn: document.getElementById('alarmToneContinueBtn'),
+        alarmToneCancelBtn: document.getElementById('alarmToneCancelBtn'),
+
         devNotesMenuBtn: document.getElementById('devNotesMenuBtn'),
         devNotesMenuBtnText: document.getElementById('devNotesMenuBtnText'),
         trashMenuBtn: document.getElementById('trashMenuBtn'),
@@ -7301,8 +7748,6 @@
         exportFilenameInput: document.getElementById('exportFilenameInput'),
         saveBackupFileBtn: document.getElementById('saveBackupFileBtn'),
         saveBackupFileText: document.getElementById('saveBackupFileText'),
-        shareBackupFileBtn: document.getElementById('shareBackupFileBtn'),
-        shareBackupFileText: document.getElementById('shareBackupFileText'),
 
         menuThemesTitle: document.getElementById('menuThemesTitle'),
         themeOptionsGrid: document.getElementById('themeOptionsGrid'),
@@ -7515,6 +7960,10 @@
           closeImportChoiceModal(true);
         } else if (layerName === 'appUpdate') {
           closeAppUpdateModal(true);
+        } else if (layerName === 'devLinks') {
+          closeDevLinksModal(true);
+        } else if (layerName === 'alarmToneNotice') {
+          closeAlarmToneNoticeModal(true);
         } else if (layerName === 'export') {
           closeExportBackupModal(true);
         } else if (layerName === 'trash') {
@@ -7554,6 +8003,8 @@
           els.exportModalBackdrop,
           els.importChoiceBackdrop,
           els.appUpdateModalBackdrop,
+          els.devLinksBackdrop,
+          els.alarmToneNoticeBackdrop,
           els.trashModalBackdrop,
           els.taskPickerBackdrop,
           els.vaultBackdrop
@@ -8880,8 +9331,10 @@
           const stageRect = els.cropStage.getBoundingClientRect();
           const canvasRect = els.cropFallbackCanvas.getBoundingClientRect();
           if (canvasRect.width > 0 && canvasRect.height > 0) {
-            const scaleX = canvasRect.width / Math.max(1, els.cropFallbackCanvas.width);
-            const scaleY = canvasRect.height / Math.max(1, els.cropFallbackCanvas.height);
+            const logicalW = fallbackCanvasCssW || els.cropFallbackCanvas.width || canvasRect.width;
+            const logicalH = fallbackCanvasCssH || els.cropFallbackCanvas.height || canvasRect.height;
+            const scaleX = canvasRect.width / Math.max(1, logicalW);
+            const scaleY = canvasRect.height / Math.max(1, logicalH);
             const centerX = (canvasRect.left - stageRect.left) + (fallbackBounds.left + fallbackBox.x + fallbackBox.size / 2) * scaleX;
             const centerY = (canvasRect.top - stageRect.top) + (fallbackBounds.top + fallbackBox.y + fallbackBox.size / 2) * scaleY;
             positionCircleRing(centerX, centerY, fallbackBox.size * Math.min(scaleX, scaleY));
@@ -8981,7 +9434,73 @@
         };
       }
 
-      function renderOfflineCanvasView(resetBox = false, rotationDelta = 0) {
+      // === [MODULE: CANVAS_CROPPER_V2610 START] ===
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(x, y, w, h, radius);
+          return;
+        }
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function getCropExportFillColor() {
+        const rawCard = getCssVar('--bg-card', '');
+        if (rawCard && rawCard.trim()) return rawCard.trim();
+        const isLightTheme = state.theme === 'light' || state.theme === 'soft';
+        return isLightTheme ? '#ffffff' : '#131c2e';
+      }
+
+      function resizeFallbackCropCanvas() {
+        const canvas = els.cropFallbackCanvas;
+        const stageRect = els.cropStage.getBoundingClientRect();
+        const availW = Math.max(220, Math.floor((stageRect.width || 340) - 6));
+        const availH = Math.max(220, Math.floor((stageRect.height || 340) - 6));
+
+        let cssW = availW;
+        let cssH = availH;
+        if (fallbackCropImage) {
+          const normRot = ((fallbackRotation % 360) + 360) % 360;
+          const swapDims = normRot === 90 || normRot === 270;
+          const srcW = swapDims ? fallbackCropImage.naturalHeight : fallbackCropImage.naturalWidth;
+          const srcH = swapDims ? fallbackCropImage.naturalWidth : fallbackCropImage.naturalHeight;
+          const aspect = srcW / Math.max(1, srcH);
+          if (availW / Math.max(1, availH) > aspect) {
+            cssH = availH;
+            cssW = Math.max(96, Math.round(availH * aspect));
+          } else {
+            cssW = availW;
+            cssH = Math.max(96, Math.round(availW / Math.max(0.01, aspect)));
+          }
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const pxW = Math.max(1, Math.round(cssW * dpr));
+        const pxH = Math.max(1, Math.round(cssH * dpr));
+
+        if (
+          canvas.width !== pxW ||
+          canvas.height !== pxH ||
+          fallbackCanvasCssW !== cssW ||
+          fallbackCanvasCssH !== cssH ||
+          fallbackCanvasDpr !== dpr
+        ) {
+          canvas.width = pxW;
+          canvas.height = pxH;
+          canvas.style.width = `${cssW}px`;
+          canvas.style.height = `${cssH}px`;
+          fallbackCanvasCssW = cssW;
+          fallbackCanvasCssH = cssH;
+          fallbackCanvasDpr = dpr;
+        }
+      }
+
+      function renderOfflineCanvasView(resetBox = false, rotationDelta = 0, forceResize = false) {
         if (!fallbackCropImage) return;
         const canvas = els.cropFallbackCanvas;
         const ctx = canvas.getContext('2d');
@@ -8990,12 +9509,14 @@
         const prevBoxSnapshot = { ...fallbackBox };
         const prevBoundsSnapshot = { ...fallbackBounds };
 
-        const stageRect = els.cropStage.getBoundingClientRect();
-        const side = Math.min(360, Math.max(220, Math.floor(Math.min(stageRect.width || 340, stageRect.height || 340) * 0.86)));
-        canvas.width = side;
-        canvas.height = side;
+        if (forceResize || resetBox || rotationDelta !== 0 || !fallbackCanvasCssW || !fallbackCanvasCssH) {
+          resizeFallbackCropCanvas();
+        }
 
-        const bounds = computeFallbackImageBounds(side, side);
+        const cssW = fallbackCanvasCssW || 240;
+        const cssH = fallbackCanvasCssH || 240;
+        const dpr = fallbackCanvasDpr || 1;
+        const bounds = { left: 0, top: 0, width: cssW, height: cssH };
         fallbackBounds = bounds;
 
         const minBox = Math.min(48, bounds.width, bounds.height);
@@ -9019,10 +9540,11 @@
           };
         }
 
-        ctx.clearRect(0, 0, side, side);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
 
         ctx.save();
-        ctx.translate(side / 2, side / 2);
+        ctx.translate(cssW / 2, cssH / 2);
         ctx.rotate((fallbackRotation * Math.PI) / 180);
         const normRot = ((fallbackRotation % 360) + 360) % 360;
         const swapDims = normRot === 90 || normRot === 270;
@@ -9069,7 +9591,7 @@
           ctx.strokeStyle = cardColor;
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.roundRect(cx - hSize / 2, cy - hSize / 2, hSize, hSize, 2);
+          drawRoundedRectPath(ctx, cx - hSize / 2, cy - hSize / 2, hSize, hSize, 2);
           ctx.fill();
           ctx.stroke();
         });
@@ -9080,8 +9602,9 @@
 
       function resetFallbackTransform() {
         fallbackRotation = 0;
-        renderOfflineCanvasView(true, 0);
+        renderOfflineCanvasView(true, 0, true);
       }
+      // === [MODULE: CANVAS_CROPPER_V2610 END] ===
 
       function openCropModalWithFile(file) {
         const reader = new FileReader();
@@ -9203,7 +9726,7 @@
           scheduleCircularGuideSync();
         } else if (fallbackCropImage) {
           fallbackRotation = (((fallbackRotation + deg) % 360) + 360) % 360;
-          renderOfflineCanvasView(false, deg);
+          renderOfflineCanvasView(false, deg, true);
         }
       }
 
@@ -9218,44 +9741,89 @@
       }
 
       function exportCroppedAvatar300() {
+        const bgFill = getCropExportFillColor();
+
         if (cropperInstance) {
           const canvas = cropperInstance.getCroppedCanvas({
             width: 300,
             height: 300,
+            fillColor: bgFill,
             imageSmoothingQuality: 'high'
           });
           if (canvas) {
+            const safeOut = document.createElement('canvas');
+            safeOut.width = 300;
+            safeOut.height = 300;
+            const sctx = safeOut.getContext('2d');
+            if (sctx) {
+              sctx.fillStyle = bgFill;
+              sctx.fillRect(0, 0, 300, 300);
+              sctx.imageSmoothingQuality = 'high';
+              sctx.drawImage(canvas, 0, 0, 300, 300);
+              return safeOut.toDataURL('image/jpeg', 0.88);
+            }
             return canvas.toDataURL('image/jpeg', 0.88);
           }
         }
 
         if (fallbackCropImage) {
-          const side = els.cropFallbackCanvas.width || 300;
-          const off = document.createElement('canvas');
-          off.width = side;
-          off.height = side;
-          const octx = off.getContext('2d');
-          if (octx) {
-            octx.imageSmoothingQuality = 'high';
-            octx.translate(side / 2, side / 2);
-            octx.rotate((fallbackRotation * Math.PI) / 180);
-            const normRot = ((fallbackRotation % 360) + 360) % 360;
-            const swapDims = normRot === 90 || normRot === 270;
-            const rotW = swapDims ? fallbackBounds.height : fallbackBounds.width;
-            const rotH = swapDims ? fallbackBounds.width : fallbackBounds.height;
-            octx.drawImage(fallbackCropImage, -rotW / 2, -rotH / 2, rotW, rotH);
-          }
-
           const out = document.createElement('canvas');
           out.width = 300;
           out.height = 300;
           const ctx = out.getContext('2d');
           if (ctx) {
+            ctx.fillStyle = bgFill;
+            ctx.fillRect(0, 0, 300, 300);
             ctx.imageSmoothingQuality = 'high';
-            const sx = fallbackBounds.left + fallbackBox.x;
-            const sy = fallbackBounds.top + fallbackBox.y;
-            const sw = fallbackBox.size;
-            ctx.drawImage(off, sx, sy, sw, sw, 0, 0, 300, 300);
+
+            const natW = Math.max(1, fallbackCropImage.naturalWidth || 1);
+            const natH = Math.max(1, fallbackCropImage.naturalHeight || 1);
+            const normRot = ((fallbackRotation % 360) + 360) % 360;
+            const swapDims = normRot === 90 || normRot === 270;
+            const rotNatW = swapDims ? natH : natW;
+            const rotNatH = swapDims ? natW : natH;
+
+            const boundsW = Math.max(1, fallbackBounds.width || 1);
+            const boundsH = Math.max(1, fallbackBounds.height || 1);
+            const r0x = Math.max(0, (fallbackBox.x / boundsW) * rotNatW);
+            const r0y = Math.max(0, (fallbackBox.y / boundsH) * rotNatH);
+            const cropW = Math.max(1, Math.min(rotNatW - r0x, (fallbackBox.size / boundsW) * rotNatW));
+            const cropH = Math.max(1, Math.min(rotNatH - r0y, (fallbackBox.size / boundsH) * rotNatH));
+            const r1x = r0x + cropW;
+            const r1y = r0y + cropH;
+
+            let sx = r0x;
+            let sy = r0y;
+            let sw = cropW;
+            let sh = cropH;
+            if (normRot === 90) {
+              sx = r0y;
+              sy = natH - r1x;
+              sw = cropH;
+              sh = cropW;
+            } else if (normRot === 180) {
+              sx = natW - r1x;
+              sy = natH - r1y;
+              sw = cropW;
+              sh = cropH;
+            } else if (normRot === 270) {
+              sx = natW - r1y;
+              sy = r0x;
+              sw = cropH;
+              sh = cropW;
+            }
+
+            sx = Math.max(0, Math.min(natW - 1, sx));
+            sy = Math.max(0, Math.min(natH - 1, sy));
+            sw = Math.max(1, Math.min(natW - sx, sw));
+            sh = Math.max(1, Math.min(natH - sy, sh));
+
+            ctx.save();
+            ctx.translate(150, 150);
+            ctx.rotate((normRot * Math.PI) / 180);
+            ctx.drawImage(fallbackCropImage, sx, sy, sw, sh, -150, -150, 300, 300);
+            ctx.restore();
+
             return out.toDataURL('image/jpeg', 0.88);
           }
         }
@@ -9289,8 +9857,8 @@
       els.cropFallbackCanvas.addEventListener('pointerdown', (e) => {
         if (!fallbackCropImage || cropperInstance) return;
         const rect = els.cropFallbackCanvas.getBoundingClientRect();
-        const scaleX = (els.cropFallbackCanvas.width || rect.width) / Math.max(1, rect.width);
-        const scaleY = (els.cropFallbackCanvas.height || rect.height) / Math.max(1, rect.height);
+        const scaleX = (fallbackCanvasCssW || rect.width) / Math.max(1, rect.width);
+        const scaleY = (fallbackCanvasCssH || rect.height) / Math.max(1, rect.height);
         const px = (e.clientX - rect.left) * scaleX;
         const py = (e.clientY - rect.top) * scaleY;
 
@@ -9311,8 +9879,8 @@
       els.cropFallbackCanvas.addEventListener('pointermove', (e) => {
         if (!fallbackAction || !fallbackCropImage || cropperInstance || !fallbackPointerStart.box) return;
         const rect = els.cropFallbackCanvas.getBoundingClientRect();
-        const scaleX = (els.cropFallbackCanvas.width || rect.width) / Math.max(1, rect.width);
-        const scaleY = (els.cropFallbackCanvas.height || rect.height) / Math.max(1, rect.height);
+        const scaleX = (fallbackCanvasCssW || rect.width) / Math.max(1, rect.width);
+        const scaleY = (fallbackCanvasCssH || rect.height) / Math.max(1, rect.height);
         const px = (e.clientX - rect.left) * scaleX;
         const py = (e.clientY - rect.top) * scaleY;
 
@@ -9353,7 +9921,7 @@
           fallbackBox = { x: nextX, y: nextY, size: nextSize };
         }
 
-        renderOfflineCanvasView(false, 0);
+        renderOfflineCanvasView(false, 0, false);
       });
 
       const endFallbackAction = () => {
@@ -9384,7 +9952,7 @@
           btn.classList.toggle('active', btn.dataset.slots === '1');
         });
 
-        ['#drawerBackdrop', '#drawerMenu', '#devNotesBackdrop', '#taskPickerBackdrop', '#vaultBackdrop', '#pwaGuideBackdrop', '#calendarPromptBackdrop', '#cropModalBackdrop', '#exportModalBackdrop', '#trashModalBackdrop', '#importChoiceBackdrop', '#appUpdateModalBackdrop'].forEach(sel => {
+        ['#drawerBackdrop', '#drawerMenu', '#devNotesBackdrop', '#taskPickerBackdrop', '#vaultBackdrop', '#pwaGuideBackdrop', '#calendarPromptBackdrop', '#cropModalBackdrop', '#exportModalBackdrop', '#trashModalBackdrop', '#importChoiceBackdrop', '#appUpdateModalBackdrop', '#devLinksBackdrop', '#alarmToneNoticeBackdrop'].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) {
             el.classList.remove('open');
@@ -9445,6 +10013,17 @@
           if (el) el.textContent = '';
         });
 
+        // === [MODULE: CLEAN_SHARE_DATA_PURGE START] ===
+        ['#focusStage', '#queueList', '#completedList', '#templatesList', '#trashList', '#taskPickerList', '#devLinksStack'].forEach(sel => {
+          const el = clone.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
+        const cleanAlarmToneTitle = clone.querySelector('#alarmToneTitleText');
+        if (cleanAlarmToneTitle) {
+          cleanAlarmToneTitle.textContent = I18N.ar.alarmToneDefaultTitle;
+        }
+        // === [MODULE: CLEAN_SHARE_DATA_PURGE END] ===
+
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
@@ -9478,6 +10057,10 @@
       }
 
       async function shareCurrentApp() {
+        if (isAndroidApkBridge()) {
+          shareAndroidBridgeApk(t('apkShareText'), '');
+          return;
+        }
         const isHttpOrigin = typeof window.location.protocol === 'string' && window.location.protocol.startsWith('http');
 
         if (isHttpOrigin) {
@@ -9632,41 +10215,18 @@
         return 'saved';
       }
 
-      async function shareBackupJsonFile(fileBaseName) {
-        const jsonStr = buildTasksBackupJson();
-        const jsonFileName = `${fileBaseName}.json`;
-        const txtFileName = `${fileBaseName}.txt`;
-
-        if (typeof navigator.share === 'function') {
-          const shareCandidates = [
-            new File([jsonStr], jsonFileName, { type: 'application/json' }),
-            new File([jsonStr], txtFileName, { type: 'text/plain' })
-          ];
-
-          for (const candidateFile of shareCandidates) {
-            const canShareCandidate = typeof navigator.canShare !== 'function'
-              || navigator.canShare({ files: [candidateFile] });
-            if (!canShareCandidate) continue;
-
-            try {
-              await navigator.share({
-                files: [candidateFile],
-                title: candidateFile.name
-              });
-              showBackupNotice(t('exportShareSuccessMsg'), false);
-              showCalmToast(t('exportShareSuccessMsg'));
-              return 'saved';
-            } catch (err) {
-              if (err && err.name === 'AbortError') {
-                return 'cancelled';
-              }
-            }
+      function canSharePayloadSafe(payload) {
+        try {
+          if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+            return false;
           }
+          if (typeof navigator.canShare === 'function') {
+            return Boolean(navigator.canShare(payload));
+          }
+          return true;
+        } catch (_) {
+          return false;
         }
-
-        showBackupNotice(t('exportShareFallbackMsg'), true);
-        showCalmToast(t('exportShareFallbackMsg'));
-        return 'unsupported';
       }
 
       function openImportChoiceModal(rawData) {
@@ -9728,6 +10288,7 @@
           const importedTrash = normalizeTrashList(rawData.trash);
 
           const existingQueueIds = new Set(state.queue.map(item => item.id));
+          const addedQueueTasks = [];
           sortQueueByVaultOrder();
           let maxOrder = state.queue.reduce((acc, item) => {
             const val = typeof item.vaultOrder === 'number' && !isNaN(item.vaultOrder) ? item.vaultOrder : -1;
@@ -9738,11 +10299,13 @@
             if (existingQueueIds.has(item.id)) return;
             existingQueueIds.add(item.id);
             maxOrder += 1;
-            state.queue.push({
+            const addedItem = {
               ...item,
               vaultOrder: maxOrder,
               originalOrder: maxOrder
-            });
+            };
+            state.queue.push(addedItem);
+            addedQueueTasks.push(addedItem);
           });
           sortQueueByVaultOrder();
 
@@ -9787,10 +10350,31 @@
           saveState();
           renderAll(true);
           restartGlitchTimer();
+          // === [MODULE: BACKUP_RESTORE_APK_ALARMS START] ===
+          if (isAndroidApkBridge() && addedQueueTasks.length > 0) {
+            const nowMs = Date.now();
+            addedQueueTasks.forEach(task => {
+              const win = resolveTaskCalendarWindow(task);
+              if (win && win.startDate && win.startDate.getTime() > nowMs) {
+                tryScheduleNativeApkAlarm(task, win);
+              }
+            });
+          }
+          // === [MODULE: BACKUP_RESTORE_APK_ALARMS END] ===
           showBackupNotice(t('importMergedToast'), false);
           showCalmToast(t('importMergedToast'));
           return;
         }
+
+        // === [MODULE: BACKUP_RESTORE_APK_ALARMS START] ===
+        if (isAndroidApkBridge() && Array.isArray(state.queue)) {
+          state.queue.forEach(oldTask => {
+            if (oldTask && oldTask.id) {
+              cancelAndroidBridgeAlarm(oldTask.id);
+            }
+          });
+        }
+        // === [MODULE: BACKUP_RESTORE_APK_ALARMS END] ===
 
         state.queue = normalizeQueueList(rawData.queue);
         sortQueueByVaultOrder();
@@ -9823,6 +10407,17 @@
         saveState();
         renderAll(true);
         restartGlitchTimer();
+        // === [MODULE: BACKUP_RESTORE_APK_ALARMS START] ===
+        if (isAndroidApkBridge() && Array.isArray(state.queue)) {
+          const nowMs = Date.now();
+          state.queue.forEach(task => {
+            const win = resolveTaskCalendarWindow(task);
+            if (win && win.startDate && win.startDate.getTime() > nowMs) {
+              tryScheduleNativeApkAlarm(task, win);
+            }
+          });
+        }
+        // === [MODULE: BACKUP_RESTORE_APK_ALARMS END] ===
         showBackupNotice(t('importSuccessMsg'), false);
         showCalmToast(t('importSuccessMsg'));
       }
@@ -9869,29 +10464,12 @@
         els.rotateLeftCropBtn.setAttribute('aria-label', t('rotateLeftCropAria'));
         els.saveCropBtn.textContent = t('saveCropBtn');
 
-        const portfolioUrl = typeof DEV_PORTFOLIO_URL === 'string' ? DEV_PORTFOLIO_URL.trim() : '';
-        if (portfolioUrl && els.drawerDevLabel.tagName !== 'A') {
-          const linkEl = document.createElement('a');
-          linkEl.id = 'drawerDevLabel';
-          linkEl.className = 'drawer-dev-label is-link';
-          linkEl.setAttribute('dir', 'auto');
-          linkEl.href = portfolioUrl;
-          linkEl.target = '_blank';
-          linkEl.rel = 'noopener noreferrer';
-          els.drawerDevLabel.replaceWith(linkEl);
-          els.drawerDevLabel = linkEl;
-        } else if (!portfolioUrl && els.drawerDevLabel.tagName !== 'SPAN') {
-          const spanEl = document.createElement('span');
-          spanEl.id = 'drawerDevLabel';
-          spanEl.className = 'drawer-dev-label is-static';
-          spanEl.setAttribute('dir', 'auto');
-          els.drawerDevLabel.replaceWith(spanEl);
-          els.drawerDevLabel = spanEl;
-        }
-
-        if (els.drawerDevLabel.dataset.lang !== state.lang) {
+        if (els.drawerDevLabel && els.drawerDevLabel.dataset.lang !== state.lang) {
           els.drawerDevLabel.innerHTML = `${t('devByPrefix')} <span class="drawer-emoji-iso">🧑🏻‍💻</span>`;
           els.drawerDevLabel.dataset.lang = state.lang;
+        }
+        if (typeof syncDevLinksModalTexts === 'function') {
+          syncDevLinksModalTexts();
         }
         if (typeof syncPendingUpdateIndicators === 'function') {
           syncPendingUpdateIndicators();
@@ -9910,6 +10488,9 @@
         els.applyCustomGlitchBtn.textContent = t('applyBtn');
         els.customGlitchValue.value = state.customGlitchValue;
         els.customGlitchUnit.value = state.customGlitchUnit;
+        if (typeof syncAlarmToneUI === 'function') {
+          syncAlarmToneUI();
+        }
 
         els.devNotesMenuBtnText.textContent = t('devNotesBtnText');
         if (els.trashMenuBtnText) els.trashMenuBtnText.textContent = t('trashBtnText');
@@ -9920,9 +10501,6 @@
         els.exportModalTitle.textContent = t('exportModalTitle');
         els.exportFilenameLabel.textContent = t('exportFilenameLabel');
         els.saveBackupFileText.textContent = t('saveBackupFileText');
-        if (els.shareBackupFileText) {
-          els.shareBackupFileText.textContent = t('shareBackupFileText');
-        }
         els.importBackupText.textContent = t('importBackupText');
 
         if (els.softWelcomeOverlay) {
@@ -10395,83 +10973,365 @@
         }
       }
 
+      // === [MODULE: QUEUE_TOUCH_DRAG START] ===
       function initVanillaQueueDrag() {
         if (!els.queueList) return;
-        let dragEl = null;
-        let dragTier = '';
-        let activePointerId = null;
+        const scrollContainer = els.vaultBody || els.queueList.parentElement;
+        const AUTO_SCROLL_EDGE_PX = 56;
+        const AUTO_SCROLL_STEP_PX = 9;
+        const TOUCH_HOLD_MS = 140;
+        const TOUCH_CANCEL_DIST_PX = 6;
 
-        const onPointerMove = (e) => {
-          if (!dragEl) return;
+        let dragEl = null;
+        let dragHandle = null;
+        let floatingClone = null;
+        let placeholder = null;
+        let dragTier = '';
+        let activeTouchId = null;
+        let pointerMode = '';
+        let offsetY = 0;
+        let startLeft = 0;
+        let lastClientY = 0;
+        let dragRafId = null;
+        let autoScrollRafId = null;
+        let origDisplay = '';
+
+        let pendingHoldTimer = null;
+        let pendingTouch = null;
+
+        const updateFloatingPosition = (clientY) => {
+          if (!floatingClone) return;
+          const topY = clientY - offsetY;
+          floatingClone.style.transform = `translate3d(0, ${Math.round(topY)}px, 0)`;
+        };
+
+        const reorderPlaceholderAtY = (clientY) => {
+          if (!placeholder || !dragEl) return;
           const siblings = Array.from(
             els.queueList.querySelectorAll(`.list-item[data-draggable="1"][data-tier="${dragTier}"]`)
-          );
+          ).filter(el => el !== dragEl);
+
+          let placed = false;
           for (const sibling of siblings) {
-            if (sibling === dragEl) continue;
             const rect = sibling.getBoundingClientRect();
             const midY = rect.top + rect.height / 2;
-            if (e.clientY < midY && sibling.compareDocumentPosition(dragEl) & Node.DOCUMENT_POSITION_FOLLOWING) {
-              els.queueList.insertBefore(dragEl, sibling);
+            if (clientY < midY) {
+              if (placeholder.nextSibling !== sibling) {
+                els.queueList.insertBefore(placeholder, sibling);
+              }
+              placed = true;
               break;
             }
-            if (e.clientY > midY && sibling.compareDocumentPosition(dragEl) & Node.DOCUMENT_POSITION_PRECEDING) {
-              els.queueList.insertBefore(dragEl, sibling.nextSibling);
-              break;
+          }
+          if (!placed && siblings.length > 0) {
+            const lastSib = siblings[siblings.length - 1];
+            if (lastSib.nextSibling !== placeholder) {
+              els.queueList.insertBefore(placeholder, lastSib.nextSibling);
             }
           }
         };
 
-        const finishDrag = () => {
+        const runAutoScrollLoop = () => {
+          if (!dragEl || !scrollContainer) {
+            autoScrollRafId = null;
+            return;
+          }
+          const cRect = scrollContainer.getBoundingClientRect();
+          let delta = 0;
+          if (lastClientY < cRect.top + AUTO_SCROLL_EDGE_PX) {
+            const ratio = Math.min(1, (cRect.top + AUTO_SCROLL_EDGE_PX - lastClientY) / AUTO_SCROLL_EDGE_PX);
+            delta = -Math.max(2, Math.round(AUTO_SCROLL_STEP_PX * ratio));
+          } else if (lastClientY > cRect.bottom - AUTO_SCROLL_EDGE_PX) {
+            const ratio = Math.min(1, (lastClientY - (cRect.bottom - AUTO_SCROLL_EDGE_PX)) / AUTO_SCROLL_EDGE_PX);
+            delta = Math.max(2, Math.round(AUTO_SCROLL_STEP_PX * ratio));
+          }
+          if (delta !== 0) {
+            const prevTop = scrollContainer.scrollTop;
+            scrollContainer.scrollTop += delta;
+            if (scrollContainer.scrollTop !== prevTop) {
+              reorderPlaceholderAtY(lastClientY);
+            }
+          }
+          autoScrollRafId = requestAnimationFrame(runAutoScrollLoop);
+        };
+
+        const stopRafs = () => {
+          if (dragRafId !== null) {
+            cancelAnimationFrame(dragRafId);
+            dragRafId = null;
+          }
+          if (autoScrollRafId !== null) {
+            cancelAnimationFrame(autoScrollRafId);
+            autoScrollRafId = null;
+          }
+        };
+
+        const findTouchById = (touchList, id) => {
+          if (!touchList) return null;
+          for (let i = 0; i < touchList.length; i++) {
+            if (touchList[i].identifier === id) return touchList[i];
+          }
+          return null;
+        };
+
+        const clearPendingTouch = () => {
+          if (pendingHoldTimer !== null) {
+            clearTimeout(pendingHoldTimer);
+            pendingHoldTimer = null;
+          }
+          pendingTouch = null;
+          window.removeEventListener('touchmove', onPendingTouchMove, { passive: false });
+          window.removeEventListener('touchend', onPendingTouchEnd);
+          window.removeEventListener('touchcancel', onPendingTouchEnd);
+        };
+
+        const startDrag = (item, handle, clientY, mode, touchId) => {
+          if (dragEl) return;
+          dragEl = item;
+          dragHandle = handle;
+          dragTier = item.dataset.tier || '';
+          pointerMode = mode;
+          activeTouchId = touchId;
+          lastClientY = clientY;
+
+          const rect = item.getBoundingClientRect();
+          offsetY = clientY - rect.top;
+          startLeft = rect.left;
+          origDisplay = item.style.display;
+
+          const clone = item.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+          clone.classList.add('drag-floating-clone', 'sortable-chosen-calm');
+          clone.style.width = `${Math.round(rect.width)}px`;
+          clone.style.height = `${Math.round(rect.height)}px`;
+          clone.style.left = `${Math.round(startLeft)}px`;
+          clone.style.top = '0px';
+          clone.style.transform = `translate3d(0, ${Math.round(rect.top)}px, 0)`;
+          document.body.appendChild(clone);
+          floatingClone = clone;
+
+          placeholder = document.createElement('div');
+          placeholder.className = 'drag-placeholder-calm';
+          placeholder.style.height = `${Math.round(rect.height)}px`;
+          placeholder.setAttribute('aria-hidden', 'true');
+
+          els.queueList.insertBefore(placeholder, item);
+          item.style.display = 'none';
+          handle.classList.add('is-drag-active');
+
+          if (mode === 'touch') {
+            window.addEventListener('touchmove', onTouchMove, { passive: false });
+            window.addEventListener('touchend', onTouchEnd);
+            window.addEventListener('touchcancel', onTouchEnd);
+          } else {
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+          }
+
+          autoScrollRafId = requestAnimationFrame(runAutoScrollLoop);
+        };
+
+        const moveDrag = (clientY) => {
           if (!dragEl) return;
-          dragEl.classList.remove('sortable-chosen-calm');
-          dragEl.style.minHeight = '';
+          lastClientY = clientY;
+          if (dragRafId !== null) return;
+          dragRafId = requestAnimationFrame(() => {
+            dragRafId = null;
+            updateFloatingPosition(lastClientY);
+            reorderPlaceholderAtY(lastClientY);
+          });
+        };
+
+        const finishDrag = (commitOrder = true) => {
+          if (!dragEl) return;
+          stopRafs();
+
+          window.removeEventListener('touchmove', onTouchMove, { passive: false });
+          window.removeEventListener('touchend', onTouchEnd);
+          window.removeEventListener('touchcancel', onTouchEnd);
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+
+          if (floatingClone && floatingClone.parentNode) {
+            floatingClone.parentNode.removeChild(floatingClone);
+          }
+          floatingClone = null;
+
+          if (dragHandle) {
+            dragHandle.classList.remove('is-drag-active');
+          }
+
+          const finishedEl = dragEl;
           const prevIds = getFilteredTasks(getOrderedQueueForDisplay(), activeQueueFilter).map(item => item.id);
+
+          if (placeholder && placeholder.parentNode) {
+            if (commitOrder) {
+              placeholder.parentNode.insertBefore(finishedEl, placeholder);
+            }
+            placeholder.parentNode.removeChild(placeholder);
+          }
+          placeholder = null;
+
+          finishedEl.style.display = origDisplay;
+          finishedEl.style.minHeight = '';
+
           const nextIds = Array.from(els.queueList.querySelectorAll('.list-item'))
             .map(el => el.dataset.taskId)
             .filter(Boolean);
 
           dragEl = null;
+          dragHandle = null;
           dragTier = '';
-          activePointerId = null;
-          window.removeEventListener('pointermove', onPointerMove);
-          window.removeEventListener('pointerup', finishDrag);
-          window.removeEventListener('pointercancel', finishDrag);
+          activeTouchId = null;
+          pointerMode = '';
 
-          if (nextIds.length === prevIds.length && applyTieredReorderedIds(prevIds, nextIds)) {
+          if (commitOrder && nextIds.length === prevIds.length && applyTieredReorderedIds(prevIds, nextIds)) {
             renderAll(false);
           } else {
             renderVaultLists();
           }
         };
 
-        const onPointerDown = (e) => {
+        const onPendingTouchMove = (e) => {
+          if (!pendingTouch) return;
+          const touch = findTouchById(e.touches, pendingTouch.touchId) || (e.touches && e.touches[0]);
+          if (!touch) return;
+          pendingTouch.lastY = touch.clientY;
+          if (pendingTouch.scrolledMode) {
+            if (e.cancelable) e.preventDefault();
+            if (scrollContainer) {
+              scrollContainer.scrollTop = pendingTouch.startScrollTop - (touch.clientY - pendingTouch.startY);
+            }
+            return;
+          }
+          const dist = Math.hypot(touch.clientX - pendingTouch.startX, touch.clientY - pendingTouch.startY);
+          if (dist > TOUCH_CANCEL_DIST_PX) {
+            if (pendingHoldTimer !== null) {
+              clearTimeout(pendingHoldTimer);
+              pendingHoldTimer = null;
+            }
+            pendingTouch.scrolledMode = true;
+            if (e.cancelable) e.preventDefault();
+            if (scrollContainer) {
+              scrollContainer.scrollTop = pendingTouch.startScrollTop - (touch.clientY - pendingTouch.startY);
+            }
+          }
+        };
+
+        const onPendingTouchEnd = (e) => {
+          if (!pendingTouch) return;
+          if (e.changedTouches && !findTouchById(e.changedTouches, pendingTouch.touchId)) {
+            if (e.touches && findTouchById(e.touches, pendingTouch.touchId)) return;
+          }
+          clearPendingTouch();
+        };
+
+        const onTouchMove = (e) => {
+          if (!dragEl || pointerMode !== 'touch') return;
+          const touch = findTouchById(e.touches, activeTouchId) || (e.touches && e.touches[0]);
+          if (!touch) return;
+          if (e.cancelable) e.preventDefault();
+          moveDrag(touch.clientY);
+        };
+
+        const onTouchEnd = (e) => {
+          if (!dragEl || pointerMode !== 'touch') return;
+          if (activeTouchId !== null && e.changedTouches && !findTouchById(e.changedTouches, activeTouchId)) {
+            if (e.touches && findTouchById(e.touches, activeTouchId)) return;
+          }
+          finishDrag(true);
+        };
+
+        const onMouseMove = (e) => {
+          if (!dragEl || pointerMode !== 'mouse') return;
+          e.preventDefault();
+          moveDrag(e.clientY);
+        };
+
+        const onMouseUp = () => {
+          if (!dragEl || pointerMode !== 'mouse') return;
+          finishDrag(true);
+        };
+
+        const onTouchStart = (e) => {
+          const handle = e.target && e.target.closest ? e.target.closest('.drag-handle') : null;
+          if (!handle) return;
+          const item = handle.closest('.list-item[data-draggable="1"]');
+          if (!item || !els.queueList.contains(item)) return;
+          const touch = e.changedTouches && e.changedTouches[0];
+          if (!touch) return;
+          clearPendingTouch();
+          pendingTouch = {
+            item,
+            handle,
+            touchId: touch.identifier,
+            startX: touch.clientX,
+            startY: touch.clientY,
+            lastY: touch.clientY,
+            startScrollTop: scrollContainer ? scrollContainer.scrollTop : 0,
+            scrolledMode: false
+          };
+          window.addEventListener('touchmove', onPendingTouchMove, { passive: false });
+          window.addEventListener('touchend', onPendingTouchEnd);
+          window.addEventListener('touchcancel', onPendingTouchEnd);
+          pendingHoldTimer = setTimeout(() => {
+            const p = pendingTouch;
+            clearPendingTouch();
+            if (!p || p.scrolledMode || !els.queueList || !els.queueList.contains(p.item)) return;
+            try {
+              if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                navigator.vibrate(15);
+              }
+            } catch (_) {}
+            startDrag(p.item, p.handle, p.lastY, 'touch', p.touchId);
+          }, TOUCH_HOLD_MS);
+        };
+
+        const onMouseDown = (e) => {
+          if (e.button !== 0) return;
           const handle = e.target && e.target.closest ? e.target.closest('.drag-handle') : null;
           if (!handle) return;
           const item = handle.closest('.list-item[data-draggable="1"]');
           if (!item || !els.queueList.contains(item)) return;
           e.preventDefault();
-          dragEl = item;
-          dragTier = item.dataset.tier || '';
-          activePointerId = e.pointerId;
-          const h = item.getBoundingClientRect().height;
-          if (h > 0) item.style.minHeight = `${Math.round(h)}px`;
-          item.classList.add('sortable-chosen-calm');
-          try {
-            handle.setPointerCapture(activePointerId);
-          } catch (_) {}
-          window.addEventListener('pointermove', onPointerMove);
-          window.addEventListener('pointerup', finishDrag);
-          window.addEventListener('pointercancel', finishDrag);
+          startDrag(item, handle, e.clientY, 'mouse', null);
         };
 
-        els.queueList.addEventListener('pointerdown', onPointerDown);
+        els.queueList.addEventListener('touchstart', onTouchStart, { passive: false });
+        els.queueList.addEventListener('mousedown', onMouseDown);
+
         vanillaQueueDragCleanup = () => {
-          els.queueList.removeEventListener('pointerdown', onPointerDown);
-          window.removeEventListener('pointermove', onPointerMove);
-          window.removeEventListener('pointerup', finishDrag);
-          window.removeEventListener('pointercancel', finishDrag);
+          clearPendingTouch();
+          stopRafs();
+          window.removeEventListener('touchmove', onTouchMove, { passive: false });
+          window.removeEventListener('touchend', onTouchEnd);
+          window.removeEventListener('touchcancel', onTouchEnd);
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+          els.queueList.removeEventListener('touchstart', onTouchStart, { passive: false });
+          els.queueList.removeEventListener('mousedown', onMouseDown);
+          if (floatingClone && floatingClone.parentNode) {
+            floatingClone.parentNode.removeChild(floatingClone);
+          }
+          if (placeholder && placeholder.parentNode) {
+            if (dragEl) placeholder.parentNode.insertBefore(dragEl, placeholder);
+            placeholder.parentNode.removeChild(placeholder);
+          }
+          if (dragEl) {
+            dragEl.style.display = origDisplay;
+            dragEl.style.minHeight = '';
+          }
+          if (dragHandle) dragHandle.classList.remove('is-drag-active');
+          floatingClone = null;
+          placeholder = null;
+          dragEl = null;
+          dragHandle = null;
+          pointerMode = '';
+          activeTouchId = null;
         };
       }
+      // === [MODULE: QUEUE_TOUCH_DRAG END] ===
 
       function initQueueSortable() {
         destroyQueueSortable();
@@ -10487,6 +11347,9 @@
           handle: '.drag-handle',
           draggable: '.list-item[data-draggable="1"]',
           animation: 170,
+          delay: 240,
+          delayOnTouchOnly: true,
+          touchStartThreshold: 8,
           ghostClass: 'sortable-ghost-calm',
           chosenClass: 'sortable-chosen-calm',
           forceFallback: true,
@@ -11435,6 +12298,7 @@
           resetTaskFormFieldsOnly(true);
         }
         clearAllPendingDeleteConfirms(true);
+        cancelAndroidBridgeAlarm(taskId);
 
         saveState();
         renderAll(false);
@@ -11445,6 +12309,7 @@
           state.queue = snapshotQueue;
           state.slots = snapshotSlots;
           state.restingSlots = snapshotResting;
+          scheduleAndroidBridgeAlarm(removedTask);
           syncFocusSlots();
           saveState();
           renderAll(false);
@@ -11801,6 +12666,469 @@
         checkAppUpdate(true);
       });
 
+      // === [MODULE: DEV_LINKS_CONTROLLER START] ===
+      function readCachedRemoteDevLinks() {
+        try {
+          if (typeof localStorage === 'undefined') return null;
+          const raw = localStorage.getItem(REMOTE_DEV_LINKS_CACHE_KEY);
+          if (raw === null) return null;
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return null;
+          return normalizeValidDevLinks(parsed);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCachedRemoteDevLinks(normalizedList) {
+        try {
+          if (typeof localStorage === 'undefined') return;
+          const compact = (Array.isArray(normalizedList) ? normalizedList : []).map(item => {
+            if (item.titleAr || item.titleEn) {
+              const obj = { url: item.url };
+              if (item.titleAr) obj.titleAr = item.titleAr;
+              if (item.titleEn) obj.titleEn = item.titleEn;
+              return obj;
+            }
+            if (item.title) {
+              return { url: item.url, title: item.title };
+            }
+            return item.url;
+          });
+          localStorage.setItem(REMOTE_DEV_LINKS_CACHE_KEY, JSON.stringify(compact));
+        } catch (_) {}
+      }
+
+      function clearCachedRemoteDevLinks() {
+        try {
+          if (typeof localStorage === 'undefined') return;
+          localStorage.removeItem(REMOTE_DEV_LINKS_CACHE_KEY);
+        } catch (_) {}
+      }
+
+      function normalizeValidDevLinks(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const seen = new Set();
+        const result = [];
+        for (const entry of rawList) {
+          let rawUrl = '';
+          let title = '';
+          let titleAr = '';
+          let titleEn = '';
+
+          if (typeof entry === 'string') {
+            rawUrl = entry.trim();
+          } else if (entry && typeof entry === 'object' && typeof entry.url === 'string') {
+            rawUrl = entry.url.trim();
+            if (typeof entry.title === 'string') title = entry.title.trim();
+            if (typeof entry.titleAr === 'string') titleAr = entry.titleAr.trim();
+            if (typeof entry.titleEn === 'string') titleEn = entry.titleEn.trim();
+          } else {
+            continue;
+          }
+
+          if (!/^https?:\/\//i.test(rawUrl)) continue;
+          let parsedUrl = null;
+          try {
+            parsedUrl = new URL(rawUrl);
+          } catch (_) {
+            continue;
+          }
+          if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') continue;
+          const cleanUrl = rawUrl;
+          if (seen.has(cleanUrl)) continue;
+          seen.add(cleanUrl);
+
+          const cleanHost = String(parsedUrl.hostname || '').replace(/^www\./i, '');
+          result.push({
+            url: cleanUrl,
+            hostname: cleanHost,
+            title,
+            titleAr,
+            titleEn
+          });
+        }
+        return result;
+      }
+
+      remoteDevLinks = readCachedRemoteDevLinks();
+
+      function getAvailableDevLinks() {
+        if (Array.isArray(remoteDevLinks)) {
+          return normalizeValidDevLinks(remoteDevLinks);
+        }
+        return normalizeValidDevLinks(typeof DEV_LINKS !== 'undefined' ? DEV_LINKS : []);
+      }
+
+      function syncDevLabelLinkState() {
+        if (!els.drawerDevLabel) return;
+        els.drawerDevLabel.classList.remove('is-static');
+        els.drawerDevLabel.classList.add('is-link');
+        els.drawerDevLabel.removeAttribute('aria-disabled');
+        els.drawerDevLabel.removeAttribute('tabindex');
+      }
+
+      function resolveDevLinkLabel(item, platformDefaultLabel) {
+        if (item) {
+          if (state.lang === 'en') {
+            if (item.titleEn) return item.titleEn;
+            if (item.titleAr) return item.titleAr;
+          } else {
+            if (item.titleAr) return item.titleAr;
+            if (item.titleEn) return item.titleEn;
+          }
+          if (item.title) return item.title;
+        }
+        if (platformDefaultLabel) return platformDefaultLabel;
+        return (item && item.hostname) ? item.hostname : '';
+      }
+
+      function detectDevLinkMeta(item, idx) {
+        const url = typeof item === 'string' ? item : (item && item.url ? item.url : '');
+        const entry = typeof item === 'string'
+          ? { url, hostname: '', title: '', titleAr: '', titleEn: '' }
+          : item;
+        const lower = String(url || '').toLowerCase();
+        if (lower.includes('drive.google.com')) {
+          const cid = `gdClip_${idx}`;
+          const gTop = `gdTop_${idx}`;
+          const gLeft = `gdLeft_${idx}`;
+          return {
+            isGeneric: false,
+            label: resolveDevLinkLabel(entry, t('devLinkDriveLabel')),
+            svg: `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${cid}"><path clip-rule="evenodd" d="M34.84 25.25 A17.5 17.5 0 0 1 65.16 25.25 L84.21 58.25 A17.5 17.5 0 0 1 69.05 84.5 L30.95 84.5 A17.5 17.5 0 0 1 15.79 58.25 Z M37.5 48.78 L62.5 48.78 L50 70.43 Z"/></clipPath><linearGradient id="${gTop}" x1="20" y1="48" x2="54" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6cc4ff"/><stop offset="46%" stop-color="#0fae5d"/><stop offset="100%" stop-color="#0da956"/></linearGradient><linearGradient id="${gLeft}" x1="28" y1="68" x2="57" y2="83" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2b78ff"/><stop offset="56%" stop-color="#3c82ff"/><stop offset="100%" stop-color="#969cff"/></linearGradient></defs><g clip-path="url(#${cid})"><path fill="url(#${gTop})" d="M12 49.1 L44 10 L75 18 L71 34.8 L62.5 49.1 Z"/><path fill="url(#${gLeft})" d="M12 48.7 L37.7 48.7 L58.4 84.8 L12 88 Z"/><path fill="#ffd200" d="M49.8 70.4 L70.5 34.5 L90 54 L88 88 L57.9 84.8 Z"/></g></svg>`
+          };
+        }
+        if (lower.includes('instagram.com')) {
+          const gid = `igDevGrad_${idx}`;
+          return {
+            isGeneric: false,
+            label: resolveDevLinkLabel(entry, t('devLinkInstaLabel')),
+            svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${gid}" x1="15%" y1="95%" x2="85%" y2="5%"><stop offset="0%" stop-color="#feda75"/><stop offset="28%" stop-color="#fa7e1e"/><stop offset="55%" stop-color="#d62976"/><stop offset="80%" stop-color="#962fbf"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="none" stroke="url(#${gid})" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#${gid})" stroke-width="1.9"/><circle cx="17.35" cy="6.65" r="1.25" fill="url(#${gid})"/></svg>`
+          };
+        }
+        if (lower.includes('github.io') || lower.includes('github.com')) {
+          return {
+            isGeneric: false,
+            label: resolveDevLinkLabel(entry, t('devLinkWebLabel')),
+            svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>'
+          };
+        }
+        return {
+          isGeneric: true,
+          hostname: entry.hostname || '',
+          label: resolveDevLinkLabel(entry, ''),
+          svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>'
+        };
+      }
+
+      function tryLoadOfflineSafeFavicon(iconWrap, hostname, altText) {
+        try {
+          if (!iconWrap || !hostname) return;
+          if (typeof navigator === 'undefined' || navigator.onLine !== true) return;
+          if (typeof Image !== 'function') return;
+          const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=64`;
+          const probe = new Image();
+          probe.decoding = 'async';
+          probe.referrerPolicy = 'no-referrer';
+          probe.onload = () => {
+            try {
+              if (!iconWrap.isConnected || !probe.naturalWidth) return;
+              const imgEl = document.createElement('img');
+              imgEl.src = faviconUrl;
+              imgEl.alt = altText || '';
+              imgEl.setAttribute('aria-hidden', 'true');
+              imgEl.referrerPolicy = 'no-referrer';
+              iconWrap.textContent = '';
+              iconWrap.appendChild(imgEl);
+            } catch (_) {}
+          };
+          probe.src = faviconUrl;
+        } catch (_) {}
+      }
+
+      function renderDevLinksStack() {
+        if (!els.devLinksStack) return;
+        const links = getAvailableDevLinks();
+        els.devLinksStack.innerHTML = '';
+        links.forEach((item, idx) => {
+          const meta = detectDevLinkMeta(item, idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dev-link-btn';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openExternalAppUrl(item.url);
+          });
+
+          const main = document.createElement('span');
+          main.className = 'dev-link-btn-main';
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'dev-link-icon-badge';
+          iconWrap.innerHTML = meta.svg;
+          if (meta.isGeneric && meta.hostname) {
+            tryLoadOfflineSafeFavicon(iconWrap, meta.hostname, meta.label);
+          }
+
+          const labelSpan = document.createElement('span');
+          labelSpan.setAttribute('dir', 'auto');
+          labelSpan.textContent = meta.label;
+
+          main.appendChild(iconWrap);
+          main.appendChild(labelSpan);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'dev-link-btn-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '↗';
+
+          btn.appendChild(main);
+          btn.appendChild(arrow);
+          els.devLinksStack.appendChild(btn);
+        });
+      }
+
+      function syncDevLinksModalTexts() {
+        syncDevLabelLinkState();
+        if (!els.devLinksBackdrop) return;
+        if (els.devLinksModalTitle) els.devLinksModalTitle.textContent = t('devLinksTitle');
+        if (els.devLinksIntro) els.devLinksIntro.textContent = t('devLinksIntro');
+        if (els.closeDevLinksBtn) els.closeDevLinksBtn.setAttribute('aria-label', t('closeAria'));
+        renderDevLinksStack();
+      }
+
+      function openDevLinksModal() {
+        syncDevLabelLinkState();
+        const links = getAvailableDevLinks();
+        if (links.length === 0) {
+          showCalmToast(t('devLinksEmptyToast'));
+          return;
+        }
+        syncDevLinksModalTexts();
+        syncOverlayInlineState(els.devLinksBackdrop, true);
+        pushLayerHistory('devLinks');
+      }
+
+      function closeDevLinksModal(fromPopstate = false) {
+        if (!els.devLinksBackdrop) return;
+        const wasOpen = els.devLinksBackdrop.classList.contains('open');
+        syncOverlayInlineState(els.devLinksBackdrop, false);
+        if (document.activeElement && els.devLinksBackdrop.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (wasOpen && !fromPopstate) {
+          popLayerHistorySilent('devLinks');
+        }
+      }
+
+      if (els.drawerDevLabel) {
+        els.drawerDevLabel.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDevLinksModal();
+        });
+      }
+      if (els.devLinksCard) {
+        els.devLinksCard.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+      }
+      if (els.closeDevLinksBtn) {
+        els.closeDevLinksBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeDevLinksModal(false);
+        });
+      }
+      if (els.devLinksBackdrop) {
+        els.devLinksBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.devLinksBackdrop) {
+            closeDevLinksModal(false);
+          }
+        });
+      }
+      // === [MODULE: DEV_LINKS_CONTROLLER END] ===
+
+      // === [MODULE: ALARM_TONE_SETTINGS_CONTROLLER START] ===
+      const ALARM_TONE_TITLE_KEY = 'focusspot_alarm_tone_title_v1';
+      let alarmTonePreviewSampleActive = false;
+
+      function getAlarmToneEnvMode() {
+        try {
+          if (
+            typeof window !== 'undefined' &&
+            window.AndroidBridge &&
+            typeof window.AndroidBridge.pickAlarmSound === 'function'
+          ) {
+            return 'apk';
+          }
+        } catch (_) {}
+
+        try {
+          const proto = String((window.location && window.location.protocol) || '').toLowerCase();
+          const host = String((window.location && window.location.hostname) || '').toLowerCase();
+          let inIframe = false;
+          try {
+            inIframe = window.self !== window.top;
+          } catch (_) {
+            inIframe = true;
+          }
+          const isPreviewHost =
+            host === 'localhost' ||
+            host === '127.0.0.1' ||
+            /(^|\.)(aistudio\.google\.com|scf\.usercontent\.goog|run\.app|googleusercontent\.com)$/i.test(host);
+          if (proto === 'file:' || proto === 'content:' || inIframe || isPreviewHost) {
+            return 'preview';
+          }
+        } catch (_) {}
+
+        return 'pwa';
+      }
+
+      function readStoredAlarmToneTitle() {
+        try {
+          const val = localStorage.getItem(ALARM_TONE_TITLE_KEY);
+          return typeof val === 'string' && val.trim() ? val.trim() : '';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function writeStoredAlarmToneTitle(title) {
+        const clean = typeof title === 'string' ? title.trim() : '';
+        if (!clean) return;
+        try {
+          localStorage.setItem(ALARM_TONE_TITLE_KEY, clean);
+        } catch (_) {}
+      }
+
+      function resolveAlarmToneDisplayTitle() {
+        const mode = getAlarmToneEnvMode();
+        if (mode === 'apk') {
+          try {
+            if (
+              window.AndroidBridge &&
+              typeof window.AndroidBridge.getAlarmSoundTitle === 'function'
+            ) {
+              const nativeTitle = window.AndroidBridge.getAlarmSoundTitle();
+              if (typeof nativeTitle === 'string' && nativeTitle.trim()) {
+                return nativeTitle.trim();
+              }
+            }
+          } catch (_) {}
+          return readStoredAlarmToneTitle() || t('alarmToneDefaultTitle');
+        }
+
+        if (mode === 'preview' && alarmTonePreviewSampleActive) {
+          return t('alarmTonePreviewSampleTitle');
+        }
+        return t('alarmToneDefaultTitle');
+      }
+
+      function syncAlarmToneUI() {
+        const mode = getAlarmToneEnvMode();
+        const show = mode === 'apk' || mode === 'preview';
+        if (els.alarmToneSettingSection) {
+          els.alarmToneSettingSection.style.display = show ? '' : 'none';
+        }
+        if (els.alarmToneSettingDivider) {
+          els.alarmToneSettingDivider.style.display = show ? '' : 'none';
+        }
+        if (els.alarmToneSectionTitle) els.alarmToneSectionTitle.textContent = t('alarmToneSectionTitle');
+        if (els.alarmToneChangeBtn) els.alarmToneChangeBtn.textContent = t('alarmToneChangeBtn');
+        if (els.alarmToneTitleText) els.alarmToneTitleText.textContent = resolveAlarmToneDisplayTitle();
+        if (els.alarmToneNoticeTitle) els.alarmToneNoticeTitle.textContent = t('alarmToneNoticeTitle');
+        if (els.alarmToneNoticeBody) els.alarmToneNoticeBody.textContent = t('alarmToneNoticeBody');
+        if (els.alarmToneContinueBtn) els.alarmToneContinueBtn.textContent = t('alarmToneContinueBtn');
+        if (els.alarmToneCancelBtn) els.alarmToneCancelBtn.textContent = t('alarmToneCancelBtn');
+        if (els.closeAlarmToneNoticeBtn) els.closeAlarmToneNoticeBtn.setAttribute('aria-label', t('closeAria'));
+      }
+
+      function openAlarmToneNoticeModal() {
+        if (!els.alarmToneNoticeBackdrop) return;
+        syncAlarmToneUI();
+        syncOverlayInlineState(els.alarmToneNoticeBackdrop, true);
+        pushLayerHistory('alarmToneNotice');
+      }
+
+      function closeAlarmToneNoticeModal(fromPopstate = false) {
+        if (!els.alarmToneNoticeBackdrop) return;
+        const wasOpen = els.alarmToneNoticeBackdrop.classList.contains('open');
+        syncOverlayInlineState(els.alarmToneNoticeBackdrop, false);
+        if (document.activeElement && els.alarmToneNoticeBackdrop.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (wasOpen && !fromPopstate) {
+          popLayerHistorySilent('alarmToneNotice');
+        }
+      }
+
+      function confirmAlarmTonePick() {
+        const mode = getAlarmToneEnvMode();
+        closeAlarmToneNoticeModal(false);
+        if (mode === 'apk') {
+          try {
+            if (window.AndroidBridge && typeof window.AndroidBridge.pickAlarmSound === 'function') {
+              window.AndroidBridge.pickAlarmSound();
+            }
+          } catch (_) {}
+          return;
+        }
+        if (mode === 'preview') {
+          alarmTonePreviewSampleActive = !alarmTonePreviewSampleActive;
+          if (els.alarmToneTitleText) {
+            els.alarmToneTitleText.textContent = resolveAlarmToneDisplayTitle();
+          }
+          showCalmToast(t('alarmTonePreviewToast'));
+        }
+      }
+
+      window.onAlarmSoundSelected = function(title) {
+        const clean = typeof title === 'string' ? title.trim() : '';
+        if (!clean) return;
+        writeStoredAlarmToneTitle(clean);
+        alarmTonePreviewSampleActive = false;
+        if (els.alarmToneTitleText) {
+          els.alarmToneTitleText.textContent = clean;
+        }
+        showCalmToast(t('alarmToneUpdatedToast'));
+      };
+
+      function handleAlarmToneActClick(e) {
+        const actEl = e.target && typeof e.target.closest === 'function'
+          ? e.target.closest('[data-act]')
+          : null;
+        if (!actEl) return;
+        const act = actEl.getAttribute('data-act');
+        if (act === 'open-alarm-tone-notice') {
+          e.stopPropagation();
+          openAlarmToneNoticeModal();
+        } else if (act === 'close-alarm-tone-notice') {
+          e.stopPropagation();
+          closeAlarmToneNoticeModal(false);
+        } else if (act === 'confirm-alarm-tone-pick') {
+          e.stopPropagation();
+          confirmAlarmTonePick();
+        }
+      }
+
+      if (els.alarmToneSettingSection) {
+        els.alarmToneSettingSection.addEventListener('click', handleAlarmToneActClick);
+      }
+      if (els.alarmToneNoticeCard) {
+        els.alarmToneNoticeCard.addEventListener('click', (e) => {
+          handleAlarmToneActClick(e);
+          e.stopPropagation();
+        });
+      }
+      if (els.alarmToneNoticeBackdrop) {
+        els.alarmToneNoticeBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.alarmToneNoticeBackdrop) {
+            closeAlarmToneNoticeModal(false);
+          }
+        });
+      }
+      // === [MODULE: ALARM_TONE_SETTINGS_CONTROLLER END] ===
+
       els.devNotesCard.addEventListener('click', (e) => {
         e.stopPropagation();
       });
@@ -11888,7 +13216,7 @@
         if (cropperInstance) {
           scheduleCircularGuideSync();
         } else if (fallbackCropImage) {
-          renderOfflineCanvasView(false, 0);
+          renderOfflineCanvasView(false, 0, true);
         }
       });
 
@@ -12043,17 +13371,6 @@
           closeExportBackupModal(false);
         }
       });
-
-      if (els.shareBackupFileBtn) {
-        els.shareBackupFileBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const baseName = sanitizeFilenameBase(els.exportFilenameInput.value);
-          const result = await shareBackupJsonFile(baseName);
-          if (result === 'saved') {
-            closeExportBackupModal(false);
-          }
-        });
-      }
 
       els.exportFilenameInput.addEventListener('keydown', async (e) => {
         if (e.key === 'Enter') {
@@ -12340,7 +13657,13 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
           restartGlitchTimer();
           checkDueTaskNotifications();
           showCalmToast(t('taskUpdatedToast'));
-          if (shouldAutoCalendar && existing && resolveTaskCalendarWindow(existing)) {
+          if (isAndroidApkBridge() && existing) {
+            if (!resolveTaskCalendarWindow(existing)) {
+              cancelAndroidBridgeAlarm(existing.id);
+            } else if (shouldAutoCalendar) {
+              scheduleAndroidBridgeAlarm(existing);
+            }
+          } else if (shouldAutoCalendar && existing && resolveTaskCalendarWindow(existing)) {
             handleAdaptiveCalendarSync(existing);
           }
           return;
@@ -12552,6 +13875,10 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
           }
           if (els.devNotesBackdrop.classList.contains('open')) {
             closeDevNotesModal(false);
+            return;
+          }
+          if (els.alarmToneNoticeBackdrop && els.alarmToneNoticeBackdrop.classList.contains('open')) {
+            closeAlarmToneNoticeModal(false);
             return;
           }
           if (els.calendarPromptBackdrop && els.calendarPromptBackdrop.classList.contains('open')) {
@@ -12791,26 +14118,42 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
         }
       }
 
+      // === [MODULE: REMOTE_UPDATE_APK START] ===
       async function checkAppUpdate(isManual = false) {
+        const isApk = isAndroidApkBridge();
         const drawerOpen = Boolean(els.drawerMenu && els.drawerMenu.classList.contains('open'));
         if (isManual && pendingUpdateInfo && drawerOpen) {
+          if (isApk && !pendingUpdateInfo.apkUrl) {
+            showCalmToast(t('updateApkDeveloperToast'));
+            return;
+          }
           openAppUpdateModal(pendingUpdateInfo);
           return;
         }
 
-        const isHttp = window.location
-          && typeof window.location.protocol === 'string'
-          && window.location.protocol.startsWith('http');
-        if (!isHttp) {
-          if (isManual) showCalmToast(t('updateLocalFileToast'));
-          return;
+        let targetVersionUrl = './version.json';
+        if (isApk) {
+          const remoteUrl = typeof REMOTE_VERSION_URL === 'string' ? REMOTE_VERSION_URL.trim() : '';
+          if (!remoteUrl) {
+            if (isManual) showCalmToast(t('updateApkNoRemoteToast'));
+            return;
+          }
+          targetVersionUrl = remoteUrl;
+        } else {
+          const isHttp = window.location
+            && typeof window.location.protocol === 'string'
+            && window.location.protocol.startsWith('http');
+          if (!isHttp) {
+            if (isManual) showCalmToast(t('updateLocalFileToast'));
+            return;
+          }
         }
 
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), 1200) : null;
 
         try {
-          const res = await fetch('./version.json', {
+          const res = await fetch(targetVersionUrl, {
             cache: 'no-store',
             signal: controller ? controller.signal : undefined
           });
@@ -12823,17 +14166,46 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
             return;
           }
           const data = await res.json();
+          if (data && typeof data === 'object' && typeof normalizeValidDevLinks === 'function') {
+            if (Object.prototype.hasOwnProperty.call(data, 'devLinks')) {
+              if (Array.isArray(data.devLinks)) {
+                const parsedLinks = normalizeValidDevLinks(data.devLinks);
+                remoteDevLinks = parsedLinks;
+                if (typeof writeCachedRemoteDevLinks === 'function') {
+                  writeCachedRemoteDevLinks(parsedLinks);
+                }
+                if (typeof syncDevLinksModalTexts === 'function') {
+                  syncDevLinksModalTexts();
+                }
+              }
+            } else {
+              remoteDevLinks = null;
+              if (typeof clearCachedRemoteDevLinks === 'function') {
+                clearCachedRemoteDevLinks();
+              }
+              if (typeof syncDevLinksModalTexts === 'function') {
+                syncDevLinksModalTexts();
+              }
+            }
+          }
           const remoteVer = data && data.v ? String(data.v).replace(/^v/i, '').trim() : '';
           const remoteSize = data && data.size ? String(data.size).trim() : '';
+          const remoteApkUrl = data && data.apkUrl ? String(data.apkUrl).trim() : '';
           if (!remoteVer) {
             if (isManual) showCalmToast(t('updateCheckFailedToast'));
             return;
           }
 
           if (compareSemver(remoteVer, APP_VERSION) > 0) {
-            const info = { version: remoteVer, size: remoteSize };
+            const info = { version: remoteVer, size: remoteSize, apkUrl: remoteApkUrl };
             pendingUpdateInfo = info;
             syncPendingUpdateIndicators();
+            if (isApk && !remoteApkUrl) {
+              if (isManual || deferredUpdateVersion !== remoteVer) {
+                showCalmToast(t('updateApkDeveloperToast'));
+              }
+              return;
+            }
             if (isManual && drawerOpen) {
               openAppUpdateModal(info);
             } else if (isManual || deferredUpdateVersion !== remoteVer) {
@@ -12859,6 +14231,15 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
       }
 
       async function applyPendingAppUpdate() {
+        if (isAndroidApkBridge()) {
+          const apkUrl = pendingUpdateInfo && pendingUpdateInfo.apkUrl ? String(pendingUpdateInfo.apkUrl).trim() : '';
+          if (apkUrl) {
+            openExternalAppUrl(apkUrl);
+          } else {
+            showCalmToast(t('updateApkDeveloperToast'));
+          }
+          return;
+        }
         if (isApplyingAppUpdate) return;
         isApplyingAppUpdate = true;
         [els.appUpdateNowBtn, els.appUpdateModalNowBtn].forEach((btn) => {
@@ -12920,6 +14301,7 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
           showCalmToast(t('updateApplyFailedToast'));
         }
       }
+      // === [MODULE: REMOTE_UPDATE_APK END] ===
 
       if (els.appUpdateNowBtn) {
         els.appUpdateNowBtn.addEventListener('click', () => {
@@ -12999,6 +14381,12 @@ els.draftSubtaskTitleInput.addEventListener('input', () => {
       syncFocusSlots();
       renderAll(true);
       updateInstallAppButtonVisibility();
+      if (typeof syncDevLabelLinkState === 'function') {
+        syncDevLabelLinkState();
+      }
+      if (typeof syncAlarmToneUI === 'function') {
+        syncAlarmToneUI();
+      }
       updateNotifActivateBarVisibility();
       updateGlitchStatusDot();
       updateDevNotesPulseIndicator();
