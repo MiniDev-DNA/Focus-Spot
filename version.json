@@ -1,1 +1,8 @@
-{"v":"2.6.10","size":"537 KB","apkUrl":""}
+{"v":"2.6.10","size":"537 KB","apkUrl":"",
+DEV_LINKS = [
+        {url: ""},
+        {url: "", title: ""},
+        {url: "", titleAr: "", titleEn: ""},
+        {url: "https://www.instagram.com/no0_0life", title: "@no0_0life"},
+          ]
+        }
